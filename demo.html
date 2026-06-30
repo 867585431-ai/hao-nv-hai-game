@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好女孩 · 项目立项方案</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+XiaoWei&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+/* ─── 胶片颗粒背景 ─── */
+body {
+  font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', serif;
+  background: #f7f3ee;
+  color: #3a3530;
+  line-height: 1.8;
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed; inset:0; z-index:9999;
+  pointer-events:none;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px);
+  mix-blend-mode: overlay;
+}
+body::after {
+  content: '';
+  position: fixed; inset:0; z-index:9998;
+  pointer-events:none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(180,160,140,0.06) 100%);
+}
+
+/* ─── 导航 ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background: rgba(247,243,238,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(200,180,160,0.25);
+  padding:0 24px; height:56px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+nav .logo {
+  font-family: 'Playfair Display', serif;
+  font-weight:700; font-size:1.2em;
+  color: #c49a6c; letter-spacing:0.15em;
+}
+nav .logo::before { content:'✦ '; font-size:0.7em; opacity:0.5; }
+nav .toc-toggle {
+  background: transparent;
+  border: 1px solid rgba(200,180,160,0.35);
+  color: #8a7a6a;
+  padding:6px 18px; border-radius:20px;
+  cursor:pointer; font-size:0.8em; font-family:inherit;
+  transition: all 0.25s;
+}
+nav .toc-toggle:hover { border-color:#c49a6c; color:#c49a6c; background:rgba(196,154,108,0.06); }
+
+.toc-panel {
+  position:fixed; top:56px; right:-320px; width:300px; max-height:calc(100vh-56px);
+  background:#fffcf8; border-left:1px solid rgba(200,180,160,0.25);
+  overflow-y:auto; transition:right 0.35s ease; z-index:999;
+  padding:24px 20px;
+}
+.toc-panel.open { right:0; }
+.toc-panel a {
+  display:block; padding:7px 0;
+  color:#8a7a6a; text-decoration:none;
+  font-size:0.85em; line-height:1.6;
+  border-bottom:1px solid rgba(200,180,160,0.1);
+  transition:color 0.2s;
+}
+.toc-panel a:hover { color:#c49a6c; }
+
+/* ─── 主容器 ─── */
+.container { max-width:900px; margin:0 auto; padding:80px 28px 60px; }
+
+/* ─── HER0 ─── */
+.hero {
+  text-align:center; padding:80px 0 50px;
+  position:relative; margin-bottom:40px;
+}
+.hero::after {
+  content:'';
+  position:absolute; bottom:0; left:15%; right:15%;
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(196,154,108,0.3), transparent);
+}
+.hero .genre-flex {
+  display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:24px;
+}
+.hero .genre-flex span {
+  font-size:0.7em; padding:4px 14px; letter-spacing:0.15em;
+  border:1px solid rgba(196,154,108,0.3); border-radius:20px;
+  color:#8a7a6a; background:rgba(247,243,238,0.6);
+}
+.hero .sub {
+  font-size:0.8em; letter-spacing:0.35em; color:#b8a898; margin-bottom:6px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', 'Noto Serif SC', serif;
+  font-size:4.5em; font-weight:700;
+  color: #3a3530; letter-spacing:0.2em;
+  margin:4px 0;
+  text-shadow: 4px 4px 0 rgba(196,154,108,0.08), -2px -2px 0 rgba(180,200,220,0.08);
+}
+.hero .byline {
+  font-size:0.8em; color:#9a8a7a; letter-spacing:0.1em; margin-top:4px;
+}
+.hero .film-strip {
+  display:flex; justify-content:center; gap:4px; margin-top:20px;
+}
+.hero .film-strip span {
+  display:inline-block; width:12px; height:12px;
+  border:1.5px solid rgba(196,154,108,0.35); border-radius:50%;
+  background: rgba(196,154,108,0.06);
+}
+
+/* ─── 通用标题 ─── */
+h2 {
+  font-family: 'Playfair Display', 'Noto Serif SC', serif;
+  font-size:2em; font-weight:700;
+  color: #3a3530; letter-spacing:0.05em;
+  margin:60px 0 6px 0; position:relative;
+}
+h2 .section-num {
+  font-size:0.55em; color:#c49a6c; margin-right:10px;
+  vertical-align:middle;
+}
+h2::after {
+  content:''; display:block; width:60px; height:2px;
+  background: linear-gradient(90deg, #c49a6c, rgba(196,154,108,0.2));
+  margin:10px 0 16px;
+}
+h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size:1.2em; font-weight:600;
+  color: #3a3530;
+  margin:32px 0 12px;
+  position:relative;
+  padding-left:14px;
+}
+h3::before {
+  content:''; position:absolute; left:0; top:0.15em; bottom:0.15em;
+  width:3px;
+  background: linear-gradient(180deg, #f0c8a0, rgba(240,200,160,0.2));
+  border-radius:2px;
+}
+h4 {
+  font-size:0.95em; font-weight:600; color:#4a4540; margin:20px 0 8px;
+}
+
+/* ─── 文本 ─── */
+p { margin-bottom:12px; font-size:0.92em; color:#4a4540; line-height:1.9; }
+.text-muted { color:#8a7a6a; }
+
+blockquote {
+  border-left:3px solid #e8d4c0;
+  padding:12px 20px; margin:16px 0;
+  background:rgba(232,212,192,0.12);
+  color:#6a5a4a; font-style:italic;
+  border-radius:0 8px 8px 0;
+}
+
+/* ─── 世界观卡片（拼贴风格） ─── */
+.world-card {
+  background:#fffcf8;
+  border:1px solid rgba(200,180,160,0.25);
+  border-radius:4px;
+  padding:24px 28px;
+  margin-bottom:16px;
+  position:relative;
+  box-shadow: 4px 4px 0 rgba(200,180,160,0.12);
+}
+.world-card::before {
+  content:''; position:absolute; top:8px; left:8px; right:-4px; bottom:-4px;
+  border:1px solid rgba(200,180,160,0.08);
+  border-radius:4px; z-index:-1;
+}
+.world-card .city-name {
+  font-family: 'Playfair Display', serif;
+  font-weight:700; font-size:1.1em;
+  color:#c49a6c; margin-bottom:8px; letter-spacing:0.03em;
+}
+.world-card .city-name::before { content:'◇ '; font-size:0.8em; opacity:0.6; }
+
+/* ─── 角色卡片（Polaroid风格） ─── */
+.char-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:24px; margin:20px 0;
+}
+.char-card {
+  background:#fffcf8;
+  border:1px solid rgba(200,180,160,0.2);
+  padding:0 0 18px;
+  position:relative;
+  filter: drop-shadow(2px 3px 0 rgba(200,180,160,0.12));
+  transition: all 0.25s;
+}
+.char-card:hover { 
+  transform:translateY(-3px) rotate(-0.5deg);
+  filter: drop-shadow(4px 6px 0 rgba(200,180,160,0.15));
+}
+.char-card .polaroid-top {
+  position:relative; overflow:hidden;
+  margin:12px 12px 0;
+  height:90px;
+  background: linear-gradient(135deg, #faf5ee, #f5ede4);
+  display:flex; align-items:flex-end;
+  padding:12px 14px;
+  border:1px solid rgba(200,180,160,0.15);
+}
+.char-card .polaroid-top .badge {
+  position:absolute; top:8px; right:8px;
+  font-size:0.6em; padding:2px 10px;
+  background:rgba(247,243,238,0.85);
+  border:1px solid rgba(200,180,160,0.25);
+  border-radius:10px;
+  color:#8a7a6a; letter-spacing:0.05em;
+}
+.char-card .polaroid-top .char-name-group {
+  display:flex; align-items:center; gap:10px;
+}
+.char-card .polaroid-top .char-icon { font-size:2.5em; line-height:1; opacity:0.7; }
+.char-card .polaroid-top .char-name-big {
+  font-family: 'Playfair Display', serif;
+  font-weight:700; font-size:1.3em;
+  color:#3a3530;
+}
+.char-card .info { padding:12px 18px 0; }
+.char-card .info .subtitle {
+  font-size:0.75em; color:#c49a6c; margin-bottom:4px;
+  letter-spacing:0.03em;
+}
+.char-card .info .tagline {
+  font-style:italic; color:#9a8a7a; font-size:0.82em;
+  border-left:2px solid rgba(196,154,108,0.25);
+  padding-left:10px; margin:4px 0 8px;
+}
+.char-card .info .desc {
+  font-size:0.78em; color:#7a6a5a; line-height:1.7;
+}
+.char-card .info .traits {
+  display:flex; flex-wrap:wrap; gap:4px; margin-top:10px;
+}
+.char-card .info .traits span {
+  font-size:0.65em; padding:2px 10px;
+  background:rgba(196,154,108,0.06);
+  border:1px solid rgba(196,154,108,0.15);
+  border-radius:10px;
+  color:#8a7a6a;
+}
+
+/* ─── 主角双形态 ─── */
+.protagonist-card {
+  grid-column:1/-1;
+}
+.protagonist-card .polaroid-top { height:130px; }
+.protagonist-card .dual-modes {
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px;
+}
+.dual-modes .mode {
+  background:rgba(247,243,238,0.4);
+  border:1px solid rgba(200,180,160,0.15);
+  border-radius:4px; padding:12px 14px;
+}
+.dual-modes .mode-label {
+  font-size:0.7em; font-weight:600; letter-spacing:0.1em; margin-bottom:4px;
+}
+.dual-modes .mode-label.mode-white { color:#c49a6c; }
+.dual-modes .mode-label.mode-black { color:#b07868; }
+.dual-modes .mode p { font-size:0.75em; color:#7a6a5a; line-height:1.6; margin:0; }
+
+/* ─── 关系网格 ─── */
+.relation-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:10px; margin:16px 0;
+}
+.relation-item {
+  background:rgba(255,252,248,0.6);
+  border:1px solid rgba(200,180,160,0.15);
+  padding:12px 14px;
+  position:relative;
+}
+.relation-item::after {
+  content:''; position:absolute; bottom:0; right:0;
+  width:20px; height:20px;
+  border-right:1px solid rgba(196,154,108,0.15);
+  border-bottom:1px solid rgba(196,154,108,0.15);
+}
+.relation-item .rel-name { font-weight:600; font-size:0.85em; color:#3a3530; }
+.relation-item .rel-type { font-size:0.7em; color:#c49a6c; margin:2px 0 4px; }
+.relation-item .rel-desc { font-size:0.75em; color:#8a7a6a; line-height:1.6; }
+
+/* ─── 分支表格 ─── */
+.branch-table {
+  width:100%; border-collapse:collapse; font-size:0.78em; margin:16px 0;
+  background:#fffcf8;
+  border:1px solid rgba(200,180,160,0.2);
+}
+.branch-table th {
+  background:rgba(247,243,238,0.6);
+  color:#5a4a3a; font-weight:600;
+  text-align:left; padding:8px 12px;
+  border-bottom:1px solid rgba(200,180,160,0.2);
+  font-size:0.9em;
+}
+.branch-table td {
+  padding:7px 12px;
+  border-bottom:1px solid rgba(200,180,160,0.08);
+  color:#5a4a3a;
+}
+.branch-table tr:last-child td { border-bottom:none; }
+.branch-table tr:hover td { background:rgba(247,243,238,0.4); }
+
+/* ─── Tabs ─── */
+.tab-bar {
+  display:flex; gap:0; margin:16px 0;
+  border-bottom:1px solid rgba(200,180,160,0.2);
+}
+.tab-btn {
+  background:none; border:none;
+  padding:8px 16px; color:#8a7a6a; cursor:pointer;
+  font-size:0.8em; font-family:inherit;
+  transition:all 0.2s;
+  border-bottom:2px solid transparent;
+}
+.tab-btn:hover { color:#c49a6c; }
+.tab-btn.active { color:#c49a6c; border-bottom-color:#c49a6c; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+
+/* ─── 结局框 ─── */
+.ending-box {
+  background:#fffcf8;
+  border:1px solid rgba(200,180,160,0.2);
+  padding:28px;
+  margin:24px 0;
+  position:relative;
+  filter: drop-shadow(2px 3px 0 rgba(200,180,160,0.1));
+}
+.ending-box .end-label {
+  font-family: 'Playfair Display', serif;
+  font-size:1.6em; font-weight:700;
+  margin-bottom:2px;
+}
+.ending-box .end-label.a { color:#7a9a7a; }
+.ending-box .end-label.b { color:#6a8aaa; }
+.ending-box .end-label.c { color:#b07868; }
+.ending-box .end-theme {
+  color:#9a8a7a; font-size:0.82em; margin-bottom:12px; font-style:italic;
+}
+.ending-box .end-text { font-size:0.85em; line-height:1.8; color:#5a4a3a; }
+.ending-box .end-text strong { color:#3a3530; font-weight:600; }
+
+/* ─── 场景卡片 ─── */
+.scene-card {
+  background:#fffcf8;
+  border:1px solid rgba(200,180,160,0.18);
+  padding:24px 28px;
+  margin:20px 0;
+  position:relative;
+}
+.scene-card .scene-header {
+  font-family: 'Playfair Display', serif;
+  font-weight:700; font-size:0.9em;
+  color:#c49a6c; margin-bottom:2px;
+  letter-spacing:0.05em;
+}
+.scene-card .scene-header::before { content:'◆ '; font-size:0.7em; }
+.scene-card .scene-location {
+  color:#9a8a7a; font-size:0.75em; margin-bottom:10px;
+}
+.scene-card .stage-dir {
+  color:#7a6a5a; font-style:italic; font-size:0.8em;
+  margin:8px 0; padding-left:8px;
+  border-left:2px solid rgba(196,154,108,0.15);
+}
+.scene-card .dialogue { margin:5px 0; padding-left:8px; font-size:0.88em; }
+.scene-card .dialogue .speaker {
+  font-weight:600; color:#3a3530; margin-right:4px;
+}
+.scene-card .dialogue .mood {
+  color:#9a8a7a; font-size:0.85em;
+}
+.scene-card .inner-thought {
+  color:#8a7a6a; font-style:italic; font-size:0.82em;
+  padding-left:10px; margin:4px 0;
+}
+
+/* ─── 流程图 ─── */
+.flow-section {
+  background:rgba(247,243,238,0.4);
+  border:1px solid rgba(200,180,160,0.15);
+  padding:20px; margin:16px 0;
+}
+.flow-section .flow-title {
+  font-weight:600; color:#c49a6c; font-size:0.85em; margin-bottom:12px;
+}
+.flow-chart { display:flex; flex-direction:column; gap:0; font-size:0.82em; }
+.flow-node {
+  padding:10px 14px;
+  border-left:2px solid rgba(200,180,160,0.25);
+  margin-left:8px; position:relative; color:#6a5a4a;
+}
+.flow-node::before {
+  content:''; position:absolute; left:-6px; top:16px;
+  width:10px; height:10px; border-radius:50%;
+  background:#f7f3ee; border:2px solid rgba(200,180,160,0.3);
+}
+.flow-node.highlight {
+  border-left-color:#c49a6c;
+}
+.flow-node.highlight::before { border-color:#c49a6c; background:#fffcf8; }
+.flow-node .fn-label { font-weight:600; color:#3a3530; }
+.flow-node .fn-desc { font-size:0.85em; color:#8a7a6a; display:block; margin-top:1px; }
+.flow-choice {
+  padding:6px 10px; margin:2px 0 2px 24px;
+  border-left:2px dashed rgba(200,180,160,0.2);
+  font-size:0.85em;
+}
+.flow-choice .arrow { color:#c49a6c; margin-right:6px; }
+.flow-choice .choice-a { color:#7a9a7a; }
+.flow-choice .choice-b { color:#b07868; }
+
+/* ─── 关键视觉 ─── */
+.key-visual {
+  width:100%; height:180px;
+  background: linear-gradient(135deg, 
+    rgba(245,235,225,1) 0%, 
+    rgba(240,225,210,0.8) 25%, 
+    rgba(255,248,240,1) 50%,
+    rgba(235,225,215,0.8) 75%,
+    rgba(245,238,228,1) 100%);
+  display:flex; align-items:center; justify-content:center;
+  margin:40px 0; position:relative; overflow:hidden;
+  border:1px solid rgba(200,180,160,0.2);
+}
+.key-visual::before {
+  content:''; position:absolute; inset:0;
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(200,180,160,0.03) 8px, rgba(200,180,160,0.03) 9px);
+}
+.key-visual .kv-text {
+  font-family: 'Playfair Display', serif;
+  font-size:3.5em; font-weight:700;
+  color:#3a3530; letter-spacing:0.25em;
+  opacity:0.9;
+  text-shadow: 3px 3px 0 rgba(196,154,108,0.1);
+}
+.key-visual .kv-sub {
+  position:absolute; bottom:14px;
+  font-size:0.65em; color:#9a8a7a; letter-spacing:0.3em;
+}
+
+/* ─── Mermaid ─── */
+.mermaid-wrap {
+  background:#fffcf8;
+  border:1px solid rgba(200,180,160,0.18);
+  padding:20px; margin:20px 0; overflow-x:auto;
+}
+.mermaid-wrap .mm-title { color:#c49a6c; font-size:0.8em; margin-bottom:10px; letter-spacing:0.1em; }
+
+/* ─── 分隔 ─── */
+.divider { text-align:center; margin:36px 0; color:#b8a898; font-size:0.7em; letter-spacing:0.2em; }
+.divider::before, .divider::after { content:'· · · · · '; }
+
+/* ─── 返回顶部 ─── */
+.back-top {
+  position:fixed; bottom:28px; right:28px; z-index:999;
+  width:42px; height:42px; border-radius:50%;
+  background:#fffcf8; border:1px solid rgba(200,180,160,0.25);
+  color:#8a7a6a; cursor:pointer;
+  font-size:1em; display:flex; align-items:center; justify-content:center;
+  transition:all 0.3s; opacity:0; pointer-events:none;
+  font-family:inherit;
+}
+.back-top.visible { opacity:1; pointer-events:auto; }
+.back-top:hover { border-color:#c49a6c; color:#c49a6c; }
+
+/* ─── Footer ─── */
+footer {
+  text-align:center; padding:40px 20px;
+  border-top:1px solid rgba(200,180,160,0.15);
+  margin-top:40px; color:#9a8a7a; font-size:0.72em; letter-spacing:0.12em;
+}
+
+/* ─── 响应 ─── */
+@media (max-width:680px) {
+  .hero h1 { font-size:2.6em; }
+  .protagonist-card .dual-modes { grid-template-columns:1fr; }
+  .char-grid { grid-template-columns:1fr; }
+  .container { padding:70px 16px 40px; }
+  .tab-btn { padding:6px 10px; font-size:0.72em; }
+  .key-visual .kv-text { font-size:2em; }
+}
+
+/* ─── 定制scroll ─── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#f0ece6; }
+::-webkit-scrollbar-thumb { background:rgba(200,180,160,0.3); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(200,180,160,0.45); }
+
+/* ─── 完整剧本滚动容器 ─── */
+.full-script-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 8px;
+  position: relative;
+  scroll-behavior: smooth;
+}
+.full-script-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.full-script-scroll::-webkit-scrollbar-track {
+  background: rgba(200,180,160,0.08);
+  border-radius: 2px;
+}
+.full-script-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200,180,160,0.25);
+  border-radius: 2px;
+}
+.full-script-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(200,180,160,0.35);
+}
+.scroll-hint {
+  text-align: center;
+  padding: 8px 0 16px;
+  font-size: 0.75em;
+  color: #b8a898;
+  letter-spacing: 0.12em;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  cursor: pointer;
+}
+.scroll-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.scroll-arrow {
+  display: inline-block;
+  animation: bounce-arrow 1.5s ease infinite;
+}
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.scene-break {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85em;
+  color: #c49a6c;
+  margin: 16px 0 8px;
+  letter-spacing: 0.08em;
+  border-top: 1px solid rgba(200,180,160,0.12);
+  padding-top: 14px;
+}
+.scene-break:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+
+/* ─── 九宫格导航 ─── */
+.nav-grid-section {
+  padding: 32px 0 20px;
+  text-align: center;
+}
+.nav-grid-section .grid-label {
+  font-size: 0.7em;
+  color: #b8a898;
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+}
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.nav-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 12px;
+  background: #fffcf8;
+  border: 1px solid rgba(200,180,160,0.22);
+  text-decoration: none;
+  color: #4a4540;
+  transition: all 0.25s;
+  position: relative;
+}
+.nav-box:hover {
+  transform: translateY(-3px);
+  border-color: #c49a6c;
+  box-shadow: 3px 4px 0 rgba(200,180,160,0.1);
+}
+.nav-box .nav-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7em;
+  color: #c49a6c;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+.nav-box .nav-title {
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.nav-box .nav-sub {
+  font-size: 0.65em;
+  color: #9a8a7a;
+}
+@media (max-width: 600px) {
+  .nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .nav-box {
+    padding: 14px 10px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">好女孩</div>
+  <button class="toc-toggle" onclick="toggleTOC()">☰ 目录</button>
+</nav>
+
+<div class="toc-panel" id="tocPanel">
+  <a href="#world">一、世界观设定</a>
+  <a href="#characters">二、人物档案</a>
+  <a href="#relations">三、人物关系</a>
+  <a href="#branch">四、分支架构</a>
+  <a href="#ending1">五、结局一 · 光照</a>
+  <a href="#ending2">六、结局二 · 未竟之约</a>
+  <a href="#ending3">七、结局三 · 好女孩</a>
+  <a href="#core-scene">八、核心博弈场景</a>
+  <a href="#mechanics">九、机制与美术</a>
+</div>
+
+
+<!-- ════════════════ 九宫格导航 ════════════════ -->
+<div class="nav-grid-section">
+  <div class="grid-label">✦ 目 录 ✦</div>
+  <div class="nav-grid">
+    <a href="#world" class="nav-box">
+      <span class="nav-num">01</span>
+      <span class="nav-title">世界观设定</span>
+      <span class="nav-sub">双城记 · 光的三重奏</span>
+    </a>
+    <a href="#characters" class="nav-box">
+      <span class="nav-num">02</span>
+      <span class="nav-title">人物档案</span>
+      <span class="nav-sub">七位核心角色</span>
+    </a>
+    <a href="#relations" class="nav-box">
+      <span class="nav-num">03</span>
+      <span class="nav-title">人物关系</span>
+      <span class="nav-sub">关系图谱纵深解读</span>
+    </a>
+    <a href="#branch" class="nav-box">
+      <span class="nav-num">04</span>
+      <span class="nav-title">分支架构</span>
+      <span class="nav-sub">三线12章 · 选择节点表</span>
+    </a>
+    <a href="#ending1" class="nav-box">
+      <span class="nav-num">05</span>
+      <span class="nav-title">结局一 · 光照</span>
+      <span class="nav-sub" style="color:#7a9a7a;">何旭文线 · 完整剧本</span>
+    </a>
+    <a href="#ending2" class="nav-box">
+      <span class="nav-num">06</span>
+      <span class="nav-title">结局二 · 未竟之约</span>
+      <span class="nav-sub" style="color:#6a8aaa;">秦朗线 · 完整剧本</span>
+    </a>
+    <a href="#ending3" class="nav-box">
+      <span class="nav-num">07</span>
+      <span class="nav-title">结局三 · 好女孩</span>
+      <span class="nav-sub" style="color:#b07868;">陈曦线 · 完整剧本</span>
+    </a>
+    <a href="#core-scene" class="nav-box">
+      <span class="nav-num">08</span>
+      <span class="nav-title">核心博弈场景</span>
+      <span class="nav-sub">思南公馆婚礼交锋</span>
+    </a>
+    <a href="#mechanics" class="nav-box">
+      <span class="nav-num">09</span>
+      <span class="nav-title">机制与美术</span>
+      <span class="nav-sub">系统 · 风格 · 音乐</span>
+    </a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <div class="genre-flex">
+    <span>剧情驱动</span><span>现实恋爱</span><span>悬疑解谜</span><span>多线结局</span>
+  </div>
+  <div class="sub">剧 情 向 叙 事 恋 爱 游 戏</div>
+  <h1>好女孩</h1>
+  <div class="byline">改编自系列小说《光照》《梦中的婚礼》《谁是好女孩》</div>
+  <div class="film-strip"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- ════════════════ 一、世界观 ════════════════ -->
+<h2 id="world"><span class="section-num">01</span>世界观设定</h2>
+<p class="text-muted">故事横跨两座气质截然对立的城市——上海与乌鲁木齐。一个关于面具、阶层与"好女孩"真相的故事。</p>
+
+<div class="world-card">
+  <div class="city-name">上海 · 人造光的竞技场</div>
+  <p>巴洛克风格的门廊华丽得近乎虚假，地下二层办公室却终日不见天光。早高峰的地铁需要将身体嵌入人潮。这座城市的整容医院比便利店还多——它许诺一切，吝啬一切，是"向上攀登"最残酷的竞技场。</p>
+  <p>赵镜殊在这里扮演一个月薪七千的"好女孩"，在所有人的白眼下保持微笑。</p>
+</div>
+
+<div class="world-card">
+  <div class="city-name">乌鲁木齐 · 故乡的慷慨光照</div>
+  <p>天山以北的边城，拥有全国最慷慨的光照。冬季的积雪在阳光下白得刺眼，空气里飘着孜然和烤肉的香气。但小城的规则同样残忍——父辈的关系网就是一切。汪明珠的家住在城郊破败的平房里，陈曦的母亲用受贿的权力给他的未来铺路。</p>
+  <p>赵镜殊在这两种截然不同的光之间穿行，在两种截然不同的规则之间生存。</p>
+</div>
+
+<div class="world-card">
+  <div class="city-name">光的三重奏 · 核心意象</div>
+  <p><strong>自然的光</strong>——大西北毫无保留的光照，象征故乡、父母的爱、年少时未被污染的赤诚。</p>
+  <p><strong>人造的光</strong>——上海的金色吊灯、南京路的璀璨霓虹、手机屏幕在深夜的荧光——象征体面、成功、被看见的渴望。</p>
+  <p><strong>真相之光</strong>——秦朗在档案里发现录音时的恍然大悟，陈曦在审讯室得知自己没有艾滋病时的崩溃——光是会杀人的。</p>
+</div>
+
+<!-- ════════════════ 二、人物档案 ════════════════ -->
+<h2 id="characters"><span class="section-num">02</span>人物档案</h2>
+<p class="text-muted">七位核心角色，构成一张精密的人物关系网。</p>
+
+<h3>主控角色 · 赵镜殊</h3>
+<div class="char-grid">
+  <div class="char-card protagonist-card">
+    <div class="polaroid-top">
+      <span class="badge">✦ 主控化身</span>
+      <div class="char-name-group">
+        <span class="char-icon">👤</span>
+        <span class="char-name-big">赵镜殊</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="subtitle">Zhao Jingshu · 29岁 · 剧院执行制作 / 同济硕士在读</div>
+      <div class="tagline">"如果输了，那就再赢一次。"</div>
+      <div class="dual-modes">
+        <div class="mode">
+          <div class="mode-label mode-white">🕊 伪装 · 人畜无害的小白花</div>
+          <p>秀丽端方的标准笑容，温顺的长发，一个对所有不合理的要求都说"好的"的职场老好人。<br><br>口头禅："好的容姐。""收到我尽快处理。""对不起王总，是我没有跟进到位。"</p>
+        </div>
+        <div class="mode">
+          <div class="mode-label mode-black">🦇 真面目 · 黑莲花</div>
+          <p>能在不动声色间完成跨越十年的阶级跃迁，用一盘录音连环报复。在舞台上对所有人微笑的同时，用耳朵捕捉全场每一个人的破绽。<br><br>核心特质：她的温柔是最大的伪装，她的耐心是最可怕的武器。</p>
+        </div>
+      </div>
+      <div class="traits"><span>INTJ</span><span>高智商</span><span>极端隐忍</span><span>演技精湛</span><span>擅长考试</span><span>难以信任</span></div>
+    </div>
+  </div>
+</div>
+
+<h3>攻略对象</h3>
+<div class="char-grid">
+  <div class="char-card">
+    <div class="polaroid-top" style="background:linear-gradient(135deg,#f0f4f8,#e8eef4);">
+      <span class="badge">💙 初恋线</span>
+      <div class="char-name-group">
+        <span class="char-icon">👮</span>
+        <span class="char-name-big">秦朗</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="subtitle">Qin Lang · 29岁 · 刑警</div>
+      <div class="tagline">"如果不是你，我都赶上那一班了！"</div>
+      <p class="desc">身材高大健硕，小麦色皮肤。高中时是肆意奔跑的体育少年，为赵镜殊打破3000米校记录；如今是眉宇有风霜的刑警。他是她复仇棋盘上最重要的一颗子弹——帮她递了举报宋老师的材料。至死以为她爱过他。多年后看到那卷录音时，女儿已经出生了，他给她取名"秦念"。</p>
+      <div class="traits"><span>ESFJ</span><span>忠诚</span><span>深情</span><span>186cm</span></div>
+    </div>
+  </div>
+
+  <div class="char-card">
+    <div class="polaroid-top" style="background:linear-gradient(135deg,#f4f8f0,#eef4e8);">
+      <span class="badge">💚 新生线</span>
+      <div class="char-name-group">
+        <span class="char-icon">💼</span>
+        <span class="char-name-big">何旭文</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="subtitle">He Xuwen · 33岁 · 互联网创业者</div>
+      <div class="tagline">"因为能用长柄伞的人，根本不会有配置的烦恼。"</div>
+      <p class="desc">北大海归，前腾讯总监。极其英俊，定制西装，袖扣来自意大利小众品牌。在沈慕予的婚礼上被赵镜殊用一段关于长柄伞的发言击穿了精心搭建的傲慢外壳。"我爱的不是那个'好女孩'——我爱的是那个在雨天教我长柄伞有多不方便的人。"</p>
+      <div class="traits"><span>ENTJ</span><span>理性</span><span>精英</span><span>183cm</span></div>
+    </div>
+  </div>
+
+  <div class="char-card">
+    <div class="polaroid-top" style="background:linear-gradient(135deg,#f8f0f0,#f4e8e8);">
+      <span class="badge">🖤 真相线</span>
+      <div class="char-name-group">
+        <span class="char-icon">📖</span>
+        <span class="char-name-big">陈曦</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="subtitle">Chen Xi · 28岁 · 新闻学博士（肄业）</div>
+      <div class="tagline">"她害了我。她把我的人生彻底毁了。"</div>
+      <p class="desc">中考第一的天才少年，苍白的脸，金丝边眼镜上有一道裂纹。母亲是赵镜殊的英语老师，因受贿被举报后跳安宁渠自杀。他的人生从此崩坏——抢自招名额导致双输、汪明珠的纠缠、以为得了艾滋病——在大年初三掐死了那个给他做大盘鸡的女人。最残忍的真相：他根本没有艾滋病。</p>
+      <div class="traits"><span>偏执</span><span>病态</span><span>自毁</span><span>180cm</span></div>
+    </div>
+  </div>
+</div>
+
+<h3>羁绊角色</h3>
+<div class="char-grid">
+  <div class="char-card">
+    <div class="polaroid-top" style="background:linear-gradient(135deg,#f0f4fa,#e8eef8);">
+      <span class="badge">🌸 挚友</span>
+      <div class="char-name-group">
+        <span class="char-icon">👰</span>
+        <span class="char-name-big">沈慕予</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="subtitle">Shen Muyu · 29岁 · 新娘 · 北大</div>
+      <div class="tagline">"我的朋友都是一万个靠谱的。"</div>
+      <p class="desc">标准的好女孩——家境优渥、自带书卷气、一路顺遂。她是赵镜殊唯一的"安全空间"——在所有人面前赵镜殊都必须演，只有在她面前不用。赵镜殊落魄时唯一敢开口借钱的人就是她，而她连原因都没问就把钱转了过来。</p>
+      <div class="traits"><span>ENFJ</span><span>温柔</span><span>聪慧</span><span>168cm</span></div>
+    </div>
+  </div>
+
+  <div class="char-card">
+    <div class="polaroid-top" style="background:linear-gradient(135deg,#faf0f0,#f8e8ea);">
+      <span class="badge">🦋 镜像</span>
+      <div class="char-name-group">
+        <span class="char-icon">💄</span>
+        <span class="char-name-big">汪明珠</span>
+      </div>
+    </div>
+    <div class="info">
+      <div class="subtitle">Wang Mingzhu · 28岁</div>
+      <div class="tagline">"我叫汪明珠，东方明珠的明珠。"</div>
+      <p class="desc">曾经拿过奥数奖的全村希望。考入省城重点高中后，被赵镜殊和沈慕予的存在证明了命运的不公——她恨的不是赵镜殊做错了什么，而是赵镜殊的存在本身。她整容、流连夜场、用身体换钱——最后死在"成为赵镜殊"的路上。死前做的最后一顿饭是大盘鸡。</p>
+      <div class="traits"><span>ESFP</span><span>嫉妒</span><span>自卑</span><span>165cm</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ 三、人物关系 ════════════════ -->
+<h2 id="relations"><span class="section-num">03</span>人物关系</h2>
+
+<div class="mermaid-wrap">
+  <div class="mm-title">✦ 核心人物关系</div>
+  <div class="mermaid">
+mindmap
+  ::(赵镜殊——主角)
+    秦朗[秦朗 · 初恋／刑警]
+      关系:校园恋人→她利用他→他已婚
+      锚点:3000米赛道的吻|愧疚|戒不掉的关注
+    何旭文[何旭文 · 创业者／北大]
+      关系:慕予的mentor→婚礼相遇
+      锚点:不戴面具的对话|同一首歌|雨天的伞
+    陈曦[陈曦 · 宋老师之子／博士肄业]
+      关系:同桌→她毁了他母亲→他毁了自己
+      锚点:共用耳机的少年|宿敌|共同的深渊
+    沈慕予[沈慕予 · 挚友]
+      作用:唯一不用演的人|婚礼的十字路口
+    汪明珠[汪明珠 · 镜像]
+      关系:同寝室友|陈曦前女友|被害者
+      核心:黑暗镜像|"我想成为赵镜殊"
+  </div>
+</div>
+
+<div class="relation-grid">
+  <div class="relation-item">
+    <div class="rel-name">赵镜殊 → 秦朗</div>
+    <div class="rel-type">初恋 · 未偿的债</div>
+    <div class="rel-desc">"我利用过你——这是我最不敢面对的事。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">赵镜殊 → 何旭文</div>
+    <div class="rel-type">被看见的可能</div>
+    <div class="rel-desc">"他不认识十九岁的我。他只认识现在的我。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">赵镜殊 → 陈曦</div>
+    <div class="rel-type">宿敌 · 共同的深渊</div>
+    <div class="rel-desc">"十六年后我去他母亲的墓前，说出了迟到半生的对不起。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">赵镜殊 → 汪明珠</div>
+    <div class="rel-type">不忍心看的镜像</div>
+    <div class="rel-desc">"如果我出生在她家……这个问题的答案我从来不敢深想。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">赵镜殊 → 沈慕予</div>
+    <div class="rel-type">唯一不必演的人</div>
+    <div class="rel-desc">"同宿舍三年，她从没问过我为什么总是最后一个回宿舍。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">何旭文 → 沈慕予</div>
+    <div class="rel-type">曾经的暗恋 · 彻底的释然</div>
+    <div class="rel-desc">"那首《我爱你》之后，我确定让我心动的是在音控室等我的人。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">陈曦 ↔ 汪明珠</div>
+    <div class="rel-type">互相毁灭的恋人</div>
+    <div class="rel-desc">"我以为我毁了她，她也以为她毁了我。其实我们都毁在自己的幻觉里。"</div>
+  </div>
+  <div class="relation-item">
+    <div class="rel-name">汪明珠 → 何旭文</div>
+    <div class="rel-type">猎物的幻觉</div>
+    <div class="rel-desc">"头等舱的票花了我半个月的小费——我以为我是猎人。"</div>
+  </div>
+</div>
+
+<!-- ════════════════ 四、分支架构 ════════════════ -->
+<h2 id="branch"><span class="section-num">04</span>分支架构</h2>
+<p class="text-muted">三幕12章 · 三条感情线 · 三个结局</p>
+
+<h3>整体结构</h3>
+<table class="branch-table">
+  <tr><th>幕</th><th>章节</th><th>核心事件</th><th>分支触发</th></tr>
+  <tr><td>一</td><td>1-4</td><td>上海职场 → 返乡过年 → 秦朗结婚 → 旧物重现</td><td>面对职场PUA的态度</td></tr>
+  <tr><td>二</td><td>5-8</td><td>回沪 → 考研通过 → 慕予婚礼筹备 → 婚礼当天</td><td>是否联系秦朗 / 如何回应何旭文</td></tr>
+  <tr><td>三</td><td>9-12</td><td>婚礼后 → 命运交汇 → 三个结局</td><td>第9章起锁定结局方向</td></tr>
+</table>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('tab-a',this)">💚 何旭文线 · 光照</button>
+  <button class="tab-btn" onclick="switchTab('tab-b',this)">💙 秦朗线 · 未竟之约</button>
+  <button class="tab-btn" onclick="switchTab('tab-c',this)">🖤 陈曦线 · 好女孩</button>
+</div>
+
+<div id="tab-a" class="tab-content active">
+  <p><em>核心命题：能否在废墟上重建新的可能？</em></p>
+  <table class="branch-table">
+    <tr><th>节点</th><th>章节</th><th>选择</th></tr>
+    <tr><td>A1</td><td>6</td><td>收到何旭文好友申请时的回应</td></tr>
+    <tr><td>A2</td><td>7</td><td>婚礼前是否主动沟通流程</td></tr>
+    <tr><td>A3</td><td>8</td><td>面对试探性提问——坦诚 or 掩饰</td></tr>
+    <tr><td>A4</td><td>9</td><td>许明月分手后——主动靠近 or 保持距离</td></tr>
+    <tr><td>A5</td><td>10</td><td>何旭文邀请合作——接受 or 婉拒</td></tr>
+    <tr><td>A6</td><td>11</td><td>旧录音风险——坦白过去 or 彻底隐藏</td></tr>
+  </table>
+</div>
+<div id="tab-b" class="tab-content">
+  <p><em>核心命题：能否回头？回头之后，那里还有人在吗？</em></p>
+  <table class="branch-table">
+    <tr><th>节点</th><th>章节</th><th>选择</th></tr>
+    <tr><td>B1</td><td>4</td><td>是否去秦朗婚礼现场</td></tr>
+    <tr><td>B2</td><td>5</td><td>是否珍藏旧笔记本</td></tr>
+    <tr><td>B3</td><td>7</td><td>是否主动与秦朗微信联系</td></tr>
+    <tr><td>B4</td><td>9</td><td>秦朗来沪出差——赴约 or 回避</td></tr>
+    <tr><td>B5</td><td>10</td><td>面对追问往事——坦白录音 or 继续隐瞒</td></tr>
+    <tr><td>B6</td><td>11</td><td>得知妻子怀孕——祝福退出 or 剖白心意</td></tr>
+  </table>
+</div>
+<div id="tab-c" class="tab-content">
+  <p><em>核心命题：谁是真正的好女孩？代价是什么？</em></p>
+  <table class="branch-table">
+    <tr><th>节点</th><th>章节</th><th>选择</th></tr>
+    <tr><td>C1</td><td>4</td><td>是否打听陈曦母子近况</td></tr>
+    <tr><td>C2</td><td>6</td><td>得知陈曦即将博士毕业——放下 or 耿耿于怀</td></tr>
+    <tr><td>C3</td><td>8</td><td>婚礼上汪陈重归于好——干预 or 旁观</td></tr>
+    <tr><td>C4</td><td>9</td><td>得知两人矛盾加深——介入 or 不介入</td></tr>
+    <tr><td>C5</td><td>10</td><td>是否销毁当年录音的唯一备份</td></tr>
+    <tr><td>C6</td><td>11</td><td>陈曦精神崩塌求助——伸出援手 or 拒绝</td></tr>
+  </table>
+</div>
+
+<!-- ════════════════ 五、结局一 · 光照 ════════════════ -->
+<h2 id="ending1"><span class="section-num">05</span>结局一 · 光照</h2>
+<p class="text-muted" style="color:#7a9a7a;">✦ 何旭文线 · 在废墟上重建信仰</p>
+
+<div class="ending-box">
+  <div class="end-label a">光照</div>
+  <div class="end-theme">—— "我爱的不是那个'好女孩'。"</div>
+
+  <div class="flow-section">
+    <div class="flow-title">结局流程</div>
+    <div class="flow-chart">
+      <div class="flow-node"><span class="fn-label">职场→返乡</span><span class="fn-desc">地下办公室 · 秦朗结婚 · 旧物重现</span></div>
+      <div class="flow-node highlight"><span class="fn-label">婚礼</span><span class="fn-desc">音控室的对话 · 同一首歌 · 雨停彩虹</span></div>
+      <div class="flow-choice"><span class="arrow">→</span><span class="choice-a">接受邀请</span> 独处与坦白</div>
+      <div class="flow-node"><span class="fn-label">创业</span><span class="fn-desc">离开剧院 · 加入新团队</span></div>
+      <div class="flow-node highlight" style="border-left-color:#7a9a7a;"><span class="fn-label" style="color:#7a9a7a;">🧡 光照结局</span><span class="fn-desc">"你做过的事是你的一部分，我不需要你完美。"</span></div>
+    </div>
+  </div>
+
+  <div class="end-text">
+    <p>那一夜，他们在音控室坐到很晚。雨停后窗外真的有一道淡淡的彩虹。赵镜殊最终还是说出了那句话——不是告白，是坦白。关于宋老师、关于录音、关于那个她从十九岁起就锁在心底的秘密。</p>
+    <p>何旭文沉默了很久。久到赵镜殊以为他会起身离开。然后他说：<strong>"我爱的不是那个'好女孩'。我爱的是那个在雨天里告诉我长柄伞有多不方便的人。你做过的事是你的一部分——我不需要你完美。"</strong></p>
+    <p>那年秋天，她辞去了剧院的工作，加入了一家独立戏剧工作室。某天下午，法租界老洋房的天窗洒进来的阳光和大西北的光照如出一辙。她忽然明白——她不需要再赢了。她只需要活着，真实地、完整地、不再扮演地活着。</p>
+  </div>
+</div>
+
+<div class="scene-card full-script-card">
+  <div class="full-script-scroll" id="full-script-1">
+    <div class="scroll-hint" id="scroll-hint-1">
+      <span class="scroll-arrow">⬇</span> 滑动阅读完整剧本 · Scroll for more
+    </div>
+    <div class="scene-break">SCENE 1 · 音控室</div>
+<div class="stage-dir">场景字幕：思南公馆婚礼场地·音控室。雨刚停，窗外露出一道淡淡的彩虹。</div>
+<div class="stage-dir">音效：楼上传来的宾客笑闹声，杯盘碰撞声，隔着地板显得遥远而模糊。</div>
+<div class="stage-dir">音控室里只有两个人。何旭文坐在调音台前，屏幕上的歌单停在最后一首。赵镜殊站在门边，手还搭在门把手上。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（声音有些哑）</span>赵镜殊。</div>
+<div class="stage-dir">赵镜殊停下脚步，没有回头。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>陪我坐会儿，行吗？</div>
+<div class="stage-dir">她沉默了两秒，松开握在门把上的手。转身走回来，在最靠近门的折叠椅上坐下。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>二楼的烧鹅挺不错的，听说你爱吃。</div>
+<div class="stage-dir">她说着，从那个巨大的黑色运动书包里掏出一听已经不再冰凉的科罗娜，递给他。气泡在寂静的房间里发出微弱的沙沙声。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（接过，没有喝，只是看着罐身上凝结的水珠）</span>你写的那些故事，结局都是幸福的吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>嗯——（拉长了声音，侧过头对着他促狭地眨眨眼）真实的回答是，大多数故事根本没有结局。因为生活总在继续，人也总要往前走。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（低声）</span>那你有给自己写过结局吗？</div>
+<div class="stage-dir">赵镜殊没有立刻回答。她垂下眼睛，手指在膝盖上轻轻摩挲着帆布书包的肩带。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我写过一个。十九岁的时候写的——在一本破旧笔记本的最后一页。只有一句话。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（看着她）</span>什么话？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>如果输了，那就再赢一次。</div>
+<div class="stage-dir">何旭文的目光在她脸上停留了很久。她的表情平静，但眼睛里有什么东西在微微发光——不是泪光，是一种更硬的东西，像冰面下流动的水。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（缓缓地）</span>那你赢了吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑了一下）</span>我不知道。但至少，我还站在牌桌上。</div>
+<div class="stage-dir">音效：楼上突然爆发出一阵欢呼声——大概是新郎在敬酒。两个人同时朝天花板看了一眼，又同时收回目光，相视一笑。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>慕予跟我说过你的故事。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（挑眉）</span>她怎么说我的？</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（学沈慕予的语气，故意夸张）</span>"镜殊是我认识的最聪明、最勇敢的女孩子——当代简·奥斯汀预备役。"</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑出声）</span>她就喜欢把我往高了架。摔下来的时候可疼了。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>那我换个问题——你自己怎么说自己的？</div>
+<div class="stage-dir">赵镜殊收起笑容，看着他。音控室的灯光很暗，只有屏幕的蓝光打在他侧脸上，让他的轮廓显得比白天柔和了许多。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我——（停顿）我是一个在剧场里卖周边的小文员，月薪七千。干着一份每天在地下室里见不到天光的工作，领导PUA我，同事甩锅给我。我去年瞒着所有人考了研，初试过了，复试还没出结果。</div>
+<div class="stage-dir">她一口气说完，像是把这些话从身体里倒出来一样。然后看着何旭文的眼睛，像是在等他露出某种失望的表情。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>这就是真实的我。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（安静了一会儿）</span>那考研结果出来之后呢？你想做什么？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（愣住，显然没预想到这个问题）</span>我……没想过。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>那现在想想。</div>
+<div class="stage-dir">赵镜殊看着他，忽然有点想笑——这个人怎么这么奇怪。正常人听到刚刚那段自我介绍，要么同情她，要么安慰她，要么觉得她矫情。而何旭文问她：你之后想做什么？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（不由自主地笑了，笑完之后认真地想了想）</span>我想做戏剧。不是在地下室里卖周边的那种——是真的做戏剧。写剧本，做制作人，让那些和我一样的人走进剧场，看到自己的故事。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（眼睛亮了一瞬，嘴角有笑意）</span>那你辞职吧。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>啊？</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>我投你。你需要的启动资金我来出，亏了算我的，赚了——（笑了一下，很轻）赚了你请我吃饭就行。</div>
+<div class="stage-dir">赵镜殊看着他，好一会儿没说话。她忽然觉得眼眶有点发酸，但她拼命忍住了。她不能在一个才认识一天的人面前哭，那太丢人了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音有点发抖）</span>你是不是对所有萍水相逢的人都这么好？</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>没有。（他看着她，目光认真而坦然）我只对看得见的人好。</div>
+<div class="scene-break">SCENE 2 · 走廊</div>
+<div class="stage-dir">场景字幕：思南公馆婚礼场地·花园走廊。夜已深，宾客陆续散去。梧桐树上的装饰灯串在夜风中轻轻晃动。</div>
+<div class="stage-dir">赵镜殊从洗手间出来，在走廊上站了一会儿。她打开手机，看到微信上多了一个好友申请——何旭文。验证消息只有两个字：是我。</div>
+<div class="stage-dir">她盯着那两个字看了很久。指尖在屏幕上悬着，像是不知道该不该按下那个绿色的按钮。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（擦着手从洗手间出来，看到她站在走廊上，脚步顿住）</span>还没走？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（回头，下意识锁了手机屏幕）</span>……正要走。</div>
+<div class="stage-dir">何旭文走过来，和她并肩站在走廊上。两个人中间隔了一个人的距离，谁也没有说话。</div>
+<div class="stage-dir">一片梧桐叶从树上落下来，轻轻擦过赵镜殊的肩头。何旭文伸手，在半空中接住了它。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（低头看着手掌上的落叶）</span>上海要降温了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（侧过头看他，唇角带着一丝笑意）</span>不，上海迎来了它最好的季节。</div>
+<div class="stage-dir">何旭文闻言，抬眼看了她一眼。他的目光从她的眼睛，落在她微微弯起的嘴角上，又移开了。嘴角却跟着扬了起来。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>秋天的上海，我才是第一次来。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>那你应该多待几天。衡山路那边的梧桐全黄了的时候，整条街都像是在发光。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（沉默了一瞬）</span>那你愿意——带我去看看吗？</div>
+<div class="stage-dir">赵镜殊没有说话。她低下头，打开手机。好友申请通过了。</div>
+<div class="stage-dir">她打字——不是回答他的问题，而是一句完全不相干的话。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（发完消息，锁屏，抬头）</span>好了。我发给你了。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（手机震动，低头看了一眼，然后抬起眼睛，目光里有明亮的笑意）</span></div>
+<div class="stage-dir">屏幕显示：你已添加"赵镜殊"为好友。她的第一句消息是一串地址。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>周三晚上，这家小剧场上演一部实验话剧。票不贵，但很难抢。我给你留了一张。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（收起手机）</span>好。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（转身往门口走去，走了几步又停下来，回头）</span>何旭文。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>嗯？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>谢谢你。不是谢你帮我——是谢你让我觉得，我不用是那个"好女孩"也可以被看见。</div>
+<div class="stage-dir">她说完就快步走了。连何旭文的反应都没敢看。</div>
+<div class="stage-dir">字幕：何旭文站在走廊上，看着她急匆匆逃走的背影，低头笑了。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>谁说你不是好女孩。</div>
+<div class="scene-break">SCENE 3 · 老洋房</div>
+<div class="stage-dir">场景字幕：六个月后。法租界某老洋房顶楼。阳光从天窗洒进来，在木地板上铺开一片金色的光斑。</div>
+<div class="stage-dir">角落里的书桌上摊着一本写了一半的剧本，旁边的马克杯里泡着已经凉透的茶。</div>
+<div class="stage-dir">音效：楼下传来的咖啡机运作声，和轻轻的口哨声。</div>
+<div class="stage-dir">赵镜殊盘腿坐在地板上，面前摊开着笔记本电脑。屏幕上是她的研究生论文的答辩稿，但她一个字也写不进去。她侧过头看着窗外——那棵梧桐树的叶子已经完全落光了，光秃秃的枝干伸向冬日清透的蓝空。</div>
+<div class="stage-dir">楼梯上传来脚步声。何旭文端着一杯热牛奶走上来，在她身边坐下，把牛奶递到她手里。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>写了多少了？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（接过牛奶喝了一口，含含糊糊）</span>……写了很多。删了很多。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（笑）</span>正常。写作的本质就是不断重写。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你倒是很懂嘛。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>我不懂戏剧。（他看着她，眼神认真而温柔）但我懂你。你写出来的东西，一定不会差。</div>
+<div class="stage-dir">赵镜殊低头盯着杯子浮起的热气，沉默了一会儿。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>何旭文，我有件事要告诉你。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>嗯？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我十九岁的时候，做了一件事——一件我不知道该怎么界定的坏事。我举报了陈曦的母亲。他妈妈是我们高中的英语老师，她很坏，当众羞辱我，还利用职务帮陈曦抢占了我的自招名额。所以我想报复她。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（手指握着杯壁，指节泛白）</span>我利用了一个喜欢我的男孩——秦朗——让他帮我父亲递了举报材料。宋老师被撤职，自杀了。</div>
+<div class="stage-dir">她说完，没有看他。只是低着头盯着杯子里渐渐变凉的牛奶。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>如果你觉得你认识的赵镜殊不是这样的——你随时可以收回你的信任。我不怪你。</div>
+<div class="stage-dir">沉默。</div>
+<div class="stage-dir">几秒钟的沉默漫长得像几个小时。然后，她感觉到他伸出手——没有接杯子，没有挡开她的话——只是轻轻覆在她握着杯壁的那只手上。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>谢谢你告诉我。</div>
+<div class="stage-dir">赵镜殊猛地抬起头，眼眶发红。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>我不是在安慰你，我是真心的。你没有义务告诉我这些——你完全可以带着这个秘密永远活下去。但你选择说了。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（握紧她的手）</span>我爱的不是那个"好女孩"。我爱的是那个在雨天教我长柄伞有多不方便的人，是在慕予的婚礼上对所有人微笑但眼底有泪光的人，是会为一首纯音乐设计整场入场卡点的人。你做过的事是你的一部分——我不需要你完美。</div>
+<div class="stage-dir">赵镜殊的眼泪终于落了下来。一滴，两滴，落在牛奶里，无声地漾开一圈圈细小的涟漪。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音很轻，像在确认什么）</span>我不会再赢了，也不会再输了。我只是——</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（接过她的话，声音温柔得像窗外的冬日阳光）</span>——只是活在光里。</div>
+<div class="stage-dir">字幕：梧桐树的枝干在蓝天中伸展，天窗的光洒在两个并肩坐着的人身上。那是属于大西北的、毫无遮拦的光照。它一路跨越三千公里，穿过法租界老洋房的屋顶，毫无保留地落在她身上。</div>
+<div class="stage-dir">赵镜殊看向窗外——天很蓝，光很亮。</div>
+<div class="stage-dir">她忽然觉得，上海好像也没有那么冷了。</div>
+  </div>
+</div>
+
+<!-- ════════════════ 六、结局二 · 未竟之约 ════════════════ -->
+<h2 id="ending2"><span class="section-num">06</span>结局二 · 未竟之约</h2>
+<p class="text-muted" style="color:#6a8aaa;">✦ 秦朗线 · 有些爱意不需要以占有为终点</p>
+
+<div class="ending-box">
+  <div class="end-label b">未竟之约</div>
+  <div class="end-theme">—— "我女儿叫秦念。怀念的念。"</div>
+
+  <div class="flow-section">
+    <div class="flow-title">结局流程</div>
+    <div class="flow-chart">
+      <div class="flow-node"><span class="fn-label">新年</span><span class="fn-desc">返乡 · 秦朗婚礼 · 雪中送礼</span></div>
+      <div class="flow-node highlight"><span class="fn-label">重逢</span><span class="fn-desc">衡山路咖啡馆 · 五个小时的对话</span></div>
+      <div class="flow-choice"><span class="arrow">→</span><span class="choice-a">坦白录音</span> "我知道。我早就知道了。"</div>
+      <div class="flow-node highlight"><span class="fn-label">告别</span><span class="fn-desc">虹桥站 · 没有拥抱的告别</span></div>
+      <div class="flow-node" style="border-left-color:#6a8aaa;"><span class="fn-label" style="color:#6a8aaa;">💙 结局A · 真正的告别</span><span class="fn-desc">她只发了两个字："珍重。"然后汇入人海。</span></div>
+      <div class="flow-node" style="border-left-color:#c49a6c;"><span class="fn-label" style="color:#c49a6c;">💛 结局B · 如果时间可以重来</span><span class="fn-desc">赵镜殊回到乌鲁木齐。偶尔在街上遇到推着婴儿车的秦朗。小女孩叫她"阿姨好"。</span></div>
+    </div>
+  </div>
+
+  <div class="end-text">
+    <p><strong>「A · 真正的告别」</strong> 衡山路的咖啡馆门口。没有拥抱，没有握手。秦朗转身走向地铁站。赵镜殊看着他的背影越来越远——她想起那年在体育室的那个吻，痱子粉的味道盈满呼吸。那是她人生中最接近"被纯粹地爱过"的瞬间。有些人路过你的青春，留下一道永不褪色的光照。你不需要追上去——你只需要记得，那道光是真的。</p>
+    <p style="margin-top:16px;"><strong>「B · 如果时间可以重来」</strong> 赵镜殊回到乌鲁木齐，周末回家吃妈妈做的大盘鸡。有时会远远看到秦朗推着婴儿车，车里的小女孩扎着两个羊角辫，眼睛亮晶晶的——和他高中时一模一样。她蹲下来叫"阿姨好"。她忽然觉得——这样也挺好的。</p>
+  </div>
+</div>
+
+<div class="scene-card full-script-card">
+  <div class="full-script-scroll" id="full-script-2">
+    <div class="scroll-hint" id="scroll-hint-2">
+      <span class="scroll-arrow">⬇</span> 滑动阅读完整剧本 · Scroll for more
+    </div>
+    <div class="scene-break">SCENE 1 · 新年礼物</div>
+<div class="stage-dir">场景字幕：乌鲁木齐·赵镜殊家小区门口。大年初二的上午，积雪在阳光下白得刺眼。小区门口挂着红灯笼，地上散落着鞭炮的红色碎屑。</div>
+<div class="stage-dir">赵镜殊穿着厚重的羽绒服站在小区门口，呼出的白气在冷空气中凝成雾团。她手里捏着一个牛皮纸信封，没有封口。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（从一辆警车上下来，穿着便服的冬装，看到赵镜殊时明显愣了一下）</span>……你怎么在这儿？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑了笑，举起手中的信封）</span>来给你送结婚礼物。上次转账你不收，我想着还是当面给比较有诚意。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（没有接，看着她）</span>你怎么知道我今天值班？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你爸说的。他说你今天在局里值班，明天婚假才正式开始。</div>
+<div class="stage-dir">秦朗沉默了一会儿。风吹过来，吹乱了他额前的头发。他伸手接过了信封，没有打开看。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>……谢谢。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>不打开看看？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（摇摇头）</span>不用看。你送的东西，肯定是花了心思的。</div>
+<div class="stage-dir">赵镜殊低下头，看到自己白色羽绒服的拉链头上结了细细的冰霜。她笑了笑，嘴角牵起，又很快放下。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>秦朗，这些年我一直欠你一句话——</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（打断她，目光落在她身后的雪地上）</span>别说。不用说了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（抬起头，直视他的眼睛）</span>不，我必须说。（深吸一口气）对不起。那时候我利用了你。让你帮你爸爸递那封举报信。我不是因为正义才那么做的——我是被宋老师羞辱了，我想报复她。你只是……我最好用的工具。</div>
+<div class="stage-dir">她说完了。小区门外的世界忽然安静下来——没有鞭炮声，没有路人的脚步声，连风都停住了。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（沉默了很久。久到她觉得他不会回答了）</span>我知道。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（猛地抬头）</span>……什么？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你大二那年寒假回乌鲁木齐，我们一起吃烧烤的时候，你说漏嘴了。但那时候你已经在上海了，过得好像也不是太好。我就想，算了，你不知道我知道了。你就不用为难。</div>
+<div class="stage-dir">赵镜殊张了张嘴，发现自己说不出话。她张了好几次，最后只发出了一个很轻的、像叹息一样的声音。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>赵镜殊，我不怪你。那时候的我心甘情愿被你利用。你以为我不知道你喜欢什么样的男生？你以为我不知道你不是真的喜欢我——你只是需要我？</div>
+<div class="stage-dir">他笑了一下，那笑容里有种和她记忆中一模一样的东西——那种从高中时代就有的、简单而明亮的宽容。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>但我是真的喜欢过你。不是因为你利用我，不是因为你想赢——我就是喜欢你。在那个走廊上把巧克力掰成两半递给我的时候，你就已经是我想保护一辈子的人了。</div>
+<div class="stage-dir">赵镜殊的眼泪毫无预兆地滑了下来。冰凉的触感让她自己都吓了一跳。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（看着她哭，沉默了一会儿，从口袋里掏出一块手帕——深蓝格子，叠得整整齐齐）</span>给。</div>
+<div class="stage-dir">赵镜殊接过来，擦了一下眼睛，然后看着那块手帕笑了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你居然还用这个。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>我老婆给我买了好几块。她说刑警在外面跑，纸巾不顶用。</div>
+<div class="stage-dir">提到"老婆"两个字的时候，他的语气自然地柔软了一下。赵镜殊注意到了。她低下头，把信封装进自己的羽绒服口袋里。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>那——祝你幸福。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你也是。</div>
+<div class="stage-dir">她转身走了。积雪在脚下发出咯吱咯吱的声响。她没有回头。秦朗站在原地，看着她走远的背影，直到那个穿着白色羽绒服的影子拐过街角，消失在新年红彤彤的街景之中。</div>
+<div class="scene-break">SCENE 2 · 衡山路咖啡馆</div>
+<div class="stage-dir">场景字幕：一年后·上海。深秋的衡山路，梧桐叶落了一地，整条街都浸在一种金黄色的光里。</div>
+<div class="stage-dir">咖啡馆的落地窗前，赵镜殊和秦朗面对面坐着。秦朗穿着便装，面前放着一杯已经喝了一半的美式。赵镜殊面前是一杯拿铁，奶泡上拉着一朵精致的拉花。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（低头搅了搅咖啡，声音低沉）</span>汪明珠的案子结了。陈曦自首了。</div>
+<div class="stage-dir">赵镜殊的手指在杯壁上收紧了一下。她垂下眼睛，看着那朵拉花慢慢塌陷下去。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>嗯。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>我来上海出差，主要是为了调取一些证据。顺便——（他抬起眼睛看着她）想当面问你一件事。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（抬起头，目光平静）</span>你问。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>那份录音的原始文件，你还有吗？</div>
+<div class="stage-dir">沉默。咖啡馆的背景音乐——一首老爵士——在两人的沉默中显得格外清晰。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>有。在我老家卧室的抽屉里。一个U盘。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你打算怎么处理？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（端起咖啡喝了一口，放下。杯底在托盘上发出轻轻的一声响）</span>不知道。留着它，好像是我的罪证。毁了它——（她顿了一下，声音变轻）好像也改变不了什么了。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>赵镜殊，你不是检察官，不是法官，甚至不是那个举报制度的公民——你只是一个十九岁的高中生，被老师当众侮辱了。你的愤怒是真实的，你的反击也是真实的。至于后续发生的所有事——（他看着她，眼神里有一种经历过太多案件后的平静）那是命运的走向，不是你一个人的错。</div>
+<div class="stage-dir">赵镜殊看着他，眼眶微微泛红。但她没有哭。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你专程来上海，就是为了跟我说这个？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（摇摇头，苦笑）</span>我专程来上海，是因为我想亲眼看看——你现在过得好不好。</div>
+<div class="stage-dir">赵镜殊愣了一下。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你朋友圈里从来不发自拍。只发剧场的海报和你研究生论文的致谢。你妈有时候给我妈打电话，说你忙得很，周末都不休息。我就想来看一眼。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音有些发颤）</span>那你觉得我过得好吗？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（认真地看着她，嘴角有一丝极淡的笑意）</span>你看起来……像是终于活成了你自己的样子。</div>
+<div class="stage-dir">赵镜殊终于笑了。那笑容和她高中时一样——亮晶晶的眼睛弯起来，嘴角的弧度带着一点狡黠和骄傲。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>那你呢？当爸爸的感觉怎么样？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>累得要死。（他说着，但脸上的表情分明是满足的）不过值。我女儿长得像我。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>那挺好的。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>不好啊，一个女孩子长我的脸——</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（忍俊不禁，打断他）</span>秦朗。你长得又不丑。</div>
+<div class="stage-dir">秦朗被她这句话噎住了。他低头喝了一口咖啡，耳朵根微微泛红——和高中时一模一样。</div>
+<div class="stage-dir">室外有一阵风吹过，梧桐叶纷纷扬扬地落下来，在落地的玻璃窗外铺成一片金黄色的幕帘。两个隔着咖啡桌坐着的人，像是隔着一整段漫长的青春。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（轻声）</span>赵镜殊。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>嗯？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你以后……要好好的。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你也是。要当一个好爸爸。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>嗯。</div>
+<div class="scene-break">SCENE 3 · 站台与将来</div>
+<div class="stage-dir">场景字幕：上海虹桥站。候车大厅里人潮涌动。</div>
+<div class="stage-dir">赵镜殊送秦朗到安检口。两个人的脚步都不快。广播里在播放列车检票的信息，声音一重一轻，像某种听不见节拍的心跳。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（停下脚步）</span>送到这里就行了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>好。</div>
+<div class="stage-dir">她站在原地，看着他。她穿着一件驼色的大衣，头发比去年长了一些，在脑后松松散散地扎了一个马尾。虹桥站的阳光从巨大的玻璃穹顶倾泻下来，把她整个人照得很明亮。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（看着她，忽然开口，声音很轻，像是说给自己听的）</span>我高中的时候，最大的梦想就是带你离开乌鲁木齐。去一个你这样的女孩子该去的地方。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（低声）</span>我去了。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（点点头）</span>嗯。你去了。</div>
+<div class="stage-dir">他笑了一下——不是那种在高中时追着她跑的阳光灿烂的笑，而是一种释然的、温和的、属于中年的微笑。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>我女儿叫秦念。怀念的念。</div>
+<div class="stage-dir">赵镜殊的呼吸停了一瞬。她低下头，用力地眨了几下眼睛。然后她抬起头，对他露出一个同样释然的微笑。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>好名字。</div>
+<div class="stage-dir">她目送他走进安检通道，他的背影在人海中模糊成一个小小的黑点。他在通道尽头回了一次头，远远地朝她挥了一下手——然后转身，消失在人潮里。</div>
+<div class="stage-dir">字幕：赵镜殊一个人站在虹桥站的巨大穹顶下。广播声、脚步声、行李箱的滚轮声——所有的声音都在她周围流动着，像一条永不停息的河。</div>
+<div class="stage-dir">她拿出手机，打开微信。点进秦朗的头像——他的头像还是那张穿着警服的侧面照，干练又沉稳。他们的聊天记录停留在去年大年初二的那条转账通知上。</div>
+<div class="stage-dir">她打了一行字，又删掉。又打了一行字，又删掉。</div>
+<div class="stage-dir">最后她只发了两个字：珍重。</div>
+<div class="stage-dir">她按下发送键，锁上屏幕，把手机放进口袋。然后她转身，朝地铁站走去——和所有平凡的日子一样，汇入人群之中。</div>
+<div class="stage-dir">字幕：秋日的阳光穿过虹桥站的玻璃穹顶，在她身后落下一道长长的影子。她依然没有回头。她知道——有些人，路过你的青春，留下一道永不褪色的光照。你不需要追上去。你只需要记得——那道光，是真的。</div>
+  </div>
+</div>
+
+<!-- ════════════════ 七、结局三 · 好女孩 ════════════════ -->
+<h2 id="ending3"><span class="section-num">07</span>结局三 · 好女孩</h2>
+<p class="text-muted" style="color:#b07868;">✦ 陈曦线 · 好女孩不是天生的，是每一次选择的总和</p>
+
+<div class="ending-box">
+  <div class="end-label c">好女孩</div>
+  <div class="end-theme">—— "我们不是好女孩。我们只是活下来了。"</div>
+
+  <div class="flow-section">
+    <div class="flow-title">结局流程</div>
+    <div class="flow-chart">
+      <div class="flow-node"><span class="fn-label">返乡</span><span class="fn-desc">打听宋老师近况 · 得知自杀</span></div>
+      <div class="flow-node highlight"><span class="fn-label">婚礼</span><span class="fn-desc">陈曦与汪明珠重归于好</span></div>
+      <div class="flow-choice"><span class="arrow">→</span><span class="choice-a">介入</span> 联系陈曦 / <span class="choice-b">旁观</span> 继续生活</div>
+      <div class="flow-node" style="border-left-color:#c49a6c;"><span class="fn-label" style="color:#c49a6c;">🧡 结局A · 直面深渊</span><span class="fn-desc">去墓前道歉 → 销毁U盘 → 陈曦获救 → 汪明珠重新开始</span></div>
+      <div class="flow-node" style="border-left-color:#b07868;"><span class="fn-label" style="color:#b07868;">💔 结局B · 深渊回望</span><span class="fn-desc">悲剧发生 · 陈曦死刑 · 赵镜殊继续扮演好女孩</span></div>
+      <div class="flow-node" style="border-left-color:#8a7a6a;"><span class="fn-label" style="color:#8a7a6a;">🖤 结局C · 沉默的共谋</span><span class="fn-desc">沉默与保全 · 戴着钻戒继续赢下去</span></div>
+    </div>
+  </div>
+
+  <div class="end-text">
+    <p><strong>「A · 直面深渊」</strong> 赵镜殊在2025年的冬天回到乌鲁木齐。她直接去了安宁渠——宋老师的墓前，跪下，说出那声迟到十六年的"对不起"。然后她去了精神卫生中心。透过病房的玻璃窗，她看到陈曦坐在床上，手里捧着《百年孤独》。他抬起头看到窗外的人，对她露出一个很淡很淡的微笑。<strong>2026年春天，汪明珠在乌鲁木齐的一家广告公司找到了工作。本故事中所有人物，没有赢家也没有输家——他们只是都活了下来。</strong></p>
+    <p style="margin-top:12px;"><strong>「B · 深渊回望」</strong> 赵镜殊赶到了那间老房子。客厅里弥漫着大盘鸡的香气，汤汁泼洒在地上。陈曦坐在沙发上，双手沾满油渍和血渍。法庭上他被判死刑。她坐在旁听席上——她知道她本可以阻止这一切。</p>
+    <p style="margin-top:12px;"><strong>「C · 沉默的共谋」</strong> 她没有回复陈曦的消息。她继续发朋友圈——高级餐厅、闪亮的钻戒、岁月静好。她赢了。她一直赢。但站在废墟的顶端，她是唯一的幸存者，也是唯一的凶手。</p>
+  </div>
+</div>
+
+<div class="scene-card full-script-card">
+  <div class="full-script-scroll" id="full-script-3">
+    <div class="scroll-hint" id="scroll-hint-3">
+      <span class="scroll-arrow">⬇</span> 滑动阅读完整剧本 · Scroll for more
+    </div>
+    <div class="scene-break">SCENE 1 · 墓碑</div>
+<div class="stage-dir">场景字幕：乌鲁木齐郊外墓园。冬日午后，天色灰白，远处的天山山脉覆盖着终年不化的积雪。</div>
+<div class="stage-dir">墓园很安静，只有风穿过枯草的声音。赵镜殊穿着一件黑色的长大衣，独自站在一块不起眼的墓碑前。墓碑上的照片里是一张中年女人的脸——严厉的、刻薄的面容，在学校里曾让无数学生胆寒。</div>
+<div class="stage-dir">音效：风穿过墓碑之间的缝隙，发出细小的呜咽声。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音干涩）</span>宋老师，我来看您了。</div>
+<div class="stage-dir">她从包里拿出一束白色的菊花，放在墓碑前。花茎碰到冰冷的石碑，发出极轻微的一声响。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我一直不敢来。十六年了。我不敢来。</div>
+<div class="stage-dir">她蹲下来，用手拂去墓碑底座上的一层薄雪。她的指尖冻得通红，但她没有停。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我不是来请求您原谅的。您不会原谅我——如果我是您，我也不会。您做错了很多事，您受贿、您羞辱学生、您利用职权给陈曦抢名额……但这不意味着我应该成为审判您的那个人。我做了那件事——那封匿名举报信——不是为了正义，是为了报复。</div>
+<div class="stage-dir">她停下来。风很大，吹乱了她的头发。她伸手把碎发别到耳后。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>宋老师，您的儿子——陈曦——他现在在精神病院里。因为他觉得他得了艾滋病，觉得自己的人生被毁了。其实他没有病。他什么病都没有。他只是太相信自己的失败了。</div>
+<div class="stage-dir">她的声音终于哽住了。她低下头，肩膀微微颤抖，但她没有发出哭声。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（很久之后，声音沙哑地）</span>我把录音毁了。</div>
+<div class="stage-dir">她从口袋里掏出那个U盘——一个不起眼的黑色塑料U盘，已经在她的抽屉里躺了十六年。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我留着它，像是在留着我的罪证。我以为只要不销毁它，我就不算彻底逃脱罪责……但十六年了，宋老师，我背着它太久了。我背不动了。</div>
+<div class="stage-dir">她把U盘放在墓碑前。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我放下了。</div>
+<div class="stage-dir">她站起身，腿有些发麻。风吹过墓园，那束白菊的花瓣轻轻颤动着。墓碑上的照片里，宋老师的脸依然严厉，但在冬日下午柔和的光线下，看起来也只不过是一个疲惫的、不甘心的女人。</div>
+<div class="stage-dir">赵镜殊转身，走出了墓园。</div>
+<div class="scene-break">SCENE 2 · 病院</div>
+<div class="stage-dir">场景字幕：乌鲁木齐市精神卫生中心·单人病房。走廊里弥漫着消毒水的气味，窗外是灰白色的天空，光秃秃的树枝在风中摇晃。</div>
+<div class="stage-dir">赵镜殊站在病房门口。透过门上的玻璃窗，可以看到里面坐着一个穿病号服的男人——陈曦。他比上次见面时瘦了很多，头发剪短了，金丝边眼镜的镜片有一道裂纹。但他坐得很直，面前的桌上摊着一本翻旧了的书。</div>
+<div class="stage-dir">护士朝她点点头，打开了门。</div>
+<div class="stage-dir">音效：门锁转动的声音。</div>
+<div class="stage-dir">陈曦没有立刻抬头。他翻了一页书，用笔在上面划了一行，然后才慢吞吞地抬起眼睛。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（看到赵镜殊，他愣了一瞬。然后他牵动嘴角，露出一个很淡的笑）</span>……好久不见。</div>
+<div class="stage-dir">赵镜殊在门口的塑料凳子上坐下来。两个人之间隔了两米的距离。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你在看什么书？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（拿起书，朝她亮了亮封面）</span>《百年孤独》。马尔克斯的。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>好看吗？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（想了想）</span>以前上课的时候看不懂，觉得太乱了。现在看——（他笑了一下，很淡）觉得刚刚好。人生本来就是乱的，不怪马尔克斯。</div>
+<div class="stage-dir">赵镜殊看着他的脸——窗外的光照在他脸上，在她记忆中，他永远是那个穿着校服坐在她旁边的少年，侧脸被夕阳镀上一层薄薄的金光。但现在他的眼窝微微凹陷，法令纹比同龄人深得多，像是一根被过度拉扯的橡皮筋，已经失去了弹回去的能力。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>陈曦。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>嗯？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你母亲的事——是我做的。</div>
+<div class="stage-dir">陈曦翻书的手停住了。他没有抬头，只是看着那一页书，但书页上的文字像是全都变成了一群陌生的符号。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（声音很低）</span>……我知道。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你知道？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>你忘了——我和你坐了三年同桌。你撒谎的时候，左边眉毛会微微往上挑。你那时候向我坦白"我有一件事要告诉你"的时候，就是这个表情。</div>
+<div class="stage-dir">赵镜殊愣住了。她张了张嘴，发现自己什么也说不出来。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（放下书，抬起眼睛，他的目光很平静）</span>我在看守所里想了很多事。我想过——如果那封举报信不是你写的，我现在会是什么样？我会去北外吗？我母亲会还活着吗？我会变成一个正常的人吗？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>我想了很久。最后我发现，答案不重要了。因为"如果"不是现实。现实是——我母亲确实是受贿了。她确实在用自己的权力给我铺路。你举报的每一件事，都是真的。区别只在于——你是为了正义，还是为了报复。但结果是一样的。我母亲被撤职，自杀了……我恨的不是你，赵镜殊。我恨的是我自己。</div>
+<div class="stage-dir">他的眼眶没有红，声音也没有抖。他只是用那种平静得近乎冷漠的语气，说出了一句他大概在无数个深夜里对自己重复过无数次的话。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>我恨的是——我明明看到了我母亲在变成什么样的人。但我没有阻止她。因为我太想要那个自招名额了。</div>
+<div class="stage-dir">病房里安静了很久。窗外的风摇晃着那棵枯树，发出沙沙的声响，像是什么东西在缓慢地碎裂。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（很久之后，声音发哑）</span>陈曦，你会恨我一辈子吗？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>不会。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>为什么？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（他没有直接回答。他低头看着手中的书，手指轻轻摩挲着书页的边缘）</span>高中的时候，有一次你听歌，分了我一只耳机。</div>
+<div class="stage-dir">赵镜殊愣住了。她没有想到他会提起这件事。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>里面放的是周杰伦。那时候我们坐靠窗的位置，自习课的夕阳照进来，把你的头发照成金色的。你趴在桌上，闭着眼睛，跟着旋律轻轻哼唱。我半边耳朵里是你的呼吸，另外半边耳朵里是周杰伦的《彩虹》。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>那时候我觉得，如果时间能停在这一刻就好了。</div>
+<div class="stage-dir">他抬起头，看着她的眼睛。那双眼睛里有光——很淡，但确实亮着。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>赵镜殊，你还记得吗？</div>
+<div class="stage-dir">赵镜殊看着他，终于没有忍住眼眶里的泪水。她别过头去，用袖子擦了一下眼睛，然后转回来。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音很轻）</span>我记得。那是我高中时代最快乐的时刻之一。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（点点头）</span>那不就够了。</div>
+<div class="scene-break">SCENE 3 · 安宁渠的尽头</div>
+<div class="stage-dir">场景字幕：三个月后。春天来了，乌鲁木齐街头的积雪已经彻底融化。安宁渠边上的柳树抽出了新芽，嫩绿嫩绿的。</div>
+<div class="stage-dir">陈曦穿着一件干净的白色衬衫，外面套着一件深灰色的夹克，站在安宁渠边上。他的头发剪得很短，整个人看起来干净利落了许多。</div>
+<div class="stage-dir">赵镜殊走到他身边。两个人并肩站在河边，看着浑浊的河水在春日的阳光下缓缓流淌。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（注视着水面）</span>医生说我可以出院了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我知道。我来接你。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>你不需要对我负责。你不需要因为那件事……觉得欠我什么。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我不是因为欠你才来的。</div>
+<div class="stage-dir">她顿了顿，转过头看着他。她的脸上没有愧疚、没有同情——只有一个老同学在春天里约好了一起出去走走的平静表情。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我是因为我想来看看——那个坐在我旁边、用我的耳机听周杰伦的人，现在过得好不好。</div>
+<div class="stage-dir">陈曦侧过头看她。春风吹动他额前的短发，他的眼镜上反射出安宁渠水面的粼粼波光。他没有说话。但有一滴眼泪从镜片下方滑落——不是悲伤，也不是感动。是那种在漫长的冬天之后，忽然发现春天真的会来的茫然和释然。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（声音有些哑，带着极淡的笑意）</span>那你看完了吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（点点头，笑了）</span>看完了。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>结论呢？</div>
+<div class="stage-dir">赵镜殊没有回答。她伸出手——那只手在半空中悬停了一秒，然后落在他的手臂上，轻轻拍了两下，就像高中时她每次给同桌递试卷时一样自然。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>走吧，请你吃大盘鸡。我妈妈做的，比外面餐馆的好吃。</div>
+<div class="stage-dir">陈曦低头看着她的手——只是很快的一瞥。然后他用力吸了一下鼻子，扯出一个笑容。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>那我要加面。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑出声来）</span>你还是和以前一样。</div>
+<div class="stage-dir">字幕：他们沿着安宁渠并肩走着。春天的阳光毫无遮拦地洒下来——就像赵镜殊所说的，乌鲁木齐拥有全国最慷慨的光照。河面上浮着一层碎金，柳枝在风中摇动，像在轻声说着属于这个春天的秘密。</div>
+<div class="stage-dir">字幕：那天晚上，陈曦给她发了一条微信。只有四个字：面很好吃。</div>
+<div class="stage-dir">赵镜殊看着那条消息，在床上坐了很久。然后她给她那本躺在抽屉里吃灰了大半年的剧本打下了结尾的第一行字——</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（在笔记本上的独白）</span></div>
+<div class="stage-dir">我们不是好女孩。</div>
+<div class="stage-dir">我们只是活下来了。</div>
+<div class="stage-dir">而活下来这件事本身——</div>
+<div class="stage-dir">就已经是另一种胜利。</div>
+  </div>
+</div>
+
+<!-- ════════════════ 八、核心博弈场景 ════════════════ -->
+<h2 id="core-scene"><span class="section-num">08</span>核心博弈场景</h2>
+<p class="text-muted">思南公馆婚礼 · After Party · 四条命运在一个夜晚交汇</p>
+
+<div class="mermaid-wrap">
+  <div class="mm-title">✦ 人物轨迹</div>
+  <div class="mermaid">
+sequenceDiagram
+    participant Z as 赵镜殊
+    participant H as 何旭文
+    participant W as 汪明珠
+    participant C as 陈曦
+    
+    Note over Z: 音控室独处
+    H->>Z: 怎么一个人躲在这儿？
+    Z->>H: 我在享受清净
+    
+    Note over W: 走廊埋伏
+    W->>H: 何学长——好巧呀
+    H->>W: 汪小姐，晚上好（冷淡）
+    
+    Note over Z: 全程站在阴影里听着
+    H->>W: 我已经有人陪我逛了
+    H->>Z: 赵镜殊，after party是不是要开始了？
+    Z->>W: 明珠，你今天真漂亮（微笑）
+    Note over W: 那笑容让她不寒而栗
+    
+    C->>Z: 你赢了。你一直都在赢。
+    Note over C: 转身消失在夜色中
+  </div>
+</div>
+
+<div class="scene-card">
+  <div class="scene-header">走廊 · 交锋</div>
+  <div class="scene-location">思南公馆 · 走廊灯串在夜风中晃动</div>
+  <div class="stage-dir">△ 赵镜殊从音控室出来，脚步在楼梯口顿住了。楼梯拐角处，汪明珠靠在墙上，亮片裙在昏暗的光线下闪烁。她面前是何旭文，他们之间的距离恰好是一个人的安全距离。</div>
+  <div class="dialogue"><span class="speaker">汪明珠：</span><span class="mood">（声音甜腻）</span>你不会是故意躲着我吧？</div>
+  <div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（礼貌到冷淡）</span>怎么会。</div>
+  <div class="stage-dir">△ 赵镜殊站在楼梯上方的阴影里。她没有出声。她的目光掠过汪明珠——亮片裙、高光、刻意调整的站姿。然后落在何旭文的背影上——那个站姿她今天见过一次，在音控室门口。她忽然有点想笑——这个人拒绝人的方式和拒绝实习生转正时的肢体语言一模一样。</div>
+  <div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（自然侧过头朝向楼梯上方）</span>赵镜殊，after party是不是要开始了？</div>
+  <div class="stage-dir">△ 她从阴影中走出来。两人的目光在走廊半明半暗的光线中撞上——赵镜殊的，亮晶晶的、温和的、带着标准的微笑。汪明珠的——震惊、嫉妒、来不及掩饰的恨意。</div>
+  <div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（微笑着，语气和高中时一样温和自然）</span>明珠。你今天真漂亮。</div>
+  <div class="stage-dir">△ 这句话太自然了。自然到像是一句真诚的赞美。但汪明珠看着那双毫无破绽的眼睛——她不确信赵镜殊是在夸她，还是在说她"看起来像是整过的"。</div>
+  <div class="stage-dir">△ 何旭文经过赵镜殊身边时，声音压到只有她能听见——带着笑意。</div>
+  <div class="dialogue"><span class="speaker">何旭文：</span>你故意的。</div>
+  <div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（没有转头，同样压低声音）</span>何先生，我只是一个无辜的主持人。你说的每一桩事，都与我无关。</div>
+  <div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（上了两级台阶，没有回头）</span>不。你全程站在楼梯上听着。你一个字都没落下。</div>
+  <div class="stage-dir">△ 她没有回答。对着他的背影无声地笑了——像是在一场棋局中，发现了一个能看懂自己棋路的人。</div>
+</div>
+
+<div class="key-visual">
+  <div class="kv-text">好女孩</div>
+  <div class="kv-sub">WHO IS THE GOOD GIRL</div>
+</div>
+
+<!-- ════════════════ 九、机制与美术 ════════════════ -->
+<h2 id="mechanics"><span class="section-num">09</span>机制与美术风格</h2>
+
+<div class="world-card">
+  <div class="city-name">核心机制</div>
+  <p><strong>抉择系统</strong> — 关键节点二选一/三选一，影响好感度与路线锁定</p>
+  <p><strong>良心值（隐性）</strong> — 每个选择累积"良心值"，影响结局走向。赵镜殊是否会走上和原著一样的路，取决于你。</p>
+  <p><strong>回忆碎片</strong> — 正确选择解锁高中回忆：巧克力、3000米、体育室的吻、录音的真相</p>
+  <p><strong>朋友圈系统</strong> — 措辞选择影响角色关系。配什么图、用什么文案、对谁可见——都是人设的一部分。</p>
+</div>
+
+<div class="world-card">
+  <div class="city-name">美术风格</div>
+  <p><strong>立绘</strong> — 厚涂写实，光影强调。"光照"是全篇核心视觉。</p>
+  <p><strong>UI</strong> — 暖白底色搭配淡粉、淡蓝与金色点缀，胶片质感拼贴风。</p>
+  <p><strong>过场插画</strong> — 水彩质感，关键节点用"光影切换"表现赵镜殊的双面人格。</p>
+</div>
+
+<div class="world-card">
+  <div class="city-name">音乐参考</div>
+  <p><strong>主题曲意象</strong> — Richard Clayderman《梦中的婚礼》</p>
+  <p><strong>核心曲目</strong> — 小众乐队纯音乐《我爱你》</p>
+  <p><strong>氛围音乐</strong> — 钢琴+弦乐。冬不拉在上海场景中隐性出现——像是故乡的记忆在异乡的拐角突然击中你。</p>
+</div>
+
+</div> <!-- /container -->
+
+<footer>
+  <p>好女孩 · 改编自系列小说《光照》《梦中的婚礼》《谁是好女孩》</p>
+  <p>游戏剧本设计 &amp; 立项方案 · 2026</p>
+</footer>
+
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+function toggleTOC() {
+  document.getElementById('tocPanel').classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  var p = document.getElementById('tocPanel'), b = document.querySelector('.toc-toggle');
+  if (!p.contains(e.target) && !b.contains(e.target)) p.classList.remove('open');
+});
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+window.addEventListener('scroll', function(){
+  document.getElementById('backTop').classList.toggle('visible', window.scrollY > 600);
+});
+
+(function() {
+  if (typeof mermaid === 'undefined') {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+    s.onload = function() {
+      mermaid.initialize({
+        theme: 'base',
+        themeVariables: {
+          background: '#fffcf8',
+          primaryColor: '#f7f3ee',
+          primaryBorderColor: '#c49a6c',
+          primaryTextColor: '#3a3530',
+          lineColor: '#c49a6c',
+          secondaryColor: '#f0ece6',
+          tertiaryColor: '#faf5ee',
+          fontFamily: '"Noto Serif SC", serif'
+        }
+      });
+      mermaid.run({ nodes: document.querySelectorAll('.mermaid') });
+    };
+    document.head.appendChild(s);
+  } else {
+    mermaid.run({ nodes: document.querySelectorAll('.mermaid') });
+  }
+})();
+
+// ─── 剧本滚动提示 ───
+document.querySelectorAll('.full-script-scroll').forEach(function(container) {
+  var hint = container.querySelector('.scroll-hint');
+  if (!hint) return;
+  container.addEventListener('scroll', function() {
+    if (container.scrollTop > 20) {
+      hint.classList.add('hidden');
+    } else {
+      hint.classList.remove('hidden');
+    }
+  });
+  // Click on hint scrolls down
+  hint.addEventListener('click', function() {
+    container.scrollBy({ top: 300, behavior: 'smooth' });
+  });
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好女孩 · 角色卡片</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a0a;
+  color: #e0d8d0;
+  font-family: 'Noto Sans SC', -apple-system, sans-serif;
+  padding: 40px 20px;
+}
+.container { max-width: 1200px; margin: 0 auto; }
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+.header::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c8a96e, transparent);
+  margin: 20px auto;
+}
+.header h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 3.2em;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, #f5e6c8 0%, #c8a96e 50%, #a08050 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.header .subtitle {
+  font-size: 0.95em;
+  color: #8a7a6a;
+  letter-spacing: 0.3em;
+  margin-top: 8px;
+}
+
+.section-label {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1em;
+  letter-spacing: 0.2em;
+  color: #c8a96e;
+  border-left: 3px solid #c8a96e;
+  padding-left: 15px;
+  margin-bottom: 30px;
+  margin-top: 50px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1a1816 0%, #141210 100%);
+  border: 1px solid #2a2520;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.card:hover {
+  border-color: #c8a96e;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(200,169,110,0.08);
+}
+
+.card-image {
+  width: 100%;
+  height: 280px;
+  background-size: cover;
+  background-position: center 30%;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image .portrait-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.95) 100%);
+}
+
+.card-image .badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(200,169,110,0.9);
+  color: #0a0a0a;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.card-body {
+  padding: 24px;
+}
+.card-body .name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #f0e0c8;
+  margin-bottom: 2px;
+}
+.card-body .name-sub {
+  font-size: 0.85em;
+  color: #c8a96e;
+  margin-bottom: 4px;
+}
+.card-body .tagline {
+  font-style: italic;
+  color: #8a7a6a;
+  font-size: 0.9em;
+  border-left: 2px solid #3a3028;
+  padding-left: 12px;
+  margin: 10px 0 14px 0;
+}
+
+.info-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.info-item {
+  font-size: 0.8em;
+  color: #8a7a6a;
+}
+.info-item strong {
+  color: #c8a96e;
+  font-weight: 500;
+}
+
+.desc {
+  font-size: 0.85em;
+  line-height: 1.7;
+  color: #c0b4a8;
+  margin-bottom: 14px;
+}
+
+.trait-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.trait {
+  background: rgba(200,169,110,0.12);
+  border: 1px solid rgba(200,169,110,0.2);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  color: #c8a96e;
+}
+
+.love-meter {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #2a2520;
+}
+.love-meter-label {
+  font-size: 0.75em;
+  color: #6a5a4a;
+  margin-bottom: 4px;
+}
+.love-bar {
+  height: 4px;
+  background: #2a2520;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.love-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c8a96e, #f0d8a0);
+}
+
+/* 特殊卡片 - 主角 */
+.card-protagonist {
+  grid-column: 1 / -1;
+  background: linear-gradient(145deg, #1e1a14 0%, #16120e 100%);
+  border-color: #c8a96e;
+}
+.card-protagonist .card-image { height: 360px; }
+
+.card-protagonist .badge-main {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #c8a96e;
+  color: #0a0a0a;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.dual-portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.dual-portraits .side {
+  position: relative;
+  overflow: hidden;
+}
+.dual-portraits .side-label {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  letter-spacing: 0.15em;
+  color: #f0e0c8;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  background: rgba(0,0,0,0.5);
+  padding: 2px 12px;
+  border-radius: 10px;
+}
+
+/* 关系图 */
+.relation-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: linear-gradient(145deg, #1a1816 0%, #141210 100%);
+  border: 1px solid #2a2520;
+  border-radius: 16px;
+}
+.relation-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1em;
+  color: #c8a96e;
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+.relation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+.relation-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #2a2520;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+.relation-item .rel-name {
+  color: #f0e0c8;
+  font-weight: 600;
+}
+.relation-item .rel-type {
+  color: #c8a96e;
+  font-size: 0.85em;
+  margin: 2px 0 6px 0;
+}
+.relation-item .rel-desc {
+  color: #8a7a6a;
+}
+
+@media (max-width: 640px) {
+  .header h1 { font-size: 2em; }
+  .card-grid { grid-template-columns: 1fr; }
+  .dual-portraits { grid-template-columns: 1fr; }
+  .dual-portraits .side { height: 240px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>好 女 孩</h1>
+  <div class="subtitle">G A M E &nbsp; C H A R A C T E R &nbsp; F I L E S</div>
+</div>
+
+<!-- ═══════════════ 篇章一：主控 ═══════════════ -->
+<div class="section-label">篇章一 · 主角</div>
+<div class="card-grid">
+  <div class="card card-protagonist">
+    <div class="card-image" style="background-image: url('立绘_赵镜殊_画面A.jpg'); background-color: #1a1510;">
+      <div class="portrait-overlay"></div>
+      <div class="badge">✦ 主控化身</div>
+      <div class="badge-main">📖 完成阅读 · 你即将成为她</div>
+    </div>
+    <div class="card-body">
+      <div class="name">赵镜殊</div>
+      <div class="name-sub">Zhao Jingshu · 29岁 · 剧院执行制作 / 同济硕士在读</div>
+      <div class="tagline">"如果输了，那就再赢一次。"</div>
+      
+      <div class="info-row">
+        <div class="info-item"><strong>生日</strong> 1996年秋</div>
+        <div class="info-item"><strong>MBTI</strong> INTJ</div>
+        <div class="info-item"><strong>籍贯</strong> 新疆乌鲁木齐</div>
+        <div class="info-item"><strong>声线</strong> 沉稳清亮，娓娓道来</div>
+      </div>
+
+      <div class="desc">
+        <strong>「伪装形态：人畜无害的小白花」</strong><br>
+        初次见面，你看到的是一张秀丽端方的脸——白皙的皮肤，温顺地垂在肩头的长发，笑起来亮晶晶的眼睛。她穿着一件平价却整洁的仿羊毛大衣，背着一个沉甸甸的黑色帆布书包，说话时永远带着标准的、有些刻板的职业微笑。<br>
+        "好的，容姐。""收到，我尽快处理。""不好意思王总，是我没有跟进到位。"——她的顺从像一件穿得妥帖的外套，脱不下来。<br><br>
+        <strong>「真面目：黑莲花」</strong><br>
+        但如果你看到她在深夜的出租屋里，对着电脑上拟录取名单的那个笑容——你就知道，这件外套从来都不是她的本色。<br>
+        她能在被领导当众甩锅时握紧笔默不作声，在工位上帮所有人擦屁股的同时默默备考研究生，在不动声色间完成一场跨越十年的阶级跃迁。她的温柔是最大的伪装，她的耐心是最可怕的武器。
+      </div>
+
+      <div class="trait-list">
+        <span class="trait">高智商</span>
+        <span class="trait">演技精湛</span>
+        <span class="trait">极端隐忍</span>
+        <span class="trait">精于谋划</span>
+        <span class="trait">擅长考试</span>
+        <span class="trait">难以信任</span>
+      </div>
+
+      <div class="love-meter">
+        <div class="love-meter-label">好感度 · 与玩家的距离</div>
+        <div class="love-bar"><div class="love-bar-fill" style="width: 0%;"></div></div>
+        <div class="love-meter-label" style="margin-top:6px; font-size:0.7em; color:#4a3a2a;">—— 她等待你来填满 ——</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 篇章二：三位男性角色 ═══════════════ -->
+<div class="section-label">篇章二 · 攻略对象</div>
+<div class="card-grid">
+
+  <!-- 秦朗 -->
+  <div class="card">
+    <div class="card-image" style="background-image: url('立绘_秦朗.jpg'); background-color: #1a1510;">
+      <div class="portrait-overlay"></div>
+      <div class="badge">💙 初恋线</div>
+    </div>
+    <div class="card-body">
+      <div class="name">秦朗</div>
+      <div class="name-sub">Qin Lang · 29岁 · 刑警</div>
+      <div class="tagline">"你拉我干什么？如果不是你，我都赶上那一班了！"</div>
+      
+      <div class="info-row">
+        <div class="info-item"><strong>身高</strong> 186cm</div>
+        <div class="info-item"><strong>MBTI</strong> ESFJ</div>
+        <div class="info-item"><strong>身份</strong> 前局长之子</div>
+        <div class="info-item"><strong>感情状态</strong> 已婚 · 一个女儿的父亲</div>
+      </div>
+
+      <div class="desc">
+        <strong>「外表」</strong><br>
+        身材高大健硕，肤色是健康的小麦色。穿着挺括的深色夹克或警服时，肩线绷得利落笔直。他的手指粗粝有力，指节有明显的旧茧。高中时是操场上奔跑如风的体育少年，如今是眉宇间已经有了风霜痕迹的刑警——笑起来依然温暖，但眼底深处多了一层只有经历过黑暗的人才会有的沉重。<br><br>
+        <strong>「沉默的宿命」</strong><br>
+        他是赵镜殊复仇棋盘上最重要的一颗子弹——他帮她拿到了举报宋老师的材料。至死，他都以为赵镜殊爱过他。那些体育室里的亲吻、运动会上为他欢呼的呐喊、校服上沾着的痱子粉的香味——他一直以为那是爱情。<br>
+        多年后他翻开旧档案，在那段录音末尾听到那一声极轻的笑。他知道了一切的真相。<br>
+        但女儿出生那天，他给她取名为"秦念"。
+      </div>
+
+      <div class="trait-list">
+        <span class="trait">忠诚</span>
+        <span class="trait">勇敢</span>
+        <span class="trait">深情</span>
+        <span class="trait">隐忍</span>
+        <span class="trait">责任心强</span>
+      </div>
+
+      <div class="love-meter">
+        <div class="love-meter-label">心动指数</div>
+        <div class="love-bar"><div class="love-bar-fill" style="width: 95%;"></div></div>
+        <div class="love-meter-label" style="margin-top:4px; font-size:0.7em; color:#6a5a4a;">—— 即使知道一切，依然选择原谅 ——</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 何旭文 -->
+  <div class="card">
+    <div class="card-image" style="background-image: url('立绘_何旭文.jpg'); background-color: #151810;">
+      <div class="portrait-overlay"></div>
+      <div class="badge">💚 新生线</div>
+    </div>
+    <div class="card-body">
+      <div class="name">何旭文</div>
+      <div class="name-sub">He Xuwen · 33岁 · 互联网创业者</div>
+      <div class="tagline">"因为能用长柄伞的人，根本不会有配置的烦恼。"</div>
+      
+      <div class="info-row">
+        <div class="info-item"><strong>身高</strong> 183cm</div>
+        <div class="info-item"><strong>MBTI</strong> ENTJ</div>
+        <div class="info-item"><strong>学历</strong> 北京大学 → 美国名校硕士</div>
+        <div class="info-item"><strong>前职</strong> 腾讯高级产品总监</div>
+      </div>
+
+      <div class="desc">
+        <strong>「傲慢的精英」</strong><br>
+        极其英俊，衣着考究。定制西装的面料在她从未听过的意大利品牌里挑选，袖扣是低调的银色，只有懂行的人才能认出那个标志。他的松弛感和从容是真正属于精英阶层的——不是装出来的，是从北大到硅谷到大厂一路赢来的。<br>
+        在飞机上被汪明珠搭讪时，他只用了三秒钟就完成了对她的判读：廉价、刻意、不是同一个世界的人。他的礼貌是教养，不是亲近。<br><br>
+        <strong>「被打碎」</strong><br>
+        但赵镜殊看穿了他。不是因为她也属于那个阶层——恰恰相反，她不属于。她在雨天的音控室里，用一段关于"长柄伞为什么不实用"的发言，击穿了他精心搭建的傲慢外壳。<br>
+        他开始意识到，真正让他心动的不是沈慕予，而是那个穿着平价的衣服、背着装满钥匙和合同的帆布包、用最轻松的语气说出最残忍的真相的女孩。
+      </div>
+
+      <div class="trait-list">
+        <span class="trait">理性至上</span>
+        <span class="trait">精英主义</span>
+        <span class="trait">傲慢</span>
+        <span class="trait">毒舌</span>
+        <span class="trait">沉默的温柔</span>
+      </div>
+
+      <div class="love-meter">
+        <div class="love-meter-label">心动指数</div>
+        <div class="love-bar"><div class="love-bar-fill" style="width: 40%;"></div></div>
+        <div class="love-meter-label" style="margin-top:4px; font-size:0.7em; color:#6a5a4a;">—— 从傲慢到沉沦，他只用了两场对话 ——</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 陈曦 -->
+  <div class="card">
+    <div class="card-image" style="background-image: url('立绘_陈曦.jpg'); background-color: #100e10;">
+      <div class="portrait-overlay"></div>
+      <div class="badge">🖤 真相线</div>
+    </div>
+    <div class="card-body">
+      <div class="name">陈曦</div>
+      <div class="name-sub">Chen Xi · 28岁 · 新闻学博士（肄业）</div>
+      <div class="tagline">"她害了我。她把我的人生彻底毁了。"</div>
+      
+      <div class="info-row">
+        <div class="info-item"><strong>身高</strong> 180cm</div>
+        <div class="info-item"><strong>MBTI</strong> INFP（阴影）</div>
+        <div class="info-item"><strong>母亲</strong> 宋老师（已故）</div>
+        <div class="info-item"><strong>感情状态</strong> 汪明珠前男友</div>
+      </div>
+
+      <div class="desc">
+        <strong>「被摧毁的天才」</strong><br>
+        高挑修长，脸色苍白得近乎病态，骨架在宽大的羽绒服里显得空荡荡的。他戴着一副金丝边眼镜，镜片上有一道不易察觉的裂纹——是他某次情绪失控时自己摔的，他没有换。<br>
+        他曾经是中考第一，是所有人看好的天才少年。他的母亲——宋老师——用最扭曲的方式爱着他：用受贿来的钱给他铺路，用羞辱他人来为他争取机会。<br>
+        她成功了。她帮他抢到了自招名额。但也正是因此，她被人举报，撤职，跳入了安宁渠的臭水沟。<br><br>
+        <strong>「自毁的深渊」</strong><br>
+        举报者，是赵镜殊。<br>
+        他恨她。他以为他得了艾滋病，以为他的人生被毁了，以为杀人是他唯一的出路。<br>
+        但当他坐在看守所的铁椅上，听到法医说"你没有病"的时候——他才真正地崩溃了。因为他失去的一切，不是任何人的错，是他自己一步步走进去的。
+      </div>
+
+      <div class="trait-list">
+        <span class="trait">天才</span>
+        <span class="trait">偏执</span>
+        <span class="trait">病态</span>
+        <span class="trait">自我毁灭</span>
+        <span class="trait">脆弱</span>
+      </div>
+
+      <div class="love-meter">
+        <div class="love-meter-label">心动指数</div>
+        <div class="love-bar"><div class="love-bar-fill" style="width: 15%;"></div></div>
+        <div class="love-meter-label" style="margin-top:4px; font-size:0.7em; color:#6a5a4a;">—— 他是深渊的化身，也是深渊的囚徒 ——</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 篇章三：女性角色 ═══════════════ -->
+<div class="section-label">篇章三 · 羁绊</div>
+<div class="card-grid">
+
+  <!-- 沈慕予 -->
+  <div class="card">
+    <div class="card-image" style="background-image: url('立绘_沈慕予.jpg'); background-color: #1a1820;">
+      <div class="portrait-overlay"></div>
+      <div class="badge">🌸 挚友</div>
+    </div>
+    <div class="card-body">
+      <div class="name">沈慕予</div>
+      <div class="name-sub">Shen Muyu · 29岁 · 金融行业 · 新娘</div>
+      <div class="tagline">"我的朋友都是一万个靠谱的。"</div>
+      
+      <div class="info-row">
+        <div class="info-item"><strong>身高</strong> 168cm</div>
+        <div class="info-item"><strong>MBTI</strong> ENFJ</div>
+        <div class="info-item"><strong>学历</strong> 北京大学</div>
+        <div class="info-item"><strong>丈夫</strong> 言珩 · 婚礼当天</div>
+      </div>
+
+      <div class="desc">
+        <strong>「标准好女孩」</strong><br>
+        容貌极美，身材纤细，指甲修剪得圆润干净。她的身上永远带着淡淡的迪奥花漾香水味——302宿舍里那股让汪明珠魂牵梦萦的清甜花香。<br>
+        她是赵镜殊唯一的"安全空间"——在所有人面前赵镜殊都必须扮演好女孩，只有在沈慕予面前，她可以不用演。<br>
+        因为沈慕予太聪明了，聪明到知道镜殊在演，却不拆穿——她知道，那层外壳是镜殊的保护色，不是她的本色。<br><br>
+        <strong>「她是光」</strong><br>
+        赵镜殊落魄到连房租都付不起的时候，唯一敢开口借钱的人，是沈慕予。<br>
+        而沈慕予连原因都没问，就把钱转了过来。<br>
+        她不是不知道镜殊可能永远还不起。她只是觉得——如果有一天镜殊需要她，她要在。
+      </div>
+
+      <div class="trait-list">
+        <span class="trait">温柔</span>
+        <span class="trait">大方</span>
+        <span class="trait">聪慧</span>
+        <span class="trait">坚定</span>
+        <span class="trait">不争不抢</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 汪明珠 -->
+  <div class="card">
+    <div class="card-image" style="background-image: url('立绘_汪明珠.jpg'); background-color: #1a0810;">
+      <div class="portrait-overlay"></div>
+      <div class="badge">🦋 镜像 / 对手</div>
+    </div>
+    <div class="card-body">
+      <div class="name">汪明珠</div>
+      <div class="name-sub">Wang Mingzhu · 28岁 · 夜场工作者（前公关专员）</div>
+      <div class="tagline">"我叫汪明珠，东方明珠的明珠。叫我珠珠就行。"</div>
+      
+      <div class="info-row">
+        <div class="info-item"><strong>身高</strong> 165cm</div>
+        <div class="info-item"><strong>MBTI</strong> ESFP</div>
+        <div class="info-item"><strong>出身</strong> 西北小城·破败平房</div>
+        <div class="info-item"><strong>感情状态</strong> 陈曦的前任 / 悲剧的凶手与被害人</div>
+      </div>
+
+      <div class="desc">
+        <strong>「飞蛾」</strong><br>
+        她的脸蛋有明显的医美痕迹——下巴削得过尖，眼角开得太大，玻尿酸让她的笑容显得有些僵硬。她的头发染成亚麻棕色，侧分刘海微卷，穿着白色丝绸衬衣配黑丝包臀裙——她以为那是高级感。<br>
+        她曾经拿过奥数奖。曾经是全村的希望。她以为到了省城重点高中就可以和她们一样了。但302宿舍里，沈慕予身上的香水味和赵镜殊身上的痱子粉香，像一堵无形的墙，把她隔离在另一个世界。<br>
+        她开始恨赵镜殊。不是因为赵镜殊做错了什么——而是因为赵镜殊的存在本身，就证明了命运的不公。<br><br>
+        <strong>「死在成为她的路上」</strong><br>
+        她用肉体靠近陈曦，用夜场赚来的钱买奢侈品，在沈慕予的婚礼上穿最贵的衣服——她以为自己终于成为了她们中的一员。<br>
+        但当她看到何旭文看赵镜殊的眼神时，她知道，她永远成不了她。<br>
+        她生命中最后的渴望，是一盘大盘鸡，和一句从未得到的"我爱你"。
+      </div>
+
+      <div class="trait-list">
+        <span class="trait">嫉妒</span>
+        <span class="trait">自卑</span>
+        <span class="trait">渴望被爱</span>
+        <span class="trait">自毁</span>
+        <span class="trait">幸存者</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 关系图谱 ═══════════════ -->
+<div class="relation-section">
+  <div class="relation-title">✦ 关系图谱 · 思南公馆婚礼前的暗流</div>
+  <div class="relation-list">
+    <div class="relation-item">
+      <div class="rel-name">赵镜殊 → 沈慕予</div>
+      <div class="rel-type">挚友 · 安全的距离</div>
+      <div class="rel-desc">"她是唯一的、我在她面前不用扮演的人。"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">赵镜殊 → 秦朗</div>
+      <div class="rel-type">初恋 · 未偿的债</div>
+      <div class="rel-desc">"我利用过你——这是我这辈子最不敢面对的事。"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">赵镜殊 → 何旭文</div>
+      <div class="rel-type">未知 · 被看见的可能</div>
+      <div class="rel-desc">"他不认识那个十九岁的我。他只认识现在的我。"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">赵镜殊 → 陈曦</div>
+      <div class="rel-type">宿敌 · 共同的深渊</div>
+      <div class="rel-desc">"我毁了他的母亲。他恨我是应该的。"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">赵镜殊 → 汪明珠</div>
+      <div class="rel-type">镜像 · 我不忍心看她</div>
+      <div class="rel-desc">"如果我出生在她家……我会变成她吗？"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">何旭文 → 沈慕予</div>
+      <div class="rel-type">曾经的暗恋 · 彻底的释然</div>
+      <div class="rel-desc">"她是我最欣赏的女性之一，但也仅此而已了。"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">陈曦 → 汪明珠</div>
+      <div class="rel-type">互相毁灭的恋人</div>
+      <div class="rel-desc">"她害了我。不——是我害了我们。"</div>
+    </div>
+    <div class="relation-item">
+      <div class="rel-name">汪明珠 → 何旭文</div>
+      <div class="rel-type">猎物的幻觉</div>
+      <div class="rel-desc">"我以为我是猎人。原来我才是猎物。"</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
