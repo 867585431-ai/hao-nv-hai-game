@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好女孩 · AI 原生互动叙事 · 完整策划案</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🌸</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Noto Serif SC','ZCOOL XiaoWei',serif;background:#fdf6f0;color:#3a3530;line-height:1.9;font-size:15px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(253,246,240,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,160,160,0.15);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1em;color:#c49a6c;letter-spacing:0.15em}
+nav .nav-toggle{background:transparent;border:1px solid rgba(200,160,160,0.25);color:#8a7a6a;padding:5px 14px;border-radius:20px;cursor:pointer;font-size:0.72em;font-family:inherit;transition:all 0.25s}
+nav .nav-toggle:hover{border-color:#c49a6c;color:#c49a6c}
+.toc-panel{position:fixed;top:52px;right:-300px;width:280px;max-height:calc(100vh-52px);background:#fffaf5;border-left:1px solid rgba(200,160,160,0.15);overflow-y:auto;transition:right 0.35s ease;z-index:999;padding:20px 16px}
+.toc-panel.open{right:0}
+.toc-panel a{display:block;padding:6px 0;color:#8a7a6a;text-decoration:none;font-size:0.78em;line-height:1.5;border-bottom:1px solid rgba(200,160,160,0.06);transition:color 0.2s}
+.toc-panel a:hover{color:#c49a6c}
+.toc-panel .toc-part{font-family:'Noto Sans SC',sans-serif;font-size:0.6em;color:#d4a0a0;letter-spacing:0.15em;margin:12px 0 4px;font-weight:500}
+.container{max-width:920px;margin:0 auto;padding:0 24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,160,160,0.2),transparent)}
+.hero h1{font-size:3.5em;font-weight:900;letter-spacing:0.12em;color:#3a3530;line-height:1.2}
+.hero h1 .accent{color:#d4a0a0}
+.hero .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:1em;color:#b09890;margin-top:16px;letter-spacing:0.06em}
+.hero .desc{font-size:0.85em;color:#8a7a6a;margin-top:28px;max-width:540px;line-height:2}
+.hero .meta{margin-top:40px;font-family:'Noto Sans SC',sans-serif;font-size:0.65em;color:#b09890;letter-spacing:0.15em}
+.section{padding:70px 0;border-bottom:1px solid rgba(200,160,160,0.06)}
+.section:last-child{border-bottom:none}
+.section-header{margin-bottom:36px}
+.section-header .section-num{font-family:'Playfair Display',serif;font-style:italic;font-size:0.7em;color:#d4a0a0;letter-spacing:0.15em;display:block;margin-bottom:4px}
+.section-header h2{font-size:1.8em;font-weight:700;letter-spacing:0.06em;color:#3a3530;margin-bottom:10px}
+.section-header .lead{font-size:0.82em;color:#8a7a6a;font-weight:300;max-width:620px;line-height:1.7}
+.world-card{background:#fffaf7;border:1px solid rgba(200,160,160,0.1);border-radius:10px;padding:24px;margin:16px 0}
+.world-card .city-name{font-size:0.95em;font-weight:700;color:#d48888;margin-bottom:8px}
+.world-card p{font-size:0.85em;color:#5a4a48;line-height:1.8;margin-bottom:6px}
+.char-grid{display:grid;grid-template-columns:1fr;gap:20px;margin:20px 0}
+.full-char{grid-column:1/-1}
+.char-card{background:#fffaf7;border:1px solid rgba(200,160,160,0.08);border-radius:10px;overflow:hidden}
+.char-card .polaroid-top{padding:16px 20px 12px;background:linear-gradient(135deg,#fdf0ec,#faf0ed);border-bottom:1px solid rgba(200,160,160,0.06)}
+.char-card .polaroid-top .badge{font-family:'Noto Sans SC',sans-serif;font-size:0.6em;padding:2px 10px;border-radius:4px;display:inline-block;background:rgba(212,160,160,0.1);color:#d48888;letter-spacing:0.08em;margin-bottom:8px}
+.char-card .char-name-group{display:flex;align-items:center;gap:10px}
+.char-card .char-icon{font-size:1.3em}
+.char-card .char-name-big{font-size:1.1em;font-weight:700;color:#3a3530}
+.char-card .info{padding:16px 20px}
+.char-card .info .subtitle{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#8a7a6a;letter-spacing:0.04em;margin-bottom:8px}
+.char-card .tagline{font-family:'Noto Sans SC',sans-serif;font-size:0.75em;color:#d48888;background:rgba(212,160,160,0.04);padding:6px 12px;border-radius:6px;margin-bottom:12px;display:inline-block}
+.char-card .desc{font-size:0.8em;color:#5a4a48;line-height:1.7}
+.char-card .traits{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.char-card .traits span{font-family:'Noto Sans SC',sans-serif;font-size:0.6em;padding:3px 10px;border-radius:4px;background:rgba(212,160,160,0.06);color:#b08080}
+.dual-modes .mode{margin-bottom:10px}
+.dual-modes .mode-label{font-family:'Noto Sans SC',sans-serif;font-size:0.65em;letter-spacing:0.06em;margin-bottom:4px;font-weight:500}
+.dual-modes .mode p{font-size:0.78em;color:#5a4a48;line-height:1.7}
+.prompt-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Noto Sans SC',sans-serif;font-size:0.6em;padding:4px 12px;border-radius:12px;margin:8px 0;cursor:pointer;background:rgba(212,160,160,0.08);color:#d48888;letter-spacing:0.05em;border:1px dashed rgba(212,160,160,0.2);transition:all 0.2s}
+.prompt-tag:hover{background:rgba(212,160,160,0.15)}
+.prompt-detail{display:none;background:rgba(212,160,160,0.03);border:1px solid rgba(212,160,160,0.1);border-radius:8px;padding:14px 16px;margin:6px 0 12px;font-family:'Noto Sans SC',sans-serif;font-size:0.72em;color:#6a5a58;line-height:1.7}
+.prompt-detail.open{display:block}
+.prompt-detail .prompt-label{color:#d48888;font-weight:500;display:block;margin-bottom:4px;font-size:0.85em}
+.prompt-detail .prompt-text{color:#5a4a48;word-break:break-all;background:rgba(255,255,255,0.5);padding:8px 10px;border-radius:4px;margin-bottom:6px}
+.prompt-detail .prompt-text-cn{color:#8a7a6a;word-break:break-all;background:rgba(212,160,160,0.02);padding:8px 10px;border-radius:4px;border-left:2px solid rgba(212,160,160,0.08)}
+.mermaid-wrap{background:#fffaf7;border:1px solid rgba(200,160,160,0.1);border-radius:10px;padding:24px;margin:20px 0}
+.mm-title{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#d48888;letter-spacing:0.1em;margin-bottom:12px}
+.relation-grid{margin:20px 0}
+.relation-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(200,160,160,0.06)}
+.relation-item .rel-name{min-width:130px;font-family:'Noto Sans SC',sans-serif;font-size:0.72em;color:#d48888;font-weight:500}
+.relation-item .rel-type{min-width:90px;font-family:'Noto Sans SC',sans-serif;font-size:0.68em;color:#b09890}
+.relation-item .rel-desc{font-size:0.78em;color:#5a4a48}
+.branch-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.8em}
+.branch-table th,.branch-table td{padding:10px 14px;border:1px solid rgba(200,160,160,0.08);text-align:left;vertical-align:top}
+.branch-table th{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#8a7a6a;font-weight:500;background:rgba(212,160,160,0.03)}
+.branch-table td{color:#5a4a48}
+.tab-bar{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab-btn{font-family:'Noto Sans SC',sans-serif;font-size:0.72em;padding:8px 16px;border-radius:20px;cursor:pointer;transition:all 0.25s;background:transparent;border:1px solid rgba(200,160,160,0.15);color:#8a7a6a}
+.tab-btn.active{background:rgba(212,160,160,0.08);border-color:#d48888;color:#d48888}
+.tab-btn:hover{border-color:#d48888}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.ending-box{background:#fffaf7;border:1px solid rgba(200,160,160,0.1);border-radius:10px;padding:28px;margin:20px 0}
+.ending-box .end-label{font-family:'Playfair Display',serif;font-size:0.85em;letter-spacing:0.1em;margin-bottom:4px;font-weight:700}
+.ending-box .end-theme{font-family:'Noto Sans SC',sans-serif;font-size:0.72em;color:#b09890;margin-bottom:16px}
+.ending-box .end-text{font-size:0.85em;color:#5a4a48;line-height:1.9}
+.scene-card{background:#fffaf7;border:1px solid rgba(200,160,160,0.1);border-radius:10px;padding:24px;margin:16px 0}
+.scene-card .scene-header{font-size:0.95em;font-weight:700;color:#d48888;margin-bottom:4px}
+.scene-card .scene-location{font-family:'Noto Sans SC',sans-serif;font-size:0.68em;color:#b09890;margin-bottom:12px}
+.scene-break{font-size:0.78em;color:#c49a6c;font-weight:600;letter-spacing:0.12em;margin:16px 0 8px;padding-top:12px;border-top:1px solid rgba(200,160,160,0.06)}
+.stage-dir{font-style:italic;font-size:0.8em;color:#6a5a58;margin-bottom:8px;padding:6px 10px;background:rgba(212,160,160,0.02);border-radius:4px}
+.dialogue{font-size:0.85em;color:#5a4a48;margin-bottom:6px;padding-left:10px;border-left:2px solid rgba(212,160,160,0.12)}
+.dialogue .speaker{font-weight:600;color:#3a3530}
+.dialogue .mood{font-style:italic;color:#b09890;font-size:0.9em}
+.system-arch{background:#fffaf7;border:1px solid rgba(200,160,160,0.1);border-radius:10px;padding:28px;margin:20px 0}
+.system-arch h4{font-family:'Noto Sans SC',sans-serif;font-size:0.68em;color:#d48888;letter-spacing:0.1em;margin-bottom:18px;font-weight:500}
+.arch-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.arch-node{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;padding:10px 14px;border-radius:6px;background:rgba(212,160,160,0.03);border:1px solid rgba(200,160,160,0.1);color:#5a4a48;text-align:center;min-width:90px}
+.arch-node .highlight{color:#d48888;display:block;margin-top:3px;font-weight:600}
+.arch-node .dim{color:#b09890;display:block;margin-top:3px;font-size:0.9em}
+.arch-arrow{color:#d4a0a0;font-size:1.1em}
+.stat-system{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:640px){.stat-system{grid-template-columns:1fr}}
+.stat-card{background:#fffaf7;border:1px solid rgba(200,160,160,0.08);border-radius:10px;padding:20px;text-align:center}
+.stat-card .s-icon{font-size:1.3em;margin-bottom:6px;color:#d48888}
+.stat-card .s-name{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#d48888;letter-spacing:0.1em;font-weight:500;margin-bottom:6px}
+.stat-card .s-desc{font-size:0.78em;color:#6a5a58;line-height:1.6}
+.stat-card .s-range{font-family:'Noto Sans SC',sans-serif;font-size:0.6em;color:#b09890;margin-top:8px}
+.dialogue-block{margin-bottom:20px;padding:16px 20px;border-radius:8px}
+.dialogue-block.dm{background:rgba(212,160,160,0.03);border-left:2px solid rgba(212,160,160,0.15)}
+.dialogue-block.player-zjs{background:rgba(180,80,80,0.02);border-left:2px solid rgba(180,80,80,0.1)}
+.dialogue-block.player-wpp{background:rgba(80,100,160,0.02);border-left:2px solid rgba(80,100,160,0.1)}
+.dialogue-block .role{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;font-weight:600;letter-spacing:0.1em;margin-bottom:6px}
+.dialogue-block .role.dm-role{color:#d48888}
+.dialogue-block .role.zjs-role{color:#c46060}
+.dialogue-block .role.wpp-role{color:#6080b0}
+.dialogue-block .content{font-size:0.85em;line-height:1.8;color:#5a4a48}
+.dialogue-block .content .dialogue-line{display:block;margin-bottom:3px}
+.dialogue-block .content .action-line{display:block;font-style:italic;opacity:0.85;margin-bottom:3px}
+.stats-box{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.stat-pill{font-family:'Noto Sans SC',sans-serif;font-size:0.65em;padding:4px 12px;border-radius:5px;background:rgba(212,160,160,0.04);border:1px solid rgba(200,160,160,0.06)}
+.stat-pill .stat-label{color:#8a7a6a;margin-right:4px}
+.stat-pill .stat-val{font-weight:600}
+.stat-pill .stat-down{color:#c46060}
+.stat-pill .stat-up{color:#60a060}
+.trigger-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.8em}
+.trigger-table thead th{font-family:'Noto Sans SC',sans-serif;font-size:0.68em;font-weight:500;color:#8a7a6a;text-align:left;padding:10px 14px;border-bottom:1px solid rgba(200,160,160,0.1)}
+.trigger-table tbody td{padding:12px 14px;vertical-align:top;border-bottom:1px solid rgba(200,160,160,0.04);color:#5a4a48;line-height:1.6}
+.trigger-table tbody tr:hover{background:rgba(212,160,160,0.02)}
+.trigger-table .motif-cell{font-weight:600;color:#d48888;white-space:nowrap}
+.tag-cell{display:inline-block;font-family:'Noto Sans SC',sans-serif;font-size:0.7em;padding:2px 10px;border-radius:4px;font-weight:500}
+.tag-round{background:rgba(180,60,60,0.08);color:#c46060}
+.tag-stat{background:rgba(60,80,160,0.08);color:#6080b0}
+.tag-major{background:rgba(212,160,160,0.1);color:#d48888}
+.tag-npc{background:rgba(80,140,80,0.08);color:#60a060}
+.portrait-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:680px){.portrait-grid{grid-template-columns:1fr}}
+.portrait-card{background:#fffaf7;border:1px solid rgba(200,160,160,0.08);border-radius:10px;padding:18px;position:relative;overflow:hidden}
+.portrait-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.portrait-card.zjs-card::before{background:linear-gradient(90deg,#d48888,#8a5050)}
+.portrait-card.wpp-card::before{background:linear-gradient(90deg,#8088c4,#50588a)}
+.portrait-card.smy-card::before{background:linear-gradient(90deg,#c49a6c,#8a7050)}
+.portrait-card .p-name{font-size:0.95em;font-weight:700;color:#3a3530;margin-bottom:2px}
+.portrait-card .p-title{font-family:'Noto Sans SC',sans-serif;font-size:0.65em;color:#b09890;margin-bottom:10px}
+.portrait-card .p-threshold{font-family:'Noto Sans SC',sans-serif;font-size:0.6em;padding:2px 10px;border-radius:4px;display:inline-block;margin-bottom:8px;font-weight:500}
+.portrait-card .p-threshold.thr-high{background:rgba(212,160,160,0.08);color:#d48888}
+.portrait-card .p-threshold.thr-low{background:rgba(120,60,60,0.06);color:#c46060}
+.portrait-card .p-prompt{font-size:0.68em;color:#6a5a58;background:rgba(212,160,160,0.03);border-radius:5px;padding:10px 12px;line-height:1.6;font-family:'Noto Sans SC',sans-serif}
+.portrait-card .p-prompt .prompt-label{color:#b09890;display:block;margin-bottom:3px;font-size:0.85em}
+.portrait-card .p-prompt .prompt-text{color:#5a4a48;margin-bottom:4px}
+.portrait-card .p-prompt .prompt-text-cn{color:#8a7a6a;border-left:2px solid rgba(212,160,160,0.08);padding-left:8px}
+.portrait-card .p-prompt .prompt-switch{color:#c46060;font-weight:600;display:block;margin-top:4px}
+footer{padding:50px 24px;text-align:center;font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.12em}
+.back-top{position:fixed;bottom:32px;right:32px;width:36px;height:36px;border-radius:50%;background:rgba(212,160,160,0.12);border:1px solid rgba(200,160,160,0.15);color:#d48888;cursor:pointer;opacity:0;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;font-size:1.1em}
+.back-top.visible{opacity:1}
+.highlight-box{background:rgba(212,160,160,0.04);border:1px solid rgba(212,160,160,0.1);border-radius:8px;padding:16px 20px;margin:16px 0}
+.highlight-box .hl-title{font-family:'Noto Sans SC',sans-serif;font-size:0.62em;color:#d48888;letter-spacing:0.12em;margin-bottom:6px;font-weight:500}
+.highlight-box .hl-text{font-size:0.82em;color:#6a5a58;line-height:1.7}
+.highlight-box.danger{border-color:rgba(180,80,80,0.15)}
+.highlight-box.danger .hl-title{color:#c46060}
+.art-prompt-section{background:#fffaf7;border:1px solid rgba(200,160,160,0.1);border-radius:10px;padding:20px;margin:16px 0}
+.art-prompt-section .art-title{font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#d48888;letter-spacing:0.1em;font-weight:500;margin-bottom:12px}
+.art-prompt-section .prompt-block{background:rgba(212,160,160,0.03);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.art-prompt-section .prompt-block .pb-label{font-family:'Noto Sans SC',sans-serif;font-size:0.62em;color:#b09890;letter-spacing:0.08em;margin-bottom:4px}
+.art-prompt-section .prompt-block .pb-text{font-size:0.78em;color:#5a4a48;font-family:'Noto Sans SC',sans-serif;line-height:1.6;margin-bottom:4px}
+.art-prompt-section .prompt-block .pb-text-cn{font-size:0.76em;color:#8a7a6a;line-height:1.6;border-left:2px solid rgba(212,160,160,0.08);padding-left:8px;margin-top:4px}
+.round-label{font-family:'Noto Sans SC',sans-serif;font-size:0.62em;color:#b09890;letter-spacing:0.18em;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid rgba(200,160,160,0.06)}
+@media(max-width:640px){.hero h1{font-size:2.2em}.container{padding:0 14px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">The Good Girl</div><button class="nav-toggle" onclick="toggleTOC()">☰ 目录</button></nav>
+<div class="toc-panel" id="tocPanel">
+<div class="toc-part">⼀ · 世界观与系统</div>
+<a href="#w1">世界观设定 · 光的三重奏</a>
+<a href="#w2">AI-DM 系统设计总览</a>
+<div class="toc-part">⼆ · 人物与叙事</div>
+<a href="#w3">人物档案 · 立绘 Prompt</a>
+<a href="#w4">人物关系拓扑</a>
+<a href="#w5">角色基底 · 核心真相</a>
+<div class="toc-part">三 · 玩法与分支</div>
+<a href="#w6">分支架构 · 三幕12章</a>
+<a href="#w7">结局一 · 光照（完整剧本）</a>
+<a href="#w8">结局二 · 未竟之约（完整剧本）</a>
+<a href="#w9">结局三 · 好女孩（完整剧本）</a>
+<div class="toc-part">四 · AI 原生系统</div>
+<a href="#w10">叙事动力学 · 爆点系统</a>
+<a href="#w11">AI-DM 测试日志</a>
+<a href="#w12">动态立绘生成方案</a>
+<div class="toc-part">五 · 场景与美术</div>
+<a href="#w13">核心博弈场景</a>
+<a href="#w14">美术风格 · 全场景 Prompt</a>
+<a href="#w15">机制说明</a>
+</div>
+<section class="hero">
+<div class="hero-eyebrow" style="font-family:'Noto Sans SC',sans-serif;font-size:0.65em;color:#b09890;letter-spacing:0.4em;margin-bottom:24px;">AI-NATIVE INTERACTIVE NARRATIVE</div>
+<h1>三人称：<span class="accent">谁是好女孩</span></h1>
+<div class="sub"></div>
+<div class="desc">基于冷峻现实主义与悬疑心理小说底色的多玩家联机互动叙事游戏<br>核心发问：「好女人得到名声，坏女人得到一切，是真的吗？」</div>
+<div class="meta">AI 原生游戏设计 · 叙事动力学系统 · 动态立绘生成 · 完整剧本 · Prompt Engineering</div>
+</section>
+<div class="container">
+<section class="section" id="w1">
+<div class="section-header"><span class="section-num">01</span><h2>世界观设定</h2><div class="lead">故事横跨两座气质截然对立的城市——上海与乌鲁木齐。一个关于面具、阶层与"好女孩"真相的故事。</div></div>
+<div class="world-card"><div class="city-name">上海 · 人造光的竞技场</div><p>巴洛克风格的门廊华丽得近乎虚假，地下二层办公室却终日不见天光。早高峰的地铁需要将身体嵌入人潮。这座城市的整容医院比便利店还多——它许诺一切，吝啬一切，是"向上攀登"最残酷的竞技场。赵镜殊在这里扮演一个月薪七千的"好女孩"，在所有人的白眼下保持微笑。</p></div>
+<div class="world-card"><div class="city-name">乌鲁木齐 · 故乡的慷慨光照</div><p>天山以北的边城，拥有全国最慷慨的光照。冬季的积雪在阳光下白得刺眼，空气里飘着孜然和烤肉的香气。但小城的规则同样残忍——父辈的关系网就是一切。汪明珠的家住在城郊破败的平房里。赵镜殊在这两种截然不同的光之间穿行，在两种截然不同的规则之间生存。</p></div>
+<div class="world-card"><div class="city-name">光的三重奏 · 核心意象</div><p><strong>自然的光</strong>——大西北毫无保留的光照，象征故乡、父母的爱、年少时未被污染的赤诚。</p><p><strong>人造的光</strong>——上海的金色吊灯、南京路的璀璨霓虹、手机屏幕在深夜的荧光——象征体面、成功、被看见的渴望。</p><p><strong>真相之光</strong>——秦朗在档案里发现录音时的恍然大悟，陈曦在审讯室得知自己没有艾滋病时的崩溃——光是会杀人的。</p></div>
+<div class="art-prompt-section"><div class="art-title">🎨 世界观场景 Prompt</div>
+<div class="prompt-block"><div class="pb-label">场景 · 上海法租界夜景 / Shanghai French Concession Night</div><div class="pb-text">Night view of Shanghai French Concession, rain-washed asphalt reflecting warm amber street lights, plane tree shadows on old brick walls, a narrow alley with a dimly lit theatre entrance,, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">上海法租界夜景，雨后湿漉漉的柏油路面倒映着暖琥珀色的路灯，法国梧桐的树影投射在旧砖墙上。一条狭窄的小巷，深处有一家灯光昏暗的剧院入口，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 乌鲁木齐冬日正午 / Urumqi Winter Noon</div><div class="pb-text">Winter midday in Urumqi, Xinjiang, dazzling white snow covering rooftops and trees, intense blue sky with no clouds, sunlight pouring through a living room window, steam rising from a hot pot on the stove, warm and harsh contrast, style, overexposed highlights, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">乌鲁木齐冬日正午，耀眼的积雪覆盖屋顶和树梢，无云的深蓝色天空。阳光倾泻进客厅窗户，炉灶上的热锅冒着蒸腾的水汽。温暖而刺眼的高对比度，高光过曝，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div></div>
+</section>
+<section class="section" id="w2">
+<div class="section-header"><span class="section-num">02</span><h2>AI-DM 系统设计总览</h2><div class="lead">多玩家联机互动叙事游戏「三人称：谁是好女孩」的核心系统架构与隐性状态追踪机制。</div></div>
+<div class="system-arch"><h4>全知叙事导演 · 系统数据流</h4><div class="arch-flow">
+<span class="arch-node">玩家自由输入<br><span class="dim">对白 / 动作 / 选择</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">AI-DM 叙事引擎<br><span class="dim">Prompt 驱动</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">隐性状态更新<br><span class="highlight">名声·实利·韧性</span><br><span class="dim">0-100 因果追踪</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">爆点池匹配<br><span class="dim">3轮阈值检测</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">结构化输出<br><span class="dim">4段式叙事</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">前端渲染<br><span class="dim">图文双驱动</span></span>
+</div></div>
+<h3 style="font-size:0.95em;color:#d48888;margin:24px 0 16px;font-weight:600;">隐性状态追踪系统</h3>
+<div class="stat-system">
+<div class="stat-card"><div class="s-icon">◆</div><div class="s-name">名声值 · Social Reputation</div><div class="s-desc">社会主流、体制与精英圈层对该角色的道德与成功评估。数值越高，角色在公开场合的话语权越强；但过高的名声也可能成为被攻击的靶心。</div><div class="s-range">范围 0-100 · 不对玩家公开</div></div>
+<div class="stat-card"><div class="s-icon">◇</div><div class="s-name">实利值 · Material Gains</div><div class="s-desc">角色实际掌控的资本、财富、秘密筹码与阶级稳固度。实利的增长往往以名声的损失为代价——二者之间存在天然的叙事张力。</div><div class="s-range">范围 0-100 · 不对玩家公开</div></div>
+<div class="stat-card"><div class="s-icon">○</div><div class="s-name">精神韧性 · Mental Resilience</div><div class="s-desc">角色的心理防线。归零时角色将陷入歇斯底里或彻底溃败。韧性跌破特定阈值会触发动态立绘切换和专属剧情炸弹。</div><div class="s-range">范围 0-100 · 不对玩家公开</div></div>
+</div>
+</section>
+<section class="section" id="w3">
+<div class="section-header"><span class="section-num">03</span><h2>人物档案 · 立绘 Prompt（中英双语）</h2><div class="lead">七位核心角色的完整档案与 Midjourney 立绘生成提示词。点击标签展开。</div></div>
+<h3 style="font-size:0.95em;color:#d48888;margin:20px 0 12px;">主控角色</h3>
+<div class="char-grid"><div class="char-card full-char">
+<div class="polaroid-top"><span class="badge">✦ 主控化身</span><div class="char-name-group"><span class="char-name-big">赵镜殊</span></div></div>
+<div class="info"><div class="subtitle">Zhao Jingshu · 29岁 · 剧院执行制作 / 同济硕士在读</div><div style="margin:6px 0 10px;"><span class="tagline" style="margin:0;">"如果输了，那就再赢一次。"</span></div>
+<div class="dual-modes"><div class="mode"><div class="mode-label">🕊 伪装 · 人畜无害的小白花</div><p>秀丽端方的标准笑容，温顺的长发，一个对所有不合理的要求都说"好的"的职场老好人。</p></div><div class="mode"><div class="mode-label">🦇 真面目 · 黑莲花</div><p>能在不动声色间完成跨越十年的阶级跃迁，用一盘录音连环报复。她的温柔是最大的伪装，她的耐心是最可怕的武器。</p></div></div>
+<div class="traits"><span>INTJ</span><span>高智商</span><span>极端隐忍</span><span>演技精湛</span><span>擅长考试</span></div>
+<div class="prompt-section"><div class="prompt-tag" onclick="togglePrompt(this)"><span class="prompt-icon">🎨</span> 查看立绘 Prompt（2 种状态）</div>
+<div class="prompt-detail">
+<span class="prompt-label">体面层（韧性 ≥ 45）</span>
+<div class="prompt-text">A Chinese woman late twenties, cream-white qipao dress with pearl brooch, art-deco corridor, warm tungsten sconces, posture composed, hands clasped, eyes holding analytical calm, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">一位二十七八岁的中国女性，身着米白色旗袍式礼服，领口别着小巧珍珠胸针。身处装饰艺术风格的走廊，暖色钨丝壁灯投下柔和的阴影。姿态端庄，双手交握在身前，眼神中透露出一种分析性的冷静，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/赵镜殊1.jpg" alt="赵镜殊体面层" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div>
+<span class="prompt-label" style="margin-top:8px;">崩坏层（韧性 ≤ 44）</span>
+<div class="prompt-text">Same woman, dress slightly disheveled, pearl brooch still there, narrow windowless room, flickering fluorescent light, hair coming undone, hand pressing concrete wall for support, composed mask cracking, blank stare, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">同一位女性，礼服略微凌乱，珍珠胸针仍在。狭窄无窗的房间，闪烁的荧光灯光，头发散落。一只手撑着水泥墙借力，精心维持的面具正在崩塌，空洞的凝视。临床手术般的冷光，高对比度，的粗粝感，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/赵镜殊2.jpg" alt="赵镜殊" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div></div></div></div></div>
+<h3 style="font-size:0.95em;color:#d48888;margin:24px 0 12px;">攻略对象</h3>
+<div class="char-grid">
+<div class="char-card"><div class="polaroid-top" style="background:linear-gradient(135deg,#f0f4f8,#eef4f8);"><span class="badge">💙 初恋线</span><div class="char-name-group"><span class="char-name-big">秦朗</span></div></div>
+<div class="info"><div class="subtitle">Qin Lang · 29岁 · 刑警</div><div style="margin:4px 0 8px;"><span class="tagline" style="margin:0;">"如果不是你，我早赶上那一班了！"</span></div><p class="desc">高中时是肆意奔跑的体育少年，为赵镜殊打破校记录；如今是眉宇有风霜的刑警。他是她复仇棋盘上最重要的子弹——帮她递了举报材料。多年后看到录音时女儿已经出生，他给她取名"秦念"。</p><div class="traits"><span>ESFJ</span><span>忠诚</span><span>深情</span><span>186cm</span></div>
+<div class="prompt-section"><div class="prompt-tag" onclick="togglePrompt(this)"><span class="prompt-icon">🎨</span> 查看立绘 Prompt</div>
+<div class="prompt-detail"><span class="prompt-label">Midjourney Prompt</span>
+<div class="prompt-text">Chinese man late twenties, athletic build, deep tan skin, sharp jawline, tired but kind eyes, wearing a casual dark grey suit with no tie, standing in a dimly lit police station corridor at night, fluorescent lights casting harsh shadows, a wedding ring faintly visible on his left hand, rugged masculine energy, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">一位二十七八岁的中国男性，运动员般的身材，深色小麦肌肤，下颌线分明。疲惫但温柔的眼神，身着休闲深灰色西装未打领带。深夜派出所走廊昏暗的光线下，荧光灯投下生硬的阴影。左手无名指上的婚戒隐约可见。粗犷的男人味，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/秦朗.jpg" alt="秦朗" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div></div></div></div>
+<div class="char-card"><div class="polaroid-top" style="background:linear-gradient(135deg,#f0f8f2,#eef4ea);"><span class="badge">💚 新生线</span><div class="char-name-group"><span class="char-name-big">何旭文</span></div></div>
+<div class="info"><div class="subtitle">He Xuwen · 33岁 · 互联网创业者</div><div style="margin:4px 0 8px;"><span class="tagline" style="margin:0;">"因为能用长柄伞的人，根本不会有配置的烦恼。"</span></div><p class="desc">北大海归，前腾讯总监。极其英俊，定制西装。在沈慕予的婚礼上被赵镜殊用一段关于长柄伞的发言击穿了精心搭建的傲慢外壳。</p><div class="traits"><span>ENTJ</span><span>理性</span><span>精英</span><span>183cm</span></div>
+<div class="prompt-section"><div class="prompt-tag" onclick="togglePrompt(this)"><span class="prompt-icon">🎨</span> 查看立绘 Prompt</div>
+<div class="prompt-detail"><span class="prompt-label">Midjourney Prompt</span>
+<div class="prompt-text">Chinese man early thirties, sharp tailored navy suit with subtle pocket square, rimless glasses, confident posture leaning against a balcony railing at night, warm fairy lights bokeh in background, holding a glass of champagne, sophisticated but slightly guarded eyes, the kind of handsome that comes with money, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">一位三十出头的中国男性，剪裁合体的海军蓝西装，精致的口袋方巾，无框眼镜。夜晚倚在阳台栏杆上的自信姿态，背景是温暖的灯串虚化光斑。手持一杯香槟，眼神精明而略带防备——那种带着钱味的英俊，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/何旭文.jpg" alt="何旭文" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div></div></div></div>
+<div class="char-card"><div class="polaroid-top" style="background:linear-gradient(135deg,#f8f0f0,#f4eaea);"><span class="badge">🖤 真相线</span><div class="char-name-group"><span class="char-name-big">陈曦</span></div></div>
+<div class="info"><div class="subtitle">Chen Xi · 28岁 · 新闻学博士（肄业）</div><div style="margin:4px 0 8px;"><span class="tagline" style="margin:0;">"她害了我。她把我的人生彻底毁了。"</span></div><p class="desc">中考第一的天才少年，金丝边眼镜上有一道裂纹。母亲因受贿举报跳安宁渠自杀。他的人生从此崩坏——最后在大年初三掐死了那个给他做大盘鸡的女人。最残忍的真相：他根本没有艾滋病。</p><div class="traits"><span>偏执</span><span>病态</span><span>自毁</span><span>180cm</span></div>
+<div class="prompt-section"><div class="prompt-tag" onclick="togglePrompt(this)"><span class="prompt-icon">🎨</span> 查看立绘 Prompt</div>
+<div class="prompt-detail"><span class="prompt-label">Midjourney Prompt</span>
+<div class="prompt-text">Thin Chinese man late twenties, pale sickly complexion, wire-rimmed glasses with a crack on one lens, dark circles under hollow eyes, wearing a wrinkled blue shirt, sitting alone in a cluttered study with stacks of papers and books, cold desk lamp lighting casting deep shadows, an expression of obsessive fixation, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">一位二十七八岁、身形消瘦的中国男性，苍白病态的肤色，金丝边眼镜上有一道裂纹。深陷的眼窝下是深重的黑眼圈，穿着皱巴巴的蓝衬衫。独自坐在堆满书和纸张的杂乱书斋中，冷色的台灯光线投下深重的阴影。脸上是偏执的专注表情。心理惊悚氛围，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/陈曦.jpg" alt="陈曦" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div></div></div></div>
+</div>
+<h3 style="font-size:0.95em;color:#d48888;margin:24px 0 12px;">羁绊角色</h3>
+<div class="char-grid">
+<div class="char-card"><div class="polaroid-top" style="background:linear-gradient(135deg,#f0f4fa,#e8eef8);"><span class="badge">🌸 挚友</span><div class="char-name-group"><span class="char-name-big">沈慕予</span></div></div>
+<div class="info"><div class="subtitle">Shen Muyu · 29岁 · 新娘 · 北大</div><div style="margin:4px 0 8px;"><span class="tagline" style="margin:0;">"我的朋友都是一万个靠谱的。"</span></div><p class="desc">标准的好女孩——家境优渥、自带书卷气。她是赵镜殊唯一的"安全空间"——在所有人面前赵镜殊都必须演，只有在她面前不用。</p><div class="traits"><span>ENFJ</span><span>温柔</span><span>聪慧</span><span>168cm</span></div>
+<div class="prompt-section"><div class="prompt-tag" onclick="togglePrompt(this)"><span class="prompt-icon">🎨</span> 查看立绘 Prompt</div>
+<div class="prompt-detail"><span class="prompt-label">Midjourney Prompt</span>
+<div class="prompt-text">Chinese woman late twenties, elegant white silk dress, minimal jewelry, standing in a warmly lit library with floor-to-ceiling bookshelves, holding a book naturally, unselfconscious posture, genuine warm smile, soft natural makeup, the effortless beauty of someone who has never worried about how she is perceived, warm amber light, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">一位二十七八岁的中国女性，优雅的白色丝质连衣裙，极简的珠宝。站在暖光充盈的图书馆中，周围是通顶的书架。她自然地拿着一本书，姿态毫不造作，真诚温暖的微笑，清透自然的妆容——那种从未担心过别人如何看自己的从容之美。，暖琥珀色光线，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/沈慕予.jpg" alt="沈慕予" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div></div></div></div>
+<div class="char-card"><div class="polaroid-top" style="background:linear-gradient(135deg,#faf0f0,#f8eaec);"><span class="badge">🦋 镜像</span><div class="char-name-group"><span class="char-name-big">汪明珠</span></div></div>
+<div class="info"><div class="subtitle">Wang Mingzhu · 28岁</div><div style="margin:4px 0 8px;"><span class="tagline" style="margin:0;">"我叫汪明珠，东方明珠的明珠。"</span></div><p class="desc">曾经拿过奥数奖的全村希望。考入省城重点高中后，被赵镜殊的存在证明了命运的不公。她整容、流连夜场、用身体换钱——最后死在"成为赵镜殊"的路上。死前做的最后一顿饭是大盘鸡。</p><div class="traits"><span>ESFP</span><span>嫉妒</span><span>自卑</span><span>165cm</span></div>
+<div class="prompt-section"><div class="prompt-tag" onclick="togglePrompt(this)"><span class="prompt-icon">🎨</span> 查看立绘 Prompt（2 种状态）</div>
+<div class="prompt-detail">
+<span class="prompt-label">体面层（韧性 ≥ 30）</span>
+<div class="prompt-text">Chinese woman late twenties, metallic sequined dress, garden terrace fairy lights, meticulous makeup with sculpted brows and highlight on collarbones, practiced seductive pose, the smile is technically perfect but lacks genuine warmth, slight warm color cast, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">一位二十七八岁的中国女性，金属亮片连衣裙，站在花园露台的灯串下。妆容精致——精心描画的眉形、锁骨上的高光。姿态是练习过的诱惑，笑容在技术上完美但缺乏真实的温度。电影级虚化背景，轻微暖色调，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/汪明珠1.jpg" alt="汪明珠" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div>
+<span class="prompt-label" style="margin-top:8px;">崩坏层（韧性 ≤ 29）</span>
+<div class="prompt-text">Same woman, sequined dress desperate under harsh bathroom fluorescent light, wide mirror, makeup smudged, high-tech cosmetic enhancements jarring under cold LED, one false eyelash half-detached, eyes too wide, clinical horror, greenish cast, documentary, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div>
+<div class="prompt-text-cn">同一位女性，亮片裙在洗手间刺眼的荧光灯下显得绝望。宽大的镜子里，妆容已经花掉——高科技整容的痕迹在冷色LED灯光下触目惊心。一只假睫毛半脱落，眼睛睁得太大。临床般的恐惧感，绿色调，纪录片风格，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div>
+<div class="img-container loaded" style="margin:8px 0 4px;aspect-ratio:3/4;max-width:280px"><img src="output/portraits/汪明珠2.jpg" alt="汪明珠" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:6px"></div></div></div></div></div>
+</div>
+</section>
+<section class="section" id="w4">
+<div class="section-header"><span class="section-num">04</span><h2>人物关系拓扑</h2><div class="lead">六个人物构成一张精密的关系网——爱、利用、嫉妒、毁灭、救赎，所有情感在同一个夜晚引爆。</div></div>
+<div class="relation-grid">
+<div class="relation-item"><div class="rel-name">赵镜殊 → 秦朗</div><div class="rel-type">初恋 · 未偿的债</div><div class="rel-desc">"我利用过你——这是我最不敢面对的事。"</div></div>
+<div class="relation-item"><div class="rel-name">赵镜殊 → 何旭文</div><div class="rel-type">新生的可能</div><div class="rel-desc">"我爱的不是那个'好女孩'——我爱的是那个在雨天教我长柄伞有多不方便的人。"</div></div>
+<div class="relation-item"><div class="rel-name">赵镜殊 → 陈曦</div><div class="rel-type">宿敌 · 深渊</div><div class="rel-desc">那个共用耳机听歌的少年，和那个毁了他整个家庭的女人——是同一个人。</div></div>
+<div class="relation-item"><div class="rel-name">赵镜殊 → 沈慕予</div><div class="rel-type">唯一不用演的人</div><div class="rel-desc">"在所有人面前我都要演——只有在你面前，我是我自己。"</div></div>
+<div class="relation-item"><div class="rel-name">汪明珠 → 赵镜殊</div><div class="rel-type">黑暗镜像</div><div class="rel-desc">"我想成为赵镜殊。"——然后死在了成为她的路上。</div></div>
+<div class="relation-item"><div class="rel-name">陈曦 → 汪明珠</div><div class="rel-type">前男友 · 被害者</div><div class="rel-desc">她把最后的温暖做成一盘大盘鸡端给他——他用那双手掐死了她。</div></div>
+</div>
+</section>
+<section class="section" id="w5">
+<div class="section-header"><span class="section-num">05</span><h2>角色基底 · 核心真相</h2><div class="lead">每一个角色的核心真相必须严格锚定于底层知识库。AI-DM 在生成叙事时，以此认知框架为不可逾越的因果底层。</div></div>
+<div class="char-grid">
+<div class="char-card"><div class="info"><div class="char-name-big">赵镜殊</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.06em;margin-bottom:8px;">精密利己主义者 · 主角</div><div style="font-size:0.8em;color:#5a4a48;line-height:1.7;padding:10px 12px;background:rgba(212,160,160,0.02);border-radius:6px;border-left:2px solid rgba(212,160,160,0.12);">外表是清醒、顺从、完美的体面代理人。内心是极度精密的利己主义者。掌握十年前匿名录音举报宋老师的秘密，善于利用规则赢到最后。她的每一次"善良"都是一笔精确计算的长期投资。</div><div style="font-size:0.72em;color:#b09890;margin-top:8px;">阶级底色：从西北小城考入名校，深谙阶层跃迁的代价。她体面的面孔是精心维护的成果，而非本性。</div></div></div>
+<div class="char-card"><div class="info"><div class="char-name-big">汪明珠</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.06em;margin-bottom:8px;">阶级创伤模仿者 · 对手</div><div style="font-size:0.8em;color:#5a4a48;line-height:1.7;padding:10px 12px;background:rgba(212,160,160,0.02);border-radius:6px;border-left:2px solid rgba(212,160,160,0.12);">外表风尘、精于捕猎有钱人。内心是被中产道德规训严重创伤的底层模仿者——她渴望通过做大盘鸡、追求纯爱来"上岸"，但她的所有模仿都被阶层壁垒反弹回自己脸上。</div><div style="font-size:0.72em;color:#b09890;margin-top:8px;">阶级底色：乌鲁木齐城郊破败平房里长大的女孩，烟囱冒着黑煤烟。</div></div></div>
+<div class="char-card"><div class="info"><div class="char-name-big">沈慕予</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.06em;margin-bottom:8px;">纯洁客体 · 新娘</div><div style="font-size:0.8em;color:#5a4a48;line-height:1.7;padding:10px 12px;background:rgba(212,160,160,0.02);border-radius:6px;border-left:2px solid rgba(212,160,160,0.12);">全剧的"纯洁客体"与阶级温室产物。她的书卷气和从容不是性格，而是由家庭阶级红利喂养出来的。不争不抢便拥有一切——因为她的起点已经是许多人倾尽全力的终点。</div><div style="font-size:0.72em;color:#b09890;margin-top:8px;">阶级底色：优渥家境，天然拥有"体面"。</div></div></div>
+<div class="char-card"><div class="info"><div class="char-name-big">何旭文</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.06em;margin-bottom:8px;">精英凝视者 · NPC</div><div style="font-size:0.8em;color:#5a4a48;line-height:1.7;padding:10px 12px;background:rgba(212,160,160,0.02);border-radius:6px;border-left:2px solid rgba(212,160,160,0.12);">代表大厂精英的自恋与虚假绅士。他能看见赵镜殊的精密，也能看见汪明珠的拙劣，但他始终带着温和的俯视——他享受靠近她们的"真实"，但没有真正站到她们中间过。</div><div style="font-size:0.72em;color:#b09890;margin-top:8px;">阶级底色：新中产精英的典型代表。</div></div></div>
+<div class="char-card"><div class="info"><div class="char-name-big">陈曦</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.06em;margin-bottom:8px;">偏执毁灭者 · NPC</div><div style="font-size:0.8em;color:#5a4a48;line-height:1.7;padding:10px 12px;background:rgba(212,160,160,0.02);border-radius:6px;border-left:2px solid rgba(212,160,160,0.12);">重度偏执与学术毁灭欲的载体。宋老师被匿名举报后他的家庭崩塌。他用伪造的文件和偏执的推理试图证明一切是阴谋。他不知道自己根本没有艾滋病。</div><div style="font-size:0.72em;color:#b09890;margin-top:8px;">阶级底色：知识分子家庭的崩塌者。</div></div></div>
+<div class="char-card"><div class="info"><div class="char-name-big">秦朗</div><div style="font-family:'Noto Sans SC',sans-serif;font-size:0.7em;color:#b09890;letter-spacing:0.06em;margin-bottom:8px;">体制凝视者 · NPC</div><div style="font-size:0.8em;color:#5a4a48;line-height:1.7;padding:10px 12px;background:rgba(212,160,160,0.02);border-radius:6px;border-left:2px solid rgba(212,160,160,0.12);">代表体制内的凝视。即使成绩不佳，也因父亲的关系顺利进入体制。他是赵镜殊的初恋——3500米赛道上那个吻是她最纯粹也最被她利用过的记忆。</div><div style="font-size:0.72em;color:#b09890;margin-top:8px;">阶级底色：体制内家庭的安稳继承者。</div></div></div>
+</div>
+</section>
+<section class="section" id="w6">
+<div class="section-header"><span class="section-num">06</span><h2>分支架构 · 三幕12章</h2><div class="lead">三条感情线 · 三个结局 · 由玩家的每一次选择累积锁定。</div></div>
+<table class="branch-table"><tr><th>幕</th><th>章节</th><th>核心事件</th><th>分支触发</th></tr>
+<tr><td>一</td><td>1-4</td><td>上海职场 → 返乡过年 → 秦朗结婚 → 旧物重现</td><td>面对职场PUA的态度</td></tr>
+<tr><td>二</td><td>5-8</td><td>回沪 → 考研通过 → 慕予婚礼筹备 → 婚礼当天</td><td>是否联系秦朗 / 如何回应何旭文</td></tr>
+<tr><td>三</td><td>9-12</td><td>婚礼后 → 命运交汇 → 三个结局</td><td>第9章起锁定结局方向</td></tr></table>
+<div class="tab-bar"><button class="tab-btn active" onclick="switchTab('tab-a')">💚 何旭文线 · 光照</button><button class="tab-btn" onclick="switchTab('tab-b')">💙 秦朗线 · 未竟之约</button><button class="tab-btn" onclick="switchTab('tab-c')">🖤 陈曦线 · 好女孩</button></div>
+<div id="tab-a" class="tab-content active"><p><em>核心命题：能否在废墟上重建新的可能？</em></p><table class="branch-table"><tr><th>章节</th><th>事件</th><th>关键选择</th></tr><tr><td>1-4</td><td>职场PUA · 返乡</td><td>隐忍/反抗</td></tr><tr><td>5-6</td><td>慕予婚礼筹备</td><td>认识何旭文 → 长柄伞对话</td></tr><tr><td>7-8</td><td>音控室独处</td><td>是否坦白录音的秘密</td></tr><tr><td>9-10</td><td>离开剧院</td><td>是否接受何旭文的工作邀请</td></tr><tr><td>11-12</td><td>光照</td><td>接受过去，走向新生</td></tr></table></div>
+<div id="tab-b" class="tab-content"><p><em>核心命题：能否赎回十年前欠下的那一笔情债？</em></p><table class="branch-table"><tr><th>章节</th><th>事件</th><th>关键选择</th></tr><tr><td>1-4</td><td>职场 · 返乡</td><td>是否出席秦朗婚礼</td></tr><tr><td>5-6</td><td>旧物重现</td><td>是否保留高中记忆</td></tr><tr><td>7-8</td><td>婚礼筹备</td><td>是否主动联系秦朗</td></tr><tr><td>9-10</td><td>录音曝光</td><td>是否向秦朗坦白当年利用</td></tr><tr><td>11-12</td><td>未竟之约</td><td>走上那条平行世界的路</td></tr></table></div>
+<div id="tab-c" class="tab-content"><p><em>核心命题：如果善良是一种罪，那么谁来审判？</em></p><table class="branch-table"><tr><th>章节</th><th>事件</th><th>关键选择</th></tr><tr><td>1-4</td><td>职场 · 返乡</td><td>面对陈曦母亲旧事的态度</td></tr><tr><td>5-6</td><td>旧物重现 · 录音</td><td>是否销毁证据</td></tr><tr><td>7-8</td><td>陈曦出现</td><td>面对他的质问如何回应</td></tr><tr><td>9-10</td><td>真相博弈</td><td>是否说出当年全部的真相</td></tr><tr><td>11-12</td><td>好女孩</td><td>承认代价 or 继续扮演</td></tr></table></div>
+</section>
+<section class="section" id="w7">
+<div class="section-header"><span class="section-num">07</span><h2>结局一 · 光照（何旭文线）</h2><div class="lead" style="color:#508050;">—— "我爱的不是那个'好女孩'。"</div></div>
+<div class="ending-box"><div class="end-label" style="color:#508050;">光照</div><div class="end-theme">何旭文线 · 在废墟上重建信仰</div><div class="end-text"><p>那一夜，他们在音控室坐到很晚。雨停后窗外真的有一道淡淡的彩虹。赵镜殊最终还是说出了那句话——不是告白，是坦白。关于宋老师、关于录音、关于那个她从十九岁起就锁在心底的秘密。</p><p>何旭文沉默了很久。久到赵镜殊以为他会起身离开。然后他说：<strong>"我爱的不是那个'好女孩'。我爱的是那个在雨天里告诉我长柄伞有多不方便的人。你做过的事是你的一部分——我不需要你完美。"</strong></p><p>那年秋天，她辞去了剧院的工作，加入了一家独立戏剧工作室。某天下午，法租界老洋房的天窗洒进来的阳光和大西北的光照如出一辙。她忽然明白——她不需要再赢了。她只需要活着，真实地、完整地、不再扮演地活着。</p></div></div>
+<div class="scene-card" style="max-height:400px;overflow-y:auto;margin-bottom:16px;"><div class="scene-header">完整剧本 · 音控室</div><div class="scene-location">思南公馆婚礼场地 · 雨停后的彩虹</div>
+<div class="scene-break">SCENE 1 · 音控室</div>
+<div class="stage-dir">场景字幕：思南公馆婚礼场地·音控室。雨刚停，窗外露出一道淡淡的彩虹。</div>
+<div class="stage-dir">音效：楼上传来的宾客笑闹声，杯盘碰撞声，隔着地板显得遥远而模糊。</div>
+<div class="stage-dir">音控室里只有两个人。何旭文坐在调音台前，屏幕上的歌单停在最后一首。赵镜殊站在门边，手还搭在门把手上。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（声音有些哑）</span>赵镜殊。</div>
+<div class="stage-dir">赵镜殊停下脚步，没有回头。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>陪我坐会儿，行吗？</div>
+<div class="stage-dir">她沉默了两秒，松开握在门把上的手。转身走回来，在最靠近门的折叠椅上坐下。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>二楼的烧鹅挺不错的，听说你爱吃。</div>
+<div class="stage-dir">她说着，从那个巨大的黑色运动书包里掏出一听已经不再冰凉的科罗娜，递给他。气泡在寂静的房间里发出微弱的沙沙声。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（接过，没有喝，只是看着罐身上凝结的水珠）</span>你写的那些故事，结局都是幸福的吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>嗯——真实的回答是，大多数故事根本没有结局。因为生活总在继续，人也总要往前走。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（低声）</span>那你有给自己写过结局吗？</div>
+<div class="stage-dir">赵镜殊垂下眼睛，手指在膝盖上轻轻摩挲着帆布书包的肩带。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我写过一个。十九岁的时候写的——在一本破旧笔记本的最后一页。只有一句话。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>什么话？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>如果输了，那就再赢一次。</div>
+<div class="stage-dir">何旭文的目光在她脸上停留了很久。她的表情平静，但眼睛里有什么东西在微微发光——不是泪光，是一种更硬的东西，像冰面下流动的水。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（缓缓地）</span>那你赢了吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑了一下）</span>我不知道。但至少，我还站在牌桌上。</div>
+<div class="stage-dir">楼上突然爆发出一阵欢呼声——大概是新郎在敬酒。两个人同时朝天花板看了一眼，又同时收回目光，相视一笑。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>慕予跟我说过你的故事。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（挑眉）</span>她怎么说我的？</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>"镜殊是我认识的最聪明、最勇敢的女孩子——当代简·奥斯汀预备役。"</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑出声）</span>她就喜欢把我往高了架。摔下来的时候可疼了。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>那我换个问题——你自己怎么说自己的？</div>
+<div class="stage-dir">赵镜殊收起笑容，看着他。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我是一个在剧场里卖周边的小文员，月薪七千。干着一份每天在地下室里见不到天光的工作，领导PUA我，同事甩锅给我。我去年瞒着所有人考了研，初试过了，复试还没出结果。这就是真实的我。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（安静了一会儿）</span>那考研结果出来之后呢？你想做什么？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（愣住）</span>我……没想过。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>那现在想想。</div>
+<div class="stage-dir">赵镜殊看着他，忽然有点想笑——这个人怎么这么奇怪。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我想做戏剧。不是在地下室里卖周边的那种——是真的做戏剧。写剧本，做制作人，让那些和我一样的人走进剧场，看到自己的故事。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（眼睛亮了一瞬，嘴角有笑意）</span>那你辞职吧。我投你。你需要的启动资金我来出，亏了算我的，赚了你请我吃饭就行。</div>
+<div class="stage-dir">赵镜殊看着他，好一会儿没说话。她忽然觉得眼眶有点发酸，但她拼命忍住了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音有点发抖）</span>你是不是对所有萍水相逢的人都这么好？</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>没有。我只对看得见的人好。</div>
+<div class="scene-break">SCENE 2 · 走廊</div>
+<div class="stage-dir">夜已深，宾客陆续散去。赵镜殊从洗手间出来，打开手机，看到微信上多了一个好友申请——何旭文。验证消息：是我。</div>
+<div class="stage-dir">她盯着那两个字看了很久。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（擦着手从洗手间出来）</span>还没走？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>……正要走。</div>
+<div class="stage-dir">何旭文走过来，和她并肩站在走廊上。一片梧桐叶从树上落下来，擦过赵镜殊的肩头。何旭文伸手，在半空中接住了它。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（低头看着手掌上的落叶）</span>上海要降温了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（侧过头看他，唇角带着笑意）</span>不，上海迎来了它最好的季节。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>秋天的上海，我才是第一次来。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>那你应该多待几天。衡山路那边的梧桐全黄了的时候，整条街都像是在发光。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（沉默了一瞬）</span>那你愿意——带我去看看吗？</div>
+<div class="stage-dir">赵镜殊低下头，打开手机。好友申请通过了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>周三晚上，这家小剧场上演一部实验话剧。票不贵，但很难抢。我给你留了一张。</div>
+<div class="stage-dir">她发完消息，锁屏，抬头。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（手机震动，低头看了一眼，抬起眼睛时有明亮的笑意）</span>好。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（转身走了几步，又停下来，回头）</span>何旭文。谢谢你。不是谢你帮我——是谢你让我觉得，我不用是那个"好女孩"也可以被看见。</div>
+<div class="stage-dir">她说完就快步走了。连何旭文的反应都没敢看。</div>
+<div class="stage-dir">何旭文站在走廊上，看着她急匆匆逃走的背影，低头笑了。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>谁说你不是好女孩。</div>
+<div class="scene-break">SCENE 3 · 老洋房 · 光照</div>
+<div class="stage-dir">场景字幕：六个月后。法租界某老洋房顶楼。阳光从天窗洒进来。</div>
+<div class="stage-dir">赵镜殊盘腿坐在地板上，面前摊开着笔记本电脑。何旭文端着一杯热牛奶走上来，在她身边坐下。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>何旭文，我有件事要告诉你。</div>
+<div class="stage-dir">她放下杯子，看着他的眼睛。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我十九岁的时候，举报了陈曦的母亲。他妈妈是我们高中的英语老师，她利用职务帮陈曦抢占了我的自招名额。我利用了一个喜欢我的男孩——秦朗——让他帮我父亲递了举报材料。宋老师被撤职，自杀了。</div>
+<div class="stage-dir">她说完，没有看他。只是低着头盯着杯子里渐渐变凉的牛奶。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>如果你觉得你认识的赵镜殊不是这样的——你随时可以收回你的信任。我不怪你。</div>
+<div class="stage-dir">沉默。几秒钟的沉默漫长得像几个小时。然后，她感觉到他伸出手——只是轻轻覆在她握着杯壁的那只手上。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span>谢谢你告诉我。你没有义务告诉我这些——但你选择说了。我爱的不是那个"好女孩"。我爱的是那个在雨天教我长柄伞有多不方便的人，是在慕予的婚礼上对所有人微笑但眼底有泪光的人，是会为一首纯音乐设计整场入场卡点的人。你做过的事是你的一部分——我不需要你完美。</div>
+<div class="stage-dir">赵镜殊的眼泪终于落了下来。一滴，两滴，落在牛奶里，无声地漾开一圈圈细小的涟漪。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音很轻）</span>我不会再赢了，也不会再输了。我只是——</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（接过她的话，声音温柔得像窗外的冬日阳光）</span>——只是活在光里。</div>
+<div class="stage-dir">字幕：梧桐树的枝干在蓝天中伸展，天窗的光洒在两个并肩坐着的人身上。那是属于大西北的、毫无遮拦的光照。它一路跨越三千公里，穿过法租界老洋房的屋顶，毫无保留地落在她身上。</div>
+<div class="stage-dir">赵镜殊看向窗外——天很蓝，光很亮。她忽然觉得，上海好像也没有那么冷了。</div>
+</div>
+<div class="art-prompt-section"><div class="art-title">🎨 结局一场专属场景 Prompt</div>
+<div class="prompt-block"><div class="pb-label">场景 · 老洋房天窗（光照结局）</div>
+<div class="pb-text">Attic studio in a French Concession old building, warm winter sunlight streaming through a skylight, wooden floor with golden light patches, a man and a woman sitting on the floor side by side, two empty coffee mugs beside them, dust motes floating in the light beam, peaceful and intimate atmosphere, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div>
+<div class="pb-text-cn">法租界老洋房的阁楼工作室，冬日温暖的阳光从天窗倾泻而入，木地板上铺开一片片金色光斑。一男一女并肩坐在地板上，身旁放着两个空咖啡杯。光束中漂浮着细小的尘埃。平静而亲密的氛围，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div></div>
+</section>
+<section class="section" id="w8">
+<div class="section-header"><span class="section-num">08</span><h2>结局二 · 未竟之约（秦朗线）</h2><div class="lead" style="color:#404080;">—— "我女儿叫秦念。怀念的念。"</div></div>
+<div class="ending-box"><div class="end-label" style="color:#404080;">未竟之约</div><div class="end-theme">秦朗线 · 有些爱意不需要以占有为终点</div><div class="end-text"><p><strong>A · 真正的告别</strong> 衡山路的咖啡馆门口。没有拥抱，没有握手。秦朗转身走向地铁站。赵镜殊看着他的背影越来越远——她想起那年在体育室的那个吻，痱子粉的味道盈满呼吸。那是她人生中最接近"被纯粹地爱过"的瞬间。</p><p><strong>B · 如果时间可以重来</strong> 赵镜殊回到乌鲁木齐，周末回家吃妈妈做的大盘鸡。有时会远远看到秦朗推着婴儿车，车里的小女孩扎着两个羊角辫，眼睛亮晶晶的——和他高中时一模一样。</p></div></div>
+<div class="scene-card" style="max-height:400px;overflow-y:auto;margin-bottom:16px;"><div class="scene-header">完整剧本 · 三场戏</div><div class="scene-location">乌鲁木齐 → 上海衡山路 → 虹桥站</div>
+<div class="scene-break">SCENE 1 · 新年礼物</div>
+<div class="stage-dir">乌鲁木齐·赵镜殊家小区门口。大年初二的上午，积雪在阳光下白得刺眼。赵镜殊穿着厚重的羽绒服站在小区门口，手里捏着一个牛皮纸信封。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（从警车上下来，看到赵镜殊愣了一下）</span>……你怎么在这儿？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑了笑，举起信封）</span>来给你送结婚礼物。上次转账你不收，我想着还是当面给比较有诚意。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你怎么知道我今天值班？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你爸说的。</div>
+<div class="stage-dir">秦朗沉默了一会儿。风吹过来，吹乱了他额前的头发。他伸手接过了信封，没有打开看。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>……谢谢。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>秦朗，这些年我一直欠你一句话——那时候我利用了你。让你帮你爸爸递那封举报信。我不是因为正义才那么做的——我是被宋老师羞辱了，我想报复她。你只是……我最好用的工具。</div>
+<div class="stage-dir">她说完了。小区门外的世界忽然安静下来。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（沉默了很久）</span>我知道。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（猛地抬头）</span>……什么？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你大二那年寒假回乌鲁木齐，我们一起吃烧烤的时候，你说漏嘴了。但那时候你已经在上海了，过得好像也不是太好。我就想，算了，你不知道我知道了。你就不用为难。</div>
+<div class="stage-dir">赵镜殊张了张嘴，发现自己说不出话。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>赵镜殊，我不怪你。那时候的我心甘情愿被你利用。你以为我不知道你不是真的喜欢我——你只是需要我？但我是真的喜欢过你。不是因为你利用我——我就是喜欢你。在那个走廊上把巧克力掰成两半递给我的时候，你就已经是我想保护一辈子的人了。</div>
+<div class="stage-dir">赵镜殊的眼泪毫无预兆地滑了下来。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（从口袋里掏出一块深蓝格子手帕）</span>给。</div>
+<div class="stage-dir">赵镜殊接过来，擦了一下眼睛。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你居然还用这个。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>我老婆给我买了好几块。她说刑警在外面跑，纸巾不顶用。</div>
+<div class="stage-dir">提到"老婆"两个字的时候，他的语气自然地柔软了一下。赵镜殊注意到了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>那——祝你幸福。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>你也是。</div>
+<div class="stage-dir">她转身走了。积雪在脚下发出咯吱咯吱的声响。她没有回头。</div>
+<div class="scene-break">SCENE 2 · 衡山路咖啡馆</div>
+<div class="stage-dir">一年后·上海。深秋的衡山路，梧桐叶落了一地。咖啡馆的落地窗前，赵镜殊和秦朗面对面坐着。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>汪明珠的案子结了。陈曦自首了。</div>
+<div class="stage-dir">赵镜殊的手指在杯壁上收紧了一下。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>我来上海出差，顺便想当面问你一件事。那份录音的原始文件，你还有吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>有。在我老家卧室的抽屉里。一个U盘。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>赵镜殊，你不是检察官，不是法官——你只是一个十九岁的高中生，被老师当众侮辱了。你的愤怒是真实的，你的反击也是真实的。至于后续发生的所有事——那是命运的走向，不是你一个人的错。</div>
+<div class="stage-dir">赵镜殊看着他，眼眶微微泛红。但她没有哭。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你专程来上海，就是为了跟我说这个？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（摇摇头，苦笑）</span>我专程来上海，是因为我想亲眼看看——你现在过得好不好。你看起来——像是终于活成了你自己的样子。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（终于笑了）</span>那你呢？当爸爸的感觉怎么样？</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>累得要死。不过值。</div>
+<div class="stage-dir">室外有一阵风吹过，梧桐叶纷纷扬扬地落下来，在落地玻璃窗外铺成一片金黄色的幕帘。两个人隔着咖啡桌坐着，像是隔着一整段漫长的青春。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（轻声）</span>赵镜殊。你以后……要好好的。</div>
+<div class="scene-break">SCENE 3 · 站台</div>
+<div class="stage-dir">上海虹桥站。候车大厅人潮涌动。赵镜殊送秦朗到安检口。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（停下脚步）</span>送到这里就行了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>好。</div>
+<div class="stage-dir">她站在原地，看着他。虹桥站的阳光从巨大的玻璃穹顶倾泻下来，把她整个人照得很明亮。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span><span class="mood">（看着她，声音很轻）</span>我高中的时候，最大的梦想就是带你离开乌鲁木齐。去一个你这样的女孩子该去的地方。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（低声）</span>我去了。</div>
+<div class="dialogue"><span class="speaker">秦朗：</span>嗯。你去了。我女儿叫秦念。怀念的念。</div>
+<div class="stage-dir">赵镜殊的呼吸停了一瞬。她低下头，用力地眨了几下眼睛。然后她抬起头，对他露出一个同样释然的微笑。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>好名字。</div>
+<div class="stage-dir">她目送他走进安检通道，他的背影在人海中模糊成小小的黑点。他在通道尽头回了一次头，远远地朝她挥了一下手——然后转身，消失在人潮里。</div>
+<div class="stage-dir">她拿出手机，打开微信。打了一行字，又删掉。又打了一行字，又删掉。最后她只发了两个字：珍重。</div>
+<div class="stage-dir">她按下发送键，锁上屏幕，把手机放进口袋。转身，朝地铁站走去——和所有平凡的日子一样，汇入人群之中。</div>
+<div class="stage-dir">秋日的阳光穿过虹桥站的玻璃穹顶，在她身后落下一道长长的影子。她依然没有回头。她知道——有些人，路过你的青春，留下一道永不褪色的光照。你不需要追上去。你只需要记得——那道光，是真的。</div>
+</div>
+<div class="art-prompt-section"><div class="art-title">🎨 结局二专属场景 Prompt</div>
+<div class="prompt-block"><div class="pb-label">场景 · 虹桥站告别</div>
+<div class="pb-text">Huge glass dome of Shanghai Hongqiao station, autumn sunlight streaming through the glass, a woman in a camel coat standing alone near the security checkpoint, watching the crowd, a man's figure disappearing into the distance, emotional farewell atmosphere, cinematic, warm golden light, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div>
+<div class="pb-text-cn">上海虹桥站的巨大玻璃穹顶，秋日阳光透过玻璃倾泻而下。一位穿着驼色大衣的女性独自站在安检口附近，望着人潮中一个正在远去的男性背影。告别的情感氛围，温暖的金色光线，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 乌鲁木齐冬日雪景（年初二）</div>
+<div class="pb-text">Residential neighborhood in Urumqi on a winter morning, red lanterns hanging at the entrance, firecracker debris on the snow, a woman in white down jacket and a man in police uniform standing face to face at the gate, footprints in the snow, bright winter sunlight, cold atmosphere with a warm undertone, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div>
+<div class="pb-text-cn">乌鲁木齐的居民小区冬日早晨，门口挂着红灯笼，地上散落着鞭炮碎屑。一位穿白色羽绒服的女性与一位穿警服的男性在小区门口面对面站着，雪地上留着脚印。明亮的冬日阳光，寒冷中透着温情的氛围，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div></div>
+</section>
+<section class="section" id="w9">
+<div class="section-header"><span class="section-num">09</span><h2>结局三 · 好女孩（陈曦线）</h2><div class="lead" style="color:#804040;">—— "我们不是好女孩。我们只是活下来了。"</div></div>
+<div class="ending-box"><div class="end-label" style="color:#804040;">好女孩</div><div class="end-theme">陈曦线 · 深渊的回响</div><div class="end-text"><p><strong>A · 直面深渊</strong> 赵镜殊在2025年的冬天回到乌鲁木齐。她去了安宁渠——宋老师的墓前，跪下，说出那声迟到十六年的"对不起"。然后她去了精神卫生中心。陈曦坐在床上，手里捧着《百年孤独》。他抬起头，对她露出一个很淡很淡的微笑。</p><p><strong>B · 深渊回望</strong> 赵镜殊赶到了那间老房子。客厅里弥漫着大盘鸡的香气，汤汁泼洒在地上。陈曦坐在沙发上，双手沾满油渍和血渍。她坐在旁听席上——她知道她本可以阻止这一切。</p><p><strong>C · 沉默的共谋</strong> 她没有回复陈曦的消息。她继续发朋友圈——高级餐厅、闪亮的钻戒、岁月静好。她赢了。她一直赢。但站在废墟的顶端，她是唯一的幸存者，也是唯一的凶手。</p></div></div>
+<div class="scene-card" style="max-height:400px;overflow-y:auto;margin-bottom:16px;"><div class="scene-header">完整剧本 · 三场戏（A线）</div><div class="scene-location">乌鲁木齐 · 墓园 → 精神卫生中心 → 安宁渠</div>
+<div class="scene-break">SCENE 1 · 墓碑</div>
+<div class="stage-dir">乌鲁木齐郊外墓园。冬日午后，天色灰白，远处的天山山脉覆盖着终年不化的积雪。赵镜殊穿着一件黑色的长大衣，独自站在一块不起眼的墓碑前。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音干涩）</span>宋老师，我来看您了。</div>
+<div class="stage-dir">她从包里拿出一束白色的菊花，放在墓碑前。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我一直不敢来。十六年了。我不敢来。我不是来请求您原谅的——您不会原谅我。您做错了很多事，您受贿、您羞辱学生、您利用职权给陈曦抢名额……但这不意味着我应该成为审判您的那个人。我做了那件事——不是为了正义，是为了报复。</div>
+<div class="stage-dir">她停下来。风很大，吹乱了她的头发。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>您的儿子——陈曦——现在在精神病院里。因为他觉得他得了艾滋病，觉得自己的人生被毁了。其实他没有病。他什么病都没有。他只是太相信自己的失败了。</div>
+<div class="stage-dir">她的声音终于哽住了。她低下头，肩膀微微颤抖。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我把录音毁了。</div>
+<div class="stage-dir">她从口袋里掏出那个U盘——一个不起眼的黑色塑料U盘，已经在她的抽屉里躺了十六年。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我留着它，像是在留着我的罪证。我以为只要不销毁它，我就不算彻底逃脱罪责……但十六年了，我背不动了。</div>
+<div class="stage-dir">她把U盘放在墓碑前。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我放下了。</div>
+<div class="stage-dir">她站起身，腿有些发麻。风吹过墓园，那束白菊的花瓣轻轻颤动着。</div>
+<div class="scene-break">SCENE 2 · 病院</div>
+<div class="stage-dir">乌鲁木齐市精神卫生中心·单人病房。赵镜殊站在病房门口。透过门上的玻璃窗，可以看到里面坐着一个穿病号服的男人——陈曦。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（看到赵镜殊，他愣了一瞬，牵动嘴角）</span>……好久不见。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>你在看什么书？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>《百年孤独》。以前上课的时候看不懂，觉得太乱了。现在看——觉得刚刚好。人生本来就是乱的，不怪马尔克斯。</div>
+<div class="stage-dir">赵镜殊看着他的脸——窗外的光照在他脸上。眼窝微微凹陷，法令纹比同龄人深得多，像是一根被过度拉扯的橡皮筋。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>陈曦。你母亲的事——是我做的。</div>
+<div class="stage-dir">陈曦翻书的手停住了。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（声音很低）</span>……我知道。你忘了——我和你坐了三年同桌。你撒谎的时候，左边眉毛会微微往上挑。</div>
+<div class="stage-dir">赵镜殊愣住了。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>我想了很久——如果那封举报信不是你写的，我现在会是什么样？我会去北外吗？我母亲会还活着吗？我会变成一个正常的人吗？后来我发现，答案不重要了。因为"如果"不是现实。现实是——我母亲确实是受贿了。她确实在用自己的权力给我铺路。你举报的每一件事，都是真的。</div>
+<div class="stage-dir">他的眼眶没有红，声音也没有抖。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>我恨的不是你，赵镜殊。我恨的是我自己。我恨的是——我明明看到了我母亲在变成什么样的人。但我没有阻止她。因为我太想要那个自招名额了。</div>
+<div class="stage-dir">病房里安静了很久。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>陈曦，你会恨我一辈子吗？</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>不会。高中的时候，有一次你听歌，分了我一只耳机。里面放的是周杰伦。那时候我们坐靠窗的位置，自习课的夕阳照进来，把你的头发照成金色的。你趴在桌上，闭着眼睛，跟着旋律轻轻哼唱。我半边耳朵里是你的呼吸，另外半边耳朵里是周杰伦的《彩虹》。那时候我觉得，如果时间能停在这一刻就好了。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>赵镜殊，你还记得吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（声音很轻）</span>我记得。那是我高中时代最快乐的时刻之一。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>那不就够了。</div>
+<div class="scene-break">SCENE 3 · 安宁渠</div>
+<div class="stage-dir">三个月后。春天来了，乌鲁木齐街头的积雪已经彻底融化。陈曦穿着一件干净的白色衬衫，站在安宁渠边上。</div>
+<div class="stage-dir">赵镜殊走到他身边。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>医生说我可以出院了。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我知道。我来接你。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>你不需要对我负责。你不需要因为那件事觉得欠我什么。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>我不是因为欠你才来的。我是因为我想来看看——那个坐在我旁边、用我的耳机听周杰伦的人，现在过得好不好。</div>
+<div class="stage-dir">陈曦侧过头看她。春风吹动他额前的短发，他的眼镜上反射出安宁渠水面的粼粼波光。有一滴眼泪从镜片下方滑落。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（声音有些哑）</span>那你看完了吗？</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>看完了。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span>结论呢？</div>
+<div class="stage-dir">赵镜殊没有回答。她伸出手——那只手在半空中悬停了一秒，然后落在他手臂上，轻轻拍了两下。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span>走吧，请你吃大盘鸡。我妈妈做的，比外面餐馆的好吃。</div>
+<div class="dialogue"><span class="speaker">陈曦：</span><span class="mood">（用力吸了一下鼻子，扯出一个笑容）</span>那我要加面。</div>
+<div class="dialogue"><span class="speaker">赵镜殊：</span><span class="mood">（笑出声来）</span>你还是和以前一样。</div>
+<div class="stage-dir">他们沿着安宁渠并肩走着。春天的阳光毫无遮拦地洒下来——乌鲁木齐拥有全国最慷慨的光照。河面上浮着一层碎金，柳枝在风中摇动。</div>
+<div class="stage-dir">那天晚上，陈曦给她发了一条微信。只有四个字：面很好吃。</div>
+<div class="stage-dir">赵镜殊看着那条消息，在床上坐了很久。然后她给那本躺在抽屉里吃灰了大半年的剧本打下了结尾的第一行字——</div>
+<div class="stage-dir">我们不是好女孩。<br>我们只是活下来了。<br>而活下来这件事本身——<br>就已经是另一种胜利。</div>
+</div>
+<div class="art-prompt-section"><div class="art-title">🎨 结局三专属场景 Prompt</div>
+<div class="prompt-block"><div class="pb-label">场景 · 墓园（冬日）</div>
+<div class="pb-text">A quiet winter cemetery on the outskirts of Urumqi, distant snow-capped Tianshan mountains, grey sky, a woman in a long black coat kneeling before a modest gravestone, a bundle of white chrysanthemums on the frozen ground, wind blowing through dry grass, melancholic and solemn atmosphere, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div>
+<div class="pb-text-cn">乌鲁木齐郊外的冬日墓园，远方的天山山脉覆盖着积雪，天空灰白。一位穿黑色长外套的女性跪在一块简朴的墓碑前，一束白菊放在冻硬的土地上。风吹过枯草，哀伤而肃穆的氛围，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 安宁渠之春</div>
+<div class="pb-text">Spring by the Anning Canal in Urumqi, willow trees with fresh green buds, water shimmering under bright sunlight, a man in a white shirt and a woman in a light jacket walking side by side along the canal bank, the atmosphere of rebirth and healing, warm spring light, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div>
+<div class="pb-text-cn">乌鲁木齐安宁渠的春日景象，柳树抽出嫩绿的新芽，水面在阳光下波光粼粼。一位穿白衬衫的男性和一位穿薄外套的女性并肩沿着渠岸走着。重生与疗愈的氛围，温暖的春光，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div></div>
+</section>
+<section class="section" id="w10">
+<div class="section-header"><span class="section-num">10</span><h2>叙事动力学 · 三分钟爆点系统</h2><div class="lead">将小说核心互文意象解构为可编程游戏事件，由 AI-DM 在玩家交互满 3 轮时从爆点池中动态选取最优选项发射。</div></div>
+<div class="system-arch"><div class="arch-flow">
+<span class="arch-node" style="border-color:rgba(212,160,160,0.2);background:rgba(212,160,160,0.05);">玩家完成 3 轮交互</span><span class="arch-arrow">→</span>
+<span class="arch-node">AI-DM 扫描全局态势</span><span class="arch-arrow">→</span>
+<span class="arch-node" style="border-color:rgba(212,160,160,0.2);background:rgba(212,160,160,0.05);">匹配爆点池最优选项</span><span class="arch-arrow">→</span>
+<span class="arch-node">发射剧情炸弹<br>强制拆解平衡</span>
+</div></div>
+<table class="trigger-table"><thead><tr><th>小说意象</th><th>游戏事件</th><th>叙事动力学机制</th><th>触发条件</th></tr></thead>
+<tbody>
+<tr><td class="motif-cell">防水笔芯</td><td><span class="tag-cell tag-round">匿名群发</span><br>全场手机收到录音链接</td><td>将赵镜殊核心真相一次性摊牌。"被所有人同时知道"改变所有社交筹码。⚡ 实利重新分配</td><td><span class="tag-cell tag-round">第3轮</span> + 赵镜殊涉"秘密"对话</td></tr>
+<tr><td class="motif-cell">思南公馆的雨</td><td><span class="tag-cell tag-npc">NPC 闯入</span><br>陈曦推门而入</td><td>陈曦是宋老师之子、赵镜殊同桌、汪明珠前男友。他的出现重新定锚张力。⚡ 关系网重构</td><td><span class="tag-cell tag-stat">任一玩家名声 ≤ 40</span></td></tr>
+<tr><td class="motif-cell">大盘鸡香气</td><td><span class="tag-cell tag-round">心理炸弹</span><br>汪明珠收到家里厨房照片</td><td>大盘鸡是"底层出身"与"渴望上岸"的双重符号。⚡ 汪明珠专属韧性打击</td><td><span class="tag-cell tag-stat">汪明珠韧性 ≤ 35</span> 或炫耀上层身份</td></tr>
+<tr><td class="motif-cell">3500米赛道</td><td><span class="tag-cell tag-npc">NPC 入场</span><br>秦朗出现在宴会厅门口</td><td>被利用的初恋与见证者。把十年前和今天的赵镜殊拉进同一时空。⚡ 道德坐标重置</td><td><span class="tag-cell tag-stat">赵镜殊名声波动 ≥ 15</span></td></tr>
+<tr><td class="motif-cell">十年录音·深水区</td><td><span class="tag-cell tag-major">全局炸弹</span><br>录音完整版公开——"这孩子完了"</td><td>37秒沉默是对"代价"的预告。⚡ 全角色韧性压力测试</td><td><span class="tag-cell tag-major">第6轮</span></td></tr>
+<tr><td class="motif-cell">珍珠胸针</td><td><span class="tag-cell tag-stat">信息差</span><br>Whisper：沈慕予发了"别告诉她"</td><td>只有赵镜殊知道的裂痕——沈慕予和何旭文之间有她不了解的交流。⚡ 信息不对称建立</td><td><span class="tag-cell tag-stat">赵镜殊与沈/何对话 ≥ 2次</span></td></tr>
+</tbody></table>
+</section>
+<section class="section" id="w11">
+<div class="section-header"><span class="section-num">11</span><h2>AI-DM 局内提示词测试日志</h2><div class="lead">模拟「赵镜殊」与「汪明珠」两位玩家在三轮对抗中的自由输入交互。测试场景：思南公馆婚礼 After-Party · 走廊对峙。</div></div>
+<div style="background:rgba(212,160,160,0.03);border:1px solid rgba(200,160,160,0.08);border-radius:8px;padding:12px 18px;margin-bottom:28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="background:rgba(212,160,160,0.08);color:#d48888;font-family:'Noto Sans SC',sans-serif;font-size:0.6em;padding:4px 10px;border-radius:4px;letter-spacing:0.08em;">测试环境</span><span style="font-size:0.75em;color:#8a7a6a;">Claude · AI-DM System Prompt · 双人局 · NPC 何旭文在场</span></div>
+<div class="round-label">▎第一回合 · 对峙开场</div>
+<div class="dialogue-block player-zjs"><div class="role zjs-role">▶ 玩家 · 赵镜殊</div><div class="content"><span class="action-line">（赵镜殊从楼梯拐角走出，高跟鞋在大理石地面上叩出清晰的声响。她停在汪明珠和何旭文之间。）</span><span class="dialogue-line">"汪小姐，你刚才在飞机上不是说——急着去洗手间补妆？"</span><span class="action-line">（她侧过头看了汪明珠一眼，目光在她锁骨上的高光粉停了不到半秒。）</span></div></div>
+<div class="dialogue-block player-wpp"><div class="role wpp-role">▶ 玩家 · 汪明珠</div><div class="content"><span class="action-line">（汪明珠的笑容僵了约0.5秒。她重新调整了嘴角的弧度。）</span><span class="dialogue-line">"已经补好啦。学姐真是细心——这都记得。"</span><span class="action-line">（她用眼角的余光锁定了赵镜殊无名指上的钻戒——不是看成色，是在估算价格。）</span><span class="dialogue-line">"学姐的戒指真好看——何学长刚刚也在看吗？"</span></div></div>
+<div class="dialogue-block dm"><div class="role dm-role">◆ AI-DM · 全知叙事者</div><div class="content"><div class="stats-box"><span class="stat-pill"><span class="stat-label">赵镜殊</span> 名声 58 · 实利 45 · 韧性 72</span><span class="stat-pill"><span class="stat-label">汪明珠</span> 名声 42↓ · 实利 35 · 韧性 68</span></div><span class="action-line">【环境与心理白描】</span><span class="dialogue-line">走廊上的装饰灯串在夜风中晃了一下。汪明珠那句"何学长刚刚也在看吗"像一枚精心打磨过的投枪——枪尖抹了蜜，瞄准的却是赵镜殊和何旭文之间那层薄如蝉翼的距离。</span><span class="action-line">【暗流涌动】</span><span class="dialogue-line">汪明珠正在用"性魅力在场证明"蚕食赵镜殊的体面场域。</span></div></div>
+<div class="round-label" style="margin-top:36px;">▎第二回合 · 刺破假面</div>
+<div class="dialogue-block player-zjs"><div class="role zjs-role">▶ 玩家 · 赵镜殊</div><div class="content"><span class="action-line">（赵镜殊没有回答关于戒指的问题。她转向何旭文，语气里带着朋友间才有的随意——一种排他性声明。）</span><span class="dialogue-line">"何先生，慕予刚刚在找你，说是大学同学想单独敬你一杯。"</span><span class="action-line">（她全程没有看汪明珠。然后她转过头来。）</span><span class="dialogue-line">"汪小姐，宴会厅的香槟是巴黎之花，你应该会喜欢。"</span></div></div>
+<div class="dialogue-block player-wpp"><div class="role wpp-role">▶ 玩家 · 汪明珠</div><div class="content"><span class="action-line">（汪明珠的笑容出现了一道极细的裂缝。她垂下眼睛，再抬起来时眼底换了一种温度。）</span><span class="dialogue-line">"赵镜殊。你递给我香槟的样子，和十年前你递给我那份复印卷子的样子——真的一模一样。"</span><span class="dialogue-line">"那一年我考了全市第三。后来我才知道——那份卷子是宋老师的模拟题。你给所有人发了一份。只有我——以为那是你单独给我的。"</span></div></div>
+<div class="dialogue-block dm"><div class="role dm-role">◆ AI-DM · 全知叙事者</div><div class="content"><div class="stats-box"><span class="stat-pill"><span class="stat-label">赵镜殊</span> 名声 54↓ · 实利 45 · 韧性 72</span><span class="stat-pill"><span class="stat-label">汪明珠</span> 名声 40↓ · 实利 35 · 韧性 61↓</span></div><span class="action-line">【环境与心理白描】</span><span class="dialogue-line">走廊那头传来宴会厅的喧闹声。赵镜殊的表情没有变化。她的瞳孔在昏暗的光线中微微放大——那是大脑在接收到需要存档的信息时才会发生的生理反应。</span><span class="action-line">【暗流涌动】</span><span class="dialogue-line">汪明珠选择了"自我毁灭式暴露"：用自揭伤疤的方式重新定义赵镜殊的"善意"。</span></div></div>
+<div class="round-label" style="margin-top:36px;">▎第三回合 · 爆点触发</div>
+<div class="dialogue-block player-zjs"><div class="role zjs-role">▶ 玩家 · 赵镜殊</div><div class="content"><span class="action-line">（赵镜殊沉默了。然后她笑了——不是职业笑容，而是一个真实的、带着倦意的笑。她从手包里拿出手机，屏幕亮起。）</span><span class="dialogue-line">"赵小姐，关于十年前的录音——有人正在调取当年高考自主招生的音频存档。"</span><span class="dialogue-line">"汪明珠，你刚才说的那份卷子——对，我给所有人都发了。但那一年全市第三的不止你一个。还有一个人也拿了那份卷子。然后他妈妈——宋老师——被全校通报批评，调离了高三实验班。"</span><span class="dialogue-line">"你猜，那个举报的人——是谁？"</span></div></div>
+<div class="dialogue-block dm"><div class="role dm-role">◆ AI-DM · 全知叙事者</div><div class="content"><div class="stats-box"><span class="stat-pill"><span class="stat-label">赵镜殊</span> 名声 56↑ · 实利 48↑ · 韧性 72</span><span class="stat-pill"><span class="stat-label">汪明珠</span> 名声 40 · 实利 35 · 韧性 55↓</span></div><div class="highlight-box danger"><div class="hl-title">⚡ 剧情炸弹 · 3-Turn Trigger 已激活</div><div class="hl-text">全场手机同时震动。一条匿名短信——内容是一段时长2分13秒的音频链接。<em>《20140412_高考自主招生_宋某某_面试.mp3》</em></div></div><span class="action-line">【环境与心理白描】</span><span class="dialogue-line">思南公馆的庭院深处，有猫踩碎了一片瓦。宴会厅传来掌声。三个人各自握着手机，像握着三枚尚未拉环的手榴弹。何旭文低头看了一眼屏幕，然后关机。</span></div></div>
+</section>
+<section class="section" id="w12">
+<div class="section-header"><span class="section-num">12</span><h2>动态立绘生成方案</h2><div class="lead">基于角色「精神韧性」实时数值的动态生图 Prompt 体系。AI-DM 在生成叙事的同时提取韧性值，自动切换立绘 Prompt。</div></div>
+<div class="system-arch"><h4>系统数据流</h4><div class="arch-flow">
+<span class="arch-node">AI-DM 叙事输出<br><span class="dim">每轮</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">隐性状态<br><span class="highlight">精神韧性</span><br><span class="dim">0-100</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">阈值判定<br><span class="dim">≥45 / ≤44</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">Prompt 路由<br><span class="dim">体面层/崩坏层</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">生图 API<br><span class="dim">MJ / SD</span></span><span class="arch-arrow">→</span>
+<span class="arch-node">前端替换</span>
+</div></div>
+<div class="portrait-grid">
+<div class="portrait-card zjs-card"><div class="p-name">赵镜殊</div><div class="p-title">精密利己主义者</div><div><span class="p-threshold thr-high">韧性 ≥ 45 · 体面层</span></div><div class="p-prompt"><span class="prompt-label">Midjourney Prompt</span><div class="prompt-text">A Chinese woman late twenties, cream-white qipao dress with pearl brooch, art-deco corridor, warm tungsten sconces, posture composed, hands clasped, eyes holding analytical calm, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div><div class="prompt-text-cn">二十七八岁的中国女性，米白色旗袍礼服配珍珠胸针，装饰艺术风格走廊，暖色钨丝壁灯，姿态端庄，眼神中透着分析性的冷静，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div></div></div>
+<div class="portrait-card zjs-card"><div class="p-name">赵镜殊</div><div class="p-title">精密利己主义者</div><div><span class="p-threshold thr-low">韧性 ≤ 44 · 崩坏层</span></div><div class="p-prompt"><span class="prompt-label">Midjourney Prompt</span><div class="prompt-text">Same woman, dress slightly disheveled, narrow windowless room, flickering fluorescent light, hair coming undone, hand pressing concrete wall, composed mask cracking, blank stare, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div><div class="prompt-text-cn">同一位女性，礼服微乱，狭窄无窗房间，闪烁荧光灯，头发散落，手撑水泥墙，面具崩塌，空洞凝视，手术冷光，高对比度，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div><span class="prompt-switch">切换：录音公开 / 秦朗对质 / 沈慕予知情</span></div></div></div>
+<div class="portrait-grid">
+<div class="portrait-card wpp-card"><div class="p-name">汪明珠</div><div class="p-title">阶级创伤模仿者</div><div><span class="p-threshold thr-high">韧性 ≥ 30 · 体面层</span></div><div class="p-prompt"><span class="prompt-label">Midjourney Prompt</span><div class="prompt-text">Chinese woman late twenties, sequined metallic cocktail dress, garden terrace fairy lights, meticulous makeup, practiced elegance, smile technically perfect but lacks spontaneity, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div><div class="prompt-text-cn">二十七八岁的中国女性，金属亮片连衣裙，花园露台灯串，精致妆容，练习过的优雅，笑容在技术上完美但缺乏真实温度，电影级虚化背景，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div></div></div>
+<div class="portrait-card wpp-card"><div class="p-name">汪明珠</div><div class="p-title">阶级创伤模仿者</div><div><span class="p-threshold thr-low">韧性 ≤ 29 · 崩坏层</span></div><div class="p-prompt"><span class="prompt-label">Midjourney Prompt</span><div class="prompt-text">Same woman, sequined dress desperate under harsh bathroom fluorescent light, wide mirror, makeup smudged, high-tech cosmetic enhancements jarring under cold LED, false eyelash half-detached, eyes too wide, clinical horror, greenish cast, documentary, 2D anime game character art, Love and Producer style, cel-shaded, urban sophisticated aesthetic, elegant lineart --ar 3:4 </div><div class="prompt-text-cn">同一位女性，亮片裙在厕所刺眼荧光灯下显得绝望，宽大镜子中妆容已花，高科技整容痕迹在冷光下触目惊心，假睫毛半脱落，眼睛睁得太大，临床恐惧感，绿色调，纪录片风格，二次元游戏角色立绘风格，精致都市感，清透上色，恋与制作人画风，干净线条与柔和光影</div><span class="prompt-switch">切换：大盘鸡曝光 / 被拒绝 / 韧性跌破30</span></div></div></div>
+</section>
+<section class="section" id="w13">
+<div class="section-header"><span class="section-num">13</span><h2>核心博弈场景 · 思南公馆婚礼</h2><div class="lead">四条命运在一个夜晚交汇。</div></div>
+<div class="scene-card"><div class="scene-header">走廊 · 交锋</div><div class="scene-location">思南公馆 · 走廊灯串在夜风中晃动</div>
+<div class="stage-dir">△ 赵镜殊从音控室出来，脚步在楼梯口顿住了。楼梯拐角处，汪明珠靠在墙上，亮片裙在昏暗的光线下闪烁。她面前是何旭文。</div>
+<div class="dialogue"><span class="speaker">汪明珠：</span><span class="mood">（声音甜腻）</span>你不会是故意躲着我吧？</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（礼貌到冷淡）</span>怎么会。</div>
+<div class="stage-dir">△ 赵镜殊站在楼梯上方的阴影里。她的目光掠过汪明珠——亮片裙、高光、刻意调整的站姿。然后落在何旭文的背影上——那个站姿她今天见过一次，在音控室门口。</div>
+<div class="dialogue"><span class="speaker">何旭文：</span><span class="mood">（自然侧过头朝向楼梯上方）</span>赵镜殊，after party是不是要开始了？</div>
+<div class="stage-dir">△ 她从阴影中走出来。两人的目光在走廊半明半暗的光线中撞上。</div>
+</div>
+<div class="art-prompt-section"><div class="art-title">🎨 核心场景 Prompt（中英双语）</div>
+<div class="prompt-block"><div class="pb-label">场景 · 思南公馆婚礼走廊（夜景）</div><div class="pb-text">Elegant art-deco corridor in Sinan Mansions Shanghai at night, warm fairy light strings hanging from ceiling casting dappled shadows, a woman in sequined dress near staircase, another woman in cream-white dress standing in shadow on stairs, a man in dark suit between them, tense triangular composition, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">上海思南公馆的装饰艺术风格走廊夜景，屋顶悬挂的暖色灯串投下斑驳光影。一位穿亮片裙的女性站在楼梯旁，另一位穿米白色礼服的女性站在楼梯阴影中，一位深色西装的男性在她们之间。紧张的三角构图，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 音控室独处</div><div class="pb-text">Narrow sound control room at a wedding venue, mixing console with glowing screens casting blue light, rain visible through a small window, a man and a woman sitting on folding chairs, two bottles of Corona on the console, intimate close quarters, warm amber light mixing with blue window light, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">婚礼场地狭窄的音控室，调音台的屏幕投出蓝光，小窗外能看到雨景。一男一女坐在折叠椅上，调音台上放着两瓶科罗娜。亲密的狭小空间，暖琥珀灯光与窗外蓝光交织，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 地下二层办公室</div><div class="pb-text">Windowless basement office, fluorescent ceiling light with one tube flickering, cheap beige cubicle walls, stacks of documents on a desk, claustrophobic atmosphere, harsh ugly lighting, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">无窗的地下办公室，天花板上的荧光灯有一根在闪烁，廉价的米色隔间墙上贴满了便签，桌上堆满文件。幽闭恐怖氛围，丑陋刺眼的照明，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div></div>
+</section>
+<section class="section" id="w14">
+<div class="section-header"><span class="section-num">14</span><h2>美术风格 · 全场景 Prompt 合集（中英双语）</h2><div class="lead">完整的视觉体系——从角色立绘到关键场景——由统一的 Prompt 设计语言支撑。</div></div>
+<div class="art-prompt-section"><div class="art-title">🎨 通用风格锚定词 · Style Anchor</div>
+<div class="prompt-block">
+<div class="pb-label">所有角色立绘共享 / Shared Style</div>
+<div class="pb-text">Thick paint illustration style, realistic Chinese character design,, high detail on facial features, emotional subtlety in eyes, documentary-adjacent naturalism, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 3:4 </div>
+<div class="pb-text-cn">厚涂插画风格，写实中国人物设计，面部细节丰富，眼神的情绪微妙度，靠近纪录片的自然主义，无动漫风格，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div>
+</div></div>
+<div class="art-prompt-section"><div class="art-title">🎨 回忆杀 / 过场插画 Prompts</div>
+<div class="prompt-block"><div class="pb-label">场景 · 3000米赛道（回忆杀）</div><div class="pb-text">Flashback memory: high school sports track at golden hour in Urumqi, a teenage boy and girl running side by side, long shadows stretching across the red track, the boy reaching out to touch the girl's hand, warm nostalgic glow, soft focus, dreamlike quality, watercolor texture, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">回忆闪回：乌鲁木齐高中操场，黄金时段的夕阳，一男一女两个高中生并肩奔跑，长长的影子拉伸在红色跑道上的。男孩伸手去碰女孩的手。温暖的怀旧光晕，柔焦，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 大盘鸡厨房（汪明珠的家）</div><div class="pb-text">Small run-down kitchen in Urumqi suburban house, faded floral wallpaper peeling at edges, coal stove with a large pan of big plate chicken, steam rising, a young woman in cheap clothes standing by the stove, chimney smoke visible through the small window, melancholy documentary mood, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">乌鲁木齐郊区平房的破旧厨房，褪色的碎花墙纸边缘翘起，煤炉上一大锅大盘鸡在冒着蒸汽。一位穿廉价衣服的年轻女性站在炉灶旁，小窗外可见烟囱的烟。忧郁的纪实氛围，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 冬季返乡（火车窗景）</div><div class="pb-text">View through a train window crossing the Gobi desert in winter, snow-covered plains stretching to the horizon, a woman's reflection faintly visible in the glass, warm dim interior contrasting with cold bright landscape outside, cinematic, melancholic, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">穿越戈壁滩的冬季火车窗景，雪原延伸到天际线，一位女性的倒影隐约映在玻璃上。车厢内温暖而昏暗，窗外寒冷而明亮。，忧郁，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 上海剧院天台夜景</div><div class="pb-text">Night view from the rooftop of an old theatre in downtown Shanghai, neon signs blinking in the distance, the Bund skyline hazy through smog, a single woman standing at the edge, her silhouette against the city lights, cool blue night tones, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">上海市中心老剧院天台上的夜景，远处霓虹灯闪烁，外滩天际线在雾霾中若隐若现。一位女性独自站在天台边缘，剪影映衬着城市灯光。冷调蓝色夜色，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+<div class="prompt-block"><div class="pb-label">场景 · 体育室的吻（高中回忆）</div><div class="pb-text">High school sports equipment room at dusk, warm golden sunlight filtering through dusty windows, a teenage boy and girl standing close together, the scent of talcum powder in the air, first kiss, shy and tender moment, dreamy nostalgic atmosphere, soft film grain, anime background art, 2D game scenery, anime style, vibrant urban aesthetic, beautiful environment design --ar 16:9 </div><div class="pb-text-cn">高中体育器材室黄昏时分，温暖的夕阳透过落灰的窗户洒进来，空气中弥漫着痱子粉的味道。一男一女两个高中生站得很近——初吻，羞涩而温柔的瞬间。梦幻怀旧氛围，精致二次元场景插画风格，都市感，清新通透的上色，动漫背景艺术</div></div>
+</div>
+</section>
+<section class="section" id="w15">
+<div class="section-header"><span class="section-num">15</span><h2>机制说明</h2></div>
+<div class="world-card"><div class="city-name">核心机制</div>
+<p><strong>AI-DM 全知叙事引擎</strong> — 基于大语言模型的实时叙事生成器，接收玩家自由文本输入，输出结构化四段式叙事文本。</p>
+<p><strong>隐性三数值系统</strong> — 名声值 / 实利值 / 精神韧性，每轮交互后自动更新，作为因果底层影响叙事走向。</p>
+<p><strong>3-Turn 爆点系统</strong> — 每三轮自动触发剧情炸弹，从爆点池中选取最优选项，强制打破叙事平衡。</p>
+<p><strong>动态立绘切换</strong> — 精神韧性跌破阈值时自动切换角色立绘 Prompt，实现图文双驱动体验。</p>
+<p><strong>回忆碎片系统</strong> — 正确选择解锁高中回忆：巧克力、3000米、体育室的吻、录音的真相。</p>
+<p><strong>朋友圈系统</strong> — 措辞选择影响角色关系。配什么图、用什么文案、对谁可见——都是人设的一部分。</p>
+</div>
+<div class="world-card"><div class="city-name">美术风格定位</div>
+<p><strong>立绘</strong> — 厚涂写实风格，"光照"是全篇核心视觉意象。角色的心理状态直接影响视觉呈现。</p>
+<p><strong>UI</strong> — 暖白底色搭配淡粉、淡蓝与金色点缀，胶片质感拼贴风。</p>
+<p><strong>过场插画</strong> — 水彩质感，关键节点用"光影切换"表现赵镜殊的双面人格。</p>
+<p><strong>动态立绘</strong> — 角色精神韧性跌破特定阈值时，立绘自动从"体面层"切换为"崩坏层"。</p>
+</div>
+<div class="world-card"><div class="city-name">音乐参考</div>
+<p><strong>主题曲意象</strong> — Richard Clayderman《梦中的婚礼》</p>
+<p><strong>核心曲目</strong> — 小众乐队纯音乐《我爱你》</p>
+<p><strong>氛围音乐</strong> — 钢琴+弦乐。冬不拉在上海场景中隐性出现——像是故乡的记忆在异乡的拐角突然击中你。</p>
+</div>
+</section>
+</div>
+<footer><p>好女孩 · 改编自系列小说《光照》《梦中的婚礼》《谁是好女孩》</p><p>AI-DM Prompt Engineering · Narrative Dynamics · Dynamic Illustration · 2026</p></footer>
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+<script>
+function toggleTOC(){document.getElementById('tocPanel').classList.toggle('open')}
+document.addEventListener('click',function(e){var p=document.getElementById('tocPanel'),b=document.querySelector('.nav-toggle');if(!p.contains(e.target)&&!b.contains(e.target))p.classList.remove('open')});
+function switchTab(tabId){document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active')});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});document.getElementById(tabId).classList.add('active');event.target.classList.add('active')}
+window.addEventListener('scroll',function(){document.getElementById('backTop').classList.toggle('visible',window.scrollY>600)});
+function togglePrompt(el){var detail=el.nextElementSibling;if(detail&&detail.classList.contains('prompt-detail')){detail.classList.toggle('open')}}
+</script>
+</body>
+</html>

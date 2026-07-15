@@ -1,0 +1,11 @@
+# Large originals
+*.png
+.DS_Store
+# Backups
+*-backup.html
+# Old versions
+demo-portfolio.html
+demo.html
+# System files
+node_modules/
+.env
