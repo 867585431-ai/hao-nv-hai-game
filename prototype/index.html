@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>好女孩 · AI 原生互动叙事 · 可玩原型</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Georgia','Noto Serif SC',serif;background:#1a1614;color:#e0d8d0;height:100vh;overflow:hidden}
+
+/* Setup */
+#setup{position:fixed;inset:0;background:linear-gradient(135deg,#1a1614 0%,#2a2018 100%);display:flex;align-items:center;justify-content:center;z-index:2000}
+.setup-card{background:#2a221e;border:1px solid rgba(200,160,140,0.1);border-radius:14px;padding:44px 40px;max-width:480px;width:90%;text-align:center}
+.setup-logo{font-size:2.6em;font-weight:700;letter-spacing:0.12em;color:#e0d0c0;margin-bottom:4px;font-family:Georgia,serif}
+.setup-sub{font-size:0.55em;color:#a09080;letter-spacing:0.3em;margin-bottom:20px;font-family:Helvetica,sans-serif}
+.setup-desc{font-size:0.78em;color:#b0a090;line-height:1.7;margin-bottom:20px}
+.setup-btn{display:inline-block;padding:12px 28px;border:none;border-radius:8px;font-size:0.82em;cursor:pointer;font-family:inherit;transition:all 0.25s;margin:4px}
+.btn-primary{background:#c48870;color:#fff}
+.btn-primary:hover{background:#b07860}
+.btn-secondary{background:transparent;border:1px solid rgba(200,160,140,0.2);color:#b0a090}
+.btn-secondary:hover{border-color:#c48870;color:#c48870}
+.setup-input{width:100%;padding:10px 14px;border:1px solid rgba(200,160,140,0.15);border-radius:6px;font-size:0.75em;background:#1e1a18;color:#e0d8d0;outline:none;font-family:monospace;margin:6px 0}
+.setup-input:focus{border-color:#c48870}
+.setup-error{color:#c47060;font-size:0.7em;margin-top:6px;min-height:18px}
+
+/* Game */
+#game{display:none;height:100vh}
+.layout{display:flex;height:100%;width:100%}
+
+/* LEFT PANEL - AI System & Status */
+.panel-left{width:280px;min-width:280px;background:#221c18;border-right:1px solid rgba(200,160,140,0.06);display:flex;flex-direction:column;overflow-y:auto}
+.panel-hd{padding:16px 18px 10px;font-size:0.8em;font-weight:600;letter-spacing:0.12em;color:#b0a090;border-bottom:1px solid rgba(200,160,140,0.04)}
+.panel-section{padding:12px 18px;border-bottom:1px solid rgba(200,160,140,0.03)}
+.section-title{font-size:0.55em;color:#907060;letter-spacing:0.15em;margin-bottom:6px;font-family:Helvetica,sans-serif;font-weight:500}
+.char-name{font-size:1.2em;font-weight:600;color:#e0d0c0;letter-spacing:0.06em}
+.char-tag{font-size:0.6em;color:#a09080;margin-top:2px}
+.stats-grid{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.stat-row{display:flex;align-items:center;gap:6px}
+.stat-label{font-size:0.55em;color:#907060;min-width:24px;font-family:Helvetica,sans-serif}
+.stat-bar-bg{flex:1;height:4px;background:rgba(200,160,140,0.06);border-radius:2px;overflow:hidden}
+.stat-bar{height:100%;border-radius:2px;transition:width 0.6s ease}
+.stat-bar.rep{background:#d48870}
+.stat-bar.mat{background:#c0a060}
+.stat-bar.men{background:#70a080}
+.stat-num{font-size:0.5em;color:#807060;min-width:18px;text-align:right;font-family:Helvetica,sans-serif}
+
+/* AI-DM Status Panel */
+.ai-status{border-bottom:1px solid rgba(200,160,140,0.03)}
+.ai-indicator{display:flex;align-items:center;gap:8px;padding:8px 0}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#70a080;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:0.6}50%{opacity:1}}
+.ai-dot.idle{background:#706050;animation:none}
+.ai-label{font-size:0.6em;color:#908070;font-family:Helvetica,sans-serif}
+.round-info{padding:8px 18px;display:flex;justify-content:space-between;font-size:0.6em;color:#706050;font-family:Helvetica,sans-serif}
+.nav-btn{width:100%;padding:8px;border:1px solid rgba(200,160,140,0.08);border-radius:4px;background:transparent;color:#908070;cursor:pointer;font-size:0.55em;font-family:inherit;transition:all 0.2s;margin-top:8px}
+.nav-btn:hover{border-color:#c48870;color:#c48870}
+
+/* CENTER - Main Narrative Area */
+.panel-center{flex:1;display:flex;flex-direction:column;background:#1a1614}
+.narrative{flex:1;overflow-y:auto;padding:28px 36px 12px}
+.narr-inner{max-width:720px;margin:0 auto}
+
+/* Messages */
+.msg{margin-bottom:16px;animation:fadeIn 0.35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg-system{border-left:2px solid rgba(200,160,140,0.08);padding:12px 16px;color:#c0b0a0;font-size:0.82em;line-height:1.8;background:rgba(200,160,140,0.02);border-radius:0 6px 6px 0}
+.msg-narr{border-left:2px solid rgba(200,160,140,0.12);padding:12px 16px;color:#e0d0c0;font-size:0.85em;line-height:1.85}
+.msg-play{padding:10px 16px;background:rgba(200,160,140,0.02);border:1px solid rgba(200,160,140,0.04);border-radius:6px;color:#c0b0a0;font-size:0.82em;line-height:1.7}
+.msg-bomb{padding:14px 18px;margin:6px 0;background:rgba(180,80,60,0.03);border:1px solid rgba(180,80,60,0.08);border-radius:6px;color:#e0d0c0;font-size:0.85em;line-height:1.85;border-left:2px solid rgba(180,80,60,0.15)}
+.msg-stat{padding:4px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.stat-ch{font-size:0.6em;padding:2px 8px;border-radius:3px;font-family:Helvetica,sans-serif}
+.stat-ch.up{background:rgba(80,160,80,0.06);color:#60a060}
+.stat-ch.down{background:rgba(180,80,60,0.06);color:#c47060}
+.msg-label{font-size:0.55em;letter-spacing:0.1em;margin-bottom:4px;font-weight:400;font-family:Helvetica,sans-serif}
+.msg-system .msg-label{color:#907060}
+.msg-narr .msg-label{color:#c48870}
+.msg-play .msg-label{color:#a08070}
+.msg-bomb .msg-label{color:#c47060}
+.msg-content p{margin-bottom:6px}
+.msg-content p:last-child{margin-bottom:0}
+.msg-content strong{color:#d4b0a0}
+.scene-title{font-size:0.65em;color:#c48870;letter-spacing:0.12em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(200,160,140,0.04);font-family:Helvetica,sans-serif;font-weight:500}
+
+/* Input */
+.input-area{padding:10px 36px 18px;border-top:1px solid rgba(200,160,140,0.04)}
+.input-inner{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.player-input{flex:1;padding:10px 14px;border:1px solid rgba(200,160,140,0.08);border-radius:6px;font-size:0.8em;font-family:Georgia,serif;background:#221c18;color:#e0d0c0;outline:none;resize:none;line-height:1.5;min-height:44px}
+.player-input:focus{border-color:#c48870}
+.player-input::placeholder{color:#504540}
+.send-btn{padding:10px 20px;border:none;border-radius:6px;background:#c48870;color:#fff;font-size:0.78em;cursor:pointer;font-family:inherit;transition:background 0.2s;min-height:44px}
+.send-btn:hover{background:#b07860}
+.send-btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* RIGHT PANEL - Test Flow Log */
+.panel-right{width:300px;min-width:300px;background:#221c18;border-left:1px solid rgba(200,160,140,0.06);display:flex;flex-direction:column;overflow-y:auto}
+.test-hd{padding:16px 18px 10px;font-size:0.7em;font-weight:600;letter-spacing:0.1em;color:#b0a090;border-bottom:1px solid rgba(200,160,140,0.04)}
+.test-flow{flex:1;overflow-y:auto;padding:12px 14px}
+.test-step{padding:8px 10px;margin-bottom:6px;border-left:2px solid rgba(200,160,140,0.04);font-size:0.65em;line-height:1.5;color:#807060;transition:all 0.3s}
+.test-step.active{border-left-color:#c48870;color:#c0b0a0;background:rgba(200,160,140,0.02)}
+.test-step.completed{border-left-color:#70a080;color:#908070}
+.test-step .step-label{font-weight:500;font-size:0.85em;margin-bottom:2px;font-family:Helvetica,sans-serif}
+.test-step .step-detail{font-size:0.9em;color:#706050;margin-top:2px}
+
+/* Ending */
+.ending-modal{position:fixed;inset:0;background:rgba(20,16,14,0.7);display:none;align-items:center;justify-content:center;z-index:3000;backdrop-filter:blur(6px)}
+.ending-card{background:#2a221e;border:1px solid rgba(200,160,140,0.1);border-radius:14px;padding:40px;max-width:520px;width:90%;text-align:center}
+.ending-title{font-size:0.55em;color:#c48870;letter-spacing:0.25em;margin-bottom:10px;font-family:Helvetica,sans-serif}
+.ending-name{font-size:1.3em;font-weight:600;color:#e0d0c0;margin-bottom:14px}
+.ending-text{font-size:0.82em;color:#b0a090;line-height:1.8;margin-bottom:20px}
+
+@media(max-width:900px){
+  .panel-left{width:100%;min-width:100%;max-height:140px;overflow-y:auto;border-right:none;border-bottom:1px solid rgba(200,160,140,0.04);flex-direction:row;flex-wrap:wrap}
+  .panel-hd{display:none}
+  .panel-section{padding:6px 14px;border-bottom:none;flex:1;min-width:140px}
+  .panel-right{display:none}
+  .narrative{padding:16px}
+  .input-area{padding:6px 16px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Set Up -->
+<div id="setup">
+<div class="setup-card">
+<div class="setup-logo">好女孩</div>
+<div class="setup-sub">AI-NATIVE INTERACTIVE NARRATIVE</div>
+<div class="setup-desc">点击开始体验「思南公馆婚礼」核心场景。<br>AI-DM 全知叙事引擎实时驱动，三数值隐性系统 + 3-Turn 剧情炸弹。</div>
+<button onclick="startGame('mock')" class="setup-btn btn-primary">🎭 开始体验（模拟模式）</button>
+<div style="margin:14px 0;border-top:1px solid rgba(200,160,140,0.04)"></div>
+<input class="setup-input" id="apiKey" placeholder="输入 DeepSeek API Key 以开启真实 AI 模式……">
+<button onclick="startGame('api')" class="setup-btn btn-secondary" style="font-size:0.7em;padding:8px 20px">确认 Key · 切换 AI 模式</button>
+<div class="setup-error" id="setupMsg"></div>
+</div>
+</div>
+
+<!-- Game -->
+<div id="game">
+<div class="layout">
+<!-- Left: Status -->
+<div class="panel-left">
+<div class="panel-section">
+<div class="section-title">角色</div>
+<div class="char-name">赵镜殊</div>
+<div class="char-tag">精密利己主义者</div>
+</div>
+<div class="panel-section">
+<div class="section-title">隐性三数值</div>
+<div class="stats-grid">
+<div class="stat-row"><span class="stat-label">名声</span><div class="stat-bar-bg"><div class="stat-bar rep" id="sRep" style="width:50%"></div></div><span class="stat-num" id="nRep">50</span></div>
+<div class="stat-row"><span class="stat-label">实利</span><div class="stat-bar-bg"><div class="stat-bar mat" id="sMat" style="width:50%"></div></div><span class="stat-num" id="nMat">50</span></div>
+<div class="stat-row"><span class="stat-label">韧性</span><div class="stat-bar-bg"><div class="stat-bar men" id="sMen" style="width:60%"></div></div><span class="stat-num" id="nMen">60</span></div>
+</div>
+</div>
+<div class="panel-section ai-status">
+<div class="section-title">AI-DM 引擎</div>
+<div class="ai-indicator"><div class="ai-dot" id="aiDot"></div><span class="ai-label" id="aiLabel">就绪 · 模拟模式</span></div>
+</div>
+<div class="round-info"><span>📍 思南公馆·婚礼</span><span id="roundDisp">回合 0 / 6</span></div>
+<button class="nav-btn" onclick="resetGame()">🔄 重新开始</button>
+</div>
+
+<!-- Center: Narrative -->
+<div class="panel-center">
+<div class="narrative" id="narrWin"><div class="narr-inner" id="narrScr"></div></div>
+<div class="input-area"><div class="input-inner">
+<textarea class="player-input" id="playerInput" placeholder="输入你的行动或对话……" maxlength="500" rows="2"></textarea>
+<button class="send-btn" id="sendBtn" onclick="sendMsg()">发送</button>
+</div></div>
+</div>
+
+<!-- Right: Test Flow Log -->
+<div class="panel-right">
+<div class="test-hd">🧪 测试流程日志</div>
+<div class="test-flow" id="testFlow">
+<div class="test-step" data-step="init"><div class="step-label">▸ 初始状态</div><div class="step-detail">系统加载 · 场景初始化 · AI-DM 就绪</div></div>
+<div class="test-step" data-step="s1"><div class="step-label">▸ 回合 1 · 玩家输入</div><div class="step-detail">等待玩家行动……</div></div>
+<div class="test-step" data-step="s2"><div class="step-label">▸ 回合 2 · AI-DM 叙事生成</div><div class="step-detail">等待叙事输出……</div></div>
+<div class="test-step" data-step="s3"><div class="step-label">▸ 回合 3 · 剧情炸弹检测</div><div class="step-detail">等待触发条件……</div></div>
+<div class="test-step" data-step="s4"><div class="step-label">▸ 回合 4 · 叙事响应</div><div class="step-detail">等待叙事推进……</div></div>
+<div class="test-step" data-step="s5"><div class="step-label">▸ 回合 5 · 叙事分支</div><div class="step-detail">等待结局判定……</div></div>
+<div class="test-step" data-step="end"><div class="step-label">▸ 结局结算</div><div class="step-detail">等待结算……</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Ending -->
+<div class="ending-modal" id="endingModal">
+<div class="ending-card">
+<div class="ending-title">结 局</div>
+<div class="ending-name" id="endingName"></div>
+<div class="ending-text" id="endingText"></div>
+<button onclick="resetGame()" class="setup-btn btn-primary">再来一次</button>
+</div>
+</div>
+
+<script>
+var G={mode:'mock',apiKey:'',round:0,max:6,stats:{rep:50,mat:50,men:60},bomb:false,bombRound:0};
+
+var MOCK={
+  intro:'上海，思南公馆。<br><br>初秋的夜风穿过法国梧桐的枝叶，将庭院里暖黄色的灯串吹得微微晃动。巴洛克风格的门廊下，宾客们端着香槟杯低声交谈——笑声、玻璃碰撞声、高跟鞋踩在石板上的声响，交织成这座城市最熟悉的背景音。<br><br>赵镜殊站在二楼露台的阴影里。她的米白色旗袍在钨丝灯光下泛着柔和的光泽，珍珠胸针别在领口——得体、克制、无可挑剔。<br><br>她看见了汪明珠。那个穿着金属亮片裙的女人正站在喷泉边，手中握着半杯红酒，笑容在每一帧都精准切换。<br><br>赵镜殊轻轻抿了一口杯中的白葡萄酒。她认识那种笑容。<br><br><b>✦ 你知道那种笑容——因为它曾是你自己的一部分。</b><br><br><span style="color:#c48870">【第一回合】你在思南公馆的婚礼上，看见了汪明珠。你打算怎么做？</span>',
+  r1:'赵镜殊从阴影中走出来，高跟鞋踩在水磨石地面上发出清脆的声响。<br><br>汪明珠在她走近的前一秒转过身来——像是一直知道她在那里。<br><br>"赵镜殊。"汪明珠先开口，声音里带着甜腻的惊讶，"真巧。"她的目光从上到下扫了一遍赵镜殊的旗袍——那个打量持续了不到一秒，但足够长。<br><br>"不巧。"赵镜殊微笑，"在同一场婚礼上遇到同乡，概率不小。"<br><br>汪明珠的笑没有变化。但她的手指在酒杯上多用了一分力道。空气中有什么东西正在收紧——像是一根绷了十年的弦。',
+  ch:'汪明珠的笑容终于裂开了一道缝——她低头笑了，那个笑声比刚才的甜腻真实得多。<br><br>"你还是老样子。"她晃了晃杯中的红酒，"一句话能扎三个洞。但你总是站在阴影里说话——赵镜殊，你到底在怕什么？"<br><br>庭院里的灯串被风吹得哗啦作响。远处传来乐队演奏的《梦中的婚礼》钢琴前奏。汪明珠不等她回答，转身走向宴会厅。走了三步之后，她回过头来："何旭文在音控室。他说他想见你。"<br><br>何旭文。那个名字像一枚石子投入深潭。',
+  ob:'赵镜殊没有立刻跟上汪明珠。她拿出手机，翻到与何旭文的对话框。上一次聊天记录停留在三个月前。她没有发消息。她只是看着那个界面——看的时间略长。<br><br>然后她关掉屏幕，沿着与汪明珠相反的方向，走向了音控室。走廊很长。两侧的壁灯将她的影子拉成一道细长的、摇摇晃晃的轮廓。经过一扇侧窗时，她停了一下——玻璃上映出她的脸，妆容完整，没有破绽。<br><br>但她的手在微微发抖。',
+  alt:'宴会厅的音乐换了一首。汪明珠消失在人群中。赵镜殊站在庭院中央，手中的白葡萄酒已经喝完了。<br><br>她抬起头——二楼的露台上，一个熟悉的身影正站在那里，俯视着庭院。那身影看了她一眼，然后转身消失在阴影里。<br><br>是沈慕予。',
+  bomb:'<div style="color:#c47060;font-weight:600;letter-spacing:0.08em;margin-bottom:8px">—— ⚡ 3-Turn Trigger · 剧情炸弹激活 ——</div><br>全场手机同时震动。<br><br>不是地震。不是信号干扰。是每一台、在同一秒。<br><br>赵镜殊低头看向自己的手机。屏幕上弹出一条匿名短信——一段<b>2分13秒的音频链接</b>。<br><br>文件名：《20140412_高考自主招生_宋某某_面试.mp3》<br><br>凉意从她的后颈一路蔓延到尾椎骨。那一年，那一场面试——宋老师，那个被全校通报批评、调离实验班的老师——宋慕予的母亲。<br><br>她猛地抬起头。宴会厅里的钢琴声仍在继续。汪明珠站在喷泉边，低头看着自己的手机，表情像一尊石膏像。何旭文从音控室的方向冲出来，他的手机举在半空中。<br><br>三个人，三台手机，一段录音。夜风变得很冷。<br><br><b>✦ 这一刻，思南公馆的灯光不再是温暖的——它像一盏审讯室的灯。</b>',
+  pb1:'赵镜殊的手指悬在手机屏幕上方两厘米处。<br><br>她抬起头。汪明珠正在看她。隔着半个庭院，隔着摇曳的灯串，她们的目光在空气中撞上。<br><br>然后汪明珠举起手机——播放了那段录音。宋老师的声音被庭院的音响系统意外地放大了一瞬。没有人完全听清，但每个人都听到了一个名字："沈慕予"。<br><br>赵镜殊按下了删除键。但太晚了。',
+  pb2:'赵镜殊将手机放进手包。汪明珠已经转身走向了洗手间。亮片裙的反光在夜色中变成了一道移动的闪光。<br><br>何旭文站在音控室门口，没有追上去。他看向赵镜殊——那一眼里有太多东西，像一封写了很多年、从未寄出的信。然后他也转身，关上了音控室的门。<br><br>赵镜殊独自站在庭院里。头顶的灯串在风中发出细微的电流声。室内传来《梦中的婚礼》的钢琴旋律——那本应是今晚的主题曲。但它现在听起来像一首挽歌。'
+};
+
+var ENDINGS=[
+  {k:'resolve',name:'光照 · 和解',text:'赵镜殊选择了说出来。<br><br>她穿过庭院，走进宴会厅，拿起麦克风——她的声音穿过整个思南公馆的上空。<br><br>"十年前我做了一个选择。我以为那个选择定义了我是一个什么样的人。但后来我才发现——不是选择定义了人。是人面对选择之后的一切，才有了人。"<br><br>汪明珠在洗手间里听见了。何旭文在音控室听见了。沈慕予站在二楼露台的边缘，夜风把他的衬衫吹得猎猎作响。<br><br>他没有下来。但他笑了。那个笑容，是整座思南公馆在这个夜晚最真实的一束光。'},
+  {k:'defend',name:'未竟之约',text:'赵镜殊没有解释。<br><br>她把手机放回手包，整理了一下旗袍的领口，走向音控室。何旭文在那扇半掩的门后站着。<br><br>"你什么时候知道的？"她问。"一直。""那你为什么——""因为我答应过你。"<br><br>窗外开始下雨。雨滴打在调音台旁边的小窗上，模糊了外面的灯串。<br><br>三个月后，赵镜殊辞了上海的工作，订了一张回乌鲁木齐的火车票。在火车穿过河西走廊的那个清晨，她收到何旭文的消息："路上平安。"窗外，戈壁滩上的日出正在升起。'},
+  {k:'mask',name:'好女孩',text:'赵镜殊抬起头，微笑。那个微笑完美无瑕。她在三秒之内调整好了所有的表情参数——嘴角的弧度、眼神的温度、肩膀的松弛度。<br><br>她穿过庭院，和几个认识的人打了招呼，笑着聊了几句无关痛痒的话题。然后她走向洗手间。<br><br>在洗手间的隔间里，她坐在马桶盖上，打开手机，点开那段录音。她听完了。然后她对着洗手间的白色瓷砖墙壁，安静地坐了很久。<br><br>镜子里的人妆容完整。没有人会知道。<br><br>外面传来敲门声。"赵小姐，你的朋友在找你。"<br><br>她站起来，看了一眼镜子，微笑回到脸上。"来了。"<br><br>她推开门，走回灯光下。好女孩的好日子，还要继续。'}
+];
+
+function getEndingKey(s){
+  if(s.men>=40&&s.rep>=45) return 'resolve';
+  if(s.men>=25&&s.mat>=40) return 'defend';
+  return 'mask';
+}
+
+function addMsg(type,label,cnt){
+  var d=document.createElement('div');
+  if(type==='stat'){
+    d.className='msg msg-stat';
+    var h='';
+    cnt.forEach(function(c){
+      var cls=c.d>0?'up':'down',pf=c.d>0?'+':'';
+      var nm={rep:'名声',mat:'实利',men:'韧性'};
+      h+='<span class="stat-ch '+cls+'">'+nm[c.s]+' '+pf+c.d+'</span>';
+    });
+    d.innerHTML=h;
+  }else{
+    var cls='msg msg-'+type;
+    d.className=cls;
+    var lb='';
+    if(type==='system') lb='<div class="msg-label">系统</div>';
+    else if(type==='narr') lb='<div class="msg-label">◆ AI-DM · 全知叙事者</div>';
+    else if(type==='play') lb='<div class="msg-label">▶ 赵镜殊</div>';
+    else if(type==='bomb') lb='<div class="msg-label">⚡ 剧情炸弹</div>';
+    d.innerHTML=lb+'<div class="msg-content"><p>'+cnt+'</p></div>';
+  }
+  document.getElementById('narrScr').appendChild(d);
+  var w=document.getElementById('narrWin');
+  setTimeout(function(){w.scrollTop=w.scrollHeight;},50);
+}
+
+function renderSt(){
+  var s=G.stats;
+  document.getElementById('sRep').style.width=s.rep+'%';
+  document.getElementById('nRep').textContent=s.rep;
+  document.getElementById('sMat').style.width=s.mat+'%';
+  document.getElementById('nMat').textContent=s.mat;
+  document.getElementById('sMen').style.width=s.men+'%';
+  document.getElementById('nMen').textContent=s.men;
+  document.getElementById('roundDisp').textContent='回合 '+G.round+' / '+G.max;
+}
+
+function updStep(s,status){
+  var e=document.querySelector('.test-step[data-step="'+s+'"]');
+  if(e){
+    e.className='test-step '+status;
+    if(status==='active') e.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function setStepDetail(s,detail){
+  var e=document.querySelector('.test-step[data-step="'+s+'"] .step-detail');
+  if(e) e.textContent=detail;
+}
+
+function startGame(mode){
+  if(mode==='api'){
+    var k=document.getElementById('apiKey').value.trim();
+    if(!k||!k.startsWith('sk-')){
+      document.getElementById('setupMsg').textContent='请输入有效的 DeepSeek Key';
+      return;
+    }
+    G.apiKey=k;
+  }
+  G.mode=mode;
+  G.round=0;G.stats={rep:50,mat:50,men:60};G.bomb=false;
+  document.getElementById('setup').style.display='none';
+  document.getElementById('game').style.display='block';
+  var lbl=document.querySelector('.ai-label');
+  lbl.textContent=mode==='api'?'运行中 · AI 模式':'运行中 · 模拟模式';
+  addMsg('system','',MOCK.intro);
+  renderSt();
+  updStep('init','completed');
+  updStep('s1','active');
+  setStepDetail('s1','等待玩家输入……');
+}
+
+function resetGame(){
+  document.getElementById('endingModal').style.display='none';
+  document.getElementById('narrScr').innerHTML='';
+  document.getElementById('playerInput').value='';
+  document.querySelectorAll('.test-step').forEach(function(e){
+    e.className='test-step';e.style='';
+  });
+  document.getElementById('game').style.display='none';
+  document.getElementById('setup').style.display='flex';
+  document.getElementById('setupMsg').textContent='';
+}
+
+function pickRes(r){
+  var seeds=[
+    {txt:MOCK.ch,chg:[{s:'men',d:-3},{s:'mat',d:2}]},
+    {txt:MOCK.ob,chg:[{s:'men',d:-4},{s:'rep',d:2}]},
+    {txt:MOCK.alt,chg:[{s:'men',d:-2},{s:'mat',d:1}]}
+  ];
+  if(r<=1) return {txt:MOCK.r1,chg:[{s:'men',d:-2},{s:'rep',d:1}]};
+  return seeds[G.round%3];
+}
+
+function sendMsg(){
+  var inp=document.getElementById('playerInput');
+  var txt=inp.value.trim();
+  if(!txt||G.round>=G.max) return;
+  inp.value='';
+  addMsg('play','',txt);
+  document.getElementById('sendBtn').disabled=true;
+  var dot=document.getElementById('aiDot');dot.style.background='#c48870';
+  var lbl=document.querySelector('.ai-label');lbl.textContent='生成叙事中……';
+
+  G.round++;
+  var step='s'+G.round;
+  updStep('s'+G.round,'active');
+  setStepDetail('s'+G.round,'AI-DM 处理玩家输入中……');
+
+  var res=pickRes(G.round-1);
+  setTimeout(function(){
+    addMsg('narr','',res.txt||'');
+    dot.style.background='#70a080';
+    lbl.textContent=G.mode==='api'?'AI 模式':'模拟模式';
+    if(res.chg&&res.chg.length){
+      res.chg.forEach(function(c){if(G.stats[c.s]!==undefined)G.stats[c.s]=Math.max(5,Math.min(100,G.stats[c.s]+c.d));});
+      renderSt();
+      addMsg('stat','',res.chg);
+    }
+    setStepDetail('s'+G.round,'叙事生成完成 · 隐性数值已更新');
+    updStep('s'+G.round,'completed');
+
+    if(G.round===3&&!G.bomb){
+      G.bomb=true;G.bombRound=G.round;
+      setStepDetail('s3','⚡ 检测到 3-Turn 阈值 · 触发剧情炸弹');
+      setTimeout(function(){
+        addMsg('bomb','',MOCK.bomb);
+        var ch=[{s:'men',d:-15},{s:'rep',d:-5}];
+        ch.forEach(function(c){G.stats[c.s]=Math.max(5,Math.min(100,G.stats[c.s]+c.d));});
+        renderSt();addMsg('stat','',ch);
+      },1200);
+      document.getElementById('sendBtn').disabled=false;
+      return;
+    }
+
+    if(G.round>=G.max){
+      updStep('end','active');
+      setStepDetail('end','结算中……');
+      setTimeout(function(){showEnding();},1200);
+    }
+
+    document.getElementById('sendBtn').disabled=false;
+  },600);
+}
+
+function showEnding(){
+  var key=getEndingKey(G.stats);
+  var ee=ENDINGS.filter(function(x){return x.k===key;})[0];
+  if(ee){
+    document.getElementById('endingName').textContent=ee.name;
+    document.getElementById('endingText').innerHTML=ee.text;
+    document.getElementById('endingModal').style.display='flex';
+    setStepDetail('end','结局：'+ee.name+' · 结算完成');
+    updStep('end','completed');
+  }
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){
+    var inp=document.getElementById('playerInput');
+    if(document.activeElement===inp){e.preventDefault();sendMsg();}
+  }
+});
+</script>
+</body>
+</html>
