@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 3400" width="2000" height="3400">
+<defs>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap');
+text{font-family:'Noto Sans SC','Noto Serif SC',sans-serif,serif}
+.title-text{font-family:'Noto Serif SC',serif;font-weight:900}
+.section-title{font-family:'Noto Sans SC',sans-serif;font-weight:700}
+.body-text{font-family:'Noto Sans SC',sans-serif;font-weight:400}
+.eng-text{font-family:'Playfair Display',serif;font-style:italic}
+</style>
+<filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+<feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#d4a0a0" flood-opacity="0.08"/>
+</filter>
+<filter id="shadow-lg" x="-2%" y="-2%" width="104%" height="110%">
+<feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#d4a0a0" flood-opacity="0.12"/>
+</filter>
+<linearGradient id="header-grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fdf0ec"/>
+<stop offset="100%" stop-color="#faf0ed"/>
+</linearGradient>
+<linearGradient id="accent-grad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#d48888"/>
+<stop offset="100%" stop-color="#c46060"/>
+</linearGradient>
+<linearGradient id="card1" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#fffaf7"/>
+</linearGradient>
+</defs>
+
+<!-- Background -->
+<rect width="2000" height="3400" fill="#fdf6f0"/>
+
+<!-- ========== HEADER ========== -->
+<rect x="60" y="40" width="1880" height="120" rx="10" fill="url(#header-grad)" stroke="rgba(200,160,160,0.15)" stroke-width="1" filter="url(#shadow-lg)"/>
+<text x="1000" y="100" text-anchor="middle" font-size="40" font-weight="900" fill="#3a3530" class="title-text">三人称：谁是好女孩</text>
+<text x="1000" y="140" text-anchor="middle" font-size="16" fill="#b09890" class="eng-text">Gameplay &amp; Design Logic Diagram</text>
+
+<!-- ========== SECTION 1: CORE GAMEPLAY LOOP ========== -->
+<rect x="60" y="190" width="1880" height="480" rx="10" fill="#ffffff" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow)"/>
+<rect x="60" y="190" width="1880" height="44" rx="10" fill="rgba(212,160,160,0.06)"/>
+<rect x="60" y="224" width="1880" height="10" fill="rgba(212,160,160,0.06)"/>
+<text x="100" y="219" font-size="18" font-weight="700" fill="#d48888" class="section-title">▎核心玩法循环 · Core Gameplay Loop</text>
+
+<!-- Flow diagram -->
+<rect x="120" y="260" width="248" height="100" rx="8" fill="rgba(212,160,160,0.04)" stroke="rgba(200,160,160,0.12)" stroke-width="1"/>
+<text x="244" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4a48">① 场景初始化</text>
+<text x="244" y="315" text-anchor="middle" font-size="11" fill="#8a7a6a">思南公馆婚礼 · 角色就位</text>
+<text x="244" y="335" text-anchor="middle" font-size="10" fill="#b09890">AI-DM 发出开场白</text>
+
+<text x="408" y="310" text-anchor="middle" font-size="22" fill="#d4a0a0">→</text>
+
+<rect x="440" y="260" width="248" height="100" rx="8" fill="rgba(212,160,160,0.04)" stroke="rgba(200,160,160,0.12)" stroke-width="1"/>
+<text x="564" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4a48">② 玩家自由输入</text>
+<text x="564" y="315" text-anchor="middle" font-size="11" fill="#8a7a6a">行动描述 / 对话 / 情感表达</text>
+<text x="564" y="335" text-anchor="middle" font-size="10" fill="#b09890">不预设选项 · 完全自由文本</text>
+
+<text x="728" y="310" text-anchor="middle" font-size="22" fill="#d4a0a0">→</text>
+
+<rect x="760" y="260" width="280" height="100" rx="8" fill="rgba(212,160,160,0.04)" stroke="rgba(200,160,160,0.12)" stroke-width="1"/>
+<text x="900" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4a48">③ AI-DM 叙事引擎</text>
+<text x="900" y="315" text-anchor="middle" font-size="11" fill="#8a7a6a">LLM 实时生成叙事文本</text>
+<text x="900" y="335" text-anchor="middle" font-size="10" fill="#b09890">环境白描 + 心理观察 + 事件推进</text>
+
+<text x="1080" y="310" text-anchor="middle" font-size="22" fill="#d4a0a0">→</text>
+
+<rect x="1112" y="260" width="248" height="100" rx="8" fill="rgba(212,160,160,0.04)" stroke="rgba(200,160,160,0.12)" stroke-width="1"/>
+<text x="1236" y="295" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4a48">④ 隐性数值更新</text>
+<text x="1236" y="315" text-anchor="middle" font-size="11" fill="#8a7a6a">名声 / 实利 / 韧性</text>
+<text x="1236" y="335" text-anchor="middle" font-size="10" fill="#b09890">因果底层影响叙事走向</text>
+
+<text x="1400" y="310" text-anchor="middle" font-size="22" fill="#d4a0a0">→</text>
+
+<rect x="1432" y="260" width="248" height="100" rx="8" fill="rgba(212,160,160,0.06)" stroke="#d48888" stroke-width="1.5"/>
+<text x="1556" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#c46060">⑤ 爆点检测</text>
+<text x="1556" y="315" text-anchor="middle" font-size="11" fill="#8a7a6a">3-Turn Trigger 检查</text>
+<text x="1556" y="335" text-anchor="middle" font-size="10" fill="#b09890">是 → 剧情炸弹触发</text>
+
+<!-- Loop back arrow -->
+<path d="M 1556 360 L 1556 400 L 244 400 L 244 360" fill="none" stroke="rgba(200,160,160,0.2)" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="900" y="418" text-anchor="middle" font-size="11" fill="#b09890">← 循环：每轮重复步骤 ①-⑤，单场景上限 6 回合 →</text>
+
+<!-- 3 key pillars below flow -->
+<rect x="120" y="440" width="586" height="52" rx="6" fill="rgba(212,160,160,0.03)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<text x="120" y="462" font-size="11" font-weight="600" fill="#d48888">■ 玩家</text>
+<text x="120" y="480" font-size="11" fill="#6a5a58">自由文本输入（行动/对话/情感） · 不被预设选项框定 · 每个选择影响三数值</text>
+
+<rect x="726" y="440" width="586" height="52" rx="6" fill="rgba(212,160,160,0.03)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<text x="726" y="462" font-size="11" font-weight="600" fill="#d48888">■ AI-DM</text>
+<text x="726" y="480" font-size="11" fill="#6a5a58">叙事生成 · 心理描写 · 环境白描 · 隐性数值更新 · 立绘切换 · 爆点触发</text>
+
+<rect x="1332" y="440" width="586" height="52" rx="6" fill="rgba(212,160,160,0.03)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<text x="1332" y="462" font-size="11" font-weight="600" fill="#d48888">■ 系统</text>
+<text x="1332" y="480" font-size="11" fill="#6a5a58">数值可视化 · UI 反馈 · 场景切换 · 结局结算 · 立绘渲染</text>
+
+<!-- ========== SECTION 2: THREE STAT SYSTEM ========== -->
+<rect x="60" y="700" width="1880" height="400" rx="10" fill="#ffffff" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow)"/>
+<rect x="60" y="700" width="1880" height="44" rx="10" fill="rgba(212,160,160,0.06)"/>
+<rect x="60" y="734" width="1880" height="10" fill="rgba(212,160,160,0.06)"/>
+<text x="100" y="729" font-size="18" font-weight="700" fill="#d48888" class="section-title">▎隐性三数值系统 · Hidden Three-Stat System</text>
+
+<!-- Stat card 1 -->
+<rect x="120" y="770" width="586" height="300" rx="8" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<circle cx="180" cy="810" r="22" fill="rgba(212,160,160,0.1)"/>
+<text x="180" y="816" text-anchor="middle" font-size="16" fill="#d48888">◆</text>
+<text x="220" y="816" font-size="16" font-weight="700" fill="#3a3530">名声值 · Social Reputation</text>
+<text x="120" y="850" font-size="11" fill="#5a4a48">社会主流、体制与精英圈层对该角色的道德与成功评估。</text>
+<text x="120" y="872" font-size="11" fill="#5a4a48">数值越高，角色在公开场合的话语权越强；但过高的名声</text>
+<text x="120" y="894" font-size="11" fill="#5a4a48">也可能成为被攻击的靶心。</text>
+<rect x="120" y="910" width="140" height="24" rx="4" fill="rgba(212,160,160,0.06)"/>
+<text x="126" y="927" font-size="10" fill="#8a7a6a">范围 0-100 · 隐密</text>
+<text x="120" y="960" font-size="11" font-weight="600" fill="#d48888">叙事影响</text>
+<text x="120" y="982" font-size="10" fill="#6a5a58">• 高名声 → 角色被更多人信任，公开支持更多</text>
+<text x="120" y="1000" font-size="10" fill="#6a5a58">• 低名声 → 角色被孤立、质疑，社交成本上升</text>
+<text x="120" y="1018" font-size="10" fill="#6a5a58">• 名声与实利天然对冲 —— 鱼与熊掌不可兼得</text>
+<text x="120" y="1042" font-size="9" fill="#b09890" font-style="italic">"做一个体面的好人？还是做一个赢家？"</text>
+
+<!-- Stat card 2 -->
+<rect x="726" y="770" width="586" height="300" rx="8" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<circle cx="786" cy="810" r="22" fill="rgba(212,160,160,0.1)"/>
+<text x="786" y="816" text-anchor="middle" font-size="16" fill="#d48888">◇</text>
+<text x="826" y="816" font-size="16" font-weight="700" fill="#3a3530">实利值 · Material Gains</text>
+<text x="726" y="850" font-size="11" fill="#5a4a48">角色实际掌控的资本、财富、秘密筹码与阶级稳固度。</text>
+<text x="726" y="872" font-size="11" fill="#5a4a48">实利的增长往往以名声的损失为代价——二者之间存在</text>
+<text x="726" y="894" font-size="11" fill="#5a4a48">天然的叙事张力。</text>
+<rect x="726" y="910" width="140" height="24" rx="4" fill="rgba(212,160,160,0.06)"/>
+<text x="732" y="927" font-size="10" fill="#8a7a6a">范围 0-100 · 隐密</text>
+<text x="726" y="960" font-size="11" font-weight="600" fill="#d48888">叙事影响</text>
+<text x="726" y="982" font-size="10" fill="#6a5a58">• 高实利 → 角色掌握更多筹码，操控力增强</text>
+<text x="726" y="1000" font-size="10" fill="#6a5a58">• 低实利 → 角色处于弱势，被他人操控</text>
+<text x="726" y="1018" font-size="10" fill="#6a5a58">• 实利是"赢"的代价 —— 爬得越高，失去越多</text>
+<text x="726" y="1042" font-size="9" fill="#b09890" font-style="italic">"如果你想要某样东西，就必须用另一样来换。"</text>
+
+<!-- Stat card 3 -->
+<rect x="1332" y="770" width="586" height="300" rx="8" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<circle cx="1392" cy="810" r="22" fill="rgba(212,160,160,0.1)"/>
+<text x="1392" y="816" text-anchor="middle" font-size="16" fill="#d48888">○</text>
+<text x="1432" y="816" font-size="16" font-weight="700" fill="#3a3530">精神韧性 · Mental Resilience</text>
+<text x="1332" y="850" font-size="11" fill="#5a4a48">角色的心理防线。归零时角色将陷入歇斯底里或彻底</text>
+<text x="1332" y="872" font-size="11" fill="#5a4a48">溃败。韧性跌破特定阈值会触发动态立绘切换和专属</text>
+<text x="1332" y="894" font-size="11" fill="#5a4a48">剧情炸弹。</text>
+<rect x="1332" y="910" width="140" height="24" rx="4" fill="rgba(212,160,160,0.06)"/>
+<text x="1338" y="927" font-size="10" fill="#8a7a6a">范围 0-100 · 隐密</text>
+<text x="1332" y="960" font-size="11" font-weight="600" fill="#d48888">叙事影响</text>
+<text x="1332" y="982" font-size="10" fill="#6a5a58">• 高韧性 → 角色直面冲突，叙事偏向正面交锋</text>
+<text x="1332" y="1000" font-size="10" fill="#6a5a58">• 低韧性 → 角色回避伪装，叙事偏向内心挣扎</text>
+<text x="1332" y="1018" font-size="10" fill="#6a5a58">• 韧性 ≤ 44 触发立绘从"体面层"→"崩坏层"</text>
+<text x="1332" y="1042" font-size="9" fill="#b09890" font-style="italic">"面具戴得太久，就会长在脸上。"</text>
+
+<!-- ========== SECTION 3: 3-TURN BOMB SYSTEM ========== -->
+<rect x="60" y="1130" width="920" height="400" rx="10" fill="#ffffff" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow)"/>
+<rect x="60" y="1130" width="920" height="44" rx="10" fill="rgba(212,160,160,0.06)"/>
+<rect x="60" y="1164" width="920" height="10" fill="rgba(212,160,160,0.06)"/>
+<text x="100" y="1159" font-size="18" font-weight="700" fill="#d48888" class="section-title">▎3-Turn 爆点系统 · Plot Bomb Mechanism</text>
+
+<rect x="100" y="1195" width="840" height="80" rx="6" fill="rgba(180,80,80,0.03)" stroke="rgba(180,80,80,0.1)" stroke-width="1"/>
+<text x="120" y="1220" font-size="13" font-weight="700" fill="#c46060">⚡ 核心机制</text>
+<text x="120" y="1242" font-size="11" fill="#5a4a48">每 3 轮交互自动触发预设"剧情炸弹"——从爆点池中选取最优选项，强制打破叙事平衡。</text>
+<text x="120" y="1262" font-size="11" fill="#5a4a48">防止 AI 叙事发散或重复循环，确保每局都有戏剧性转折。</text>
+
+<!-- Timeline -->
+<rect x="100" y="1295" width="180" height="70" rx="6" fill="rgba(212,160,160,0.04)" stroke="rgba(200,160,160,0.1)" stroke-width="1"/>
+<text x="190" y="1323" text-anchor="middle" font-size="14" font-weight="700" fill="#3a3530">回合 0 → 2</text>
+<text x="190" y="1345" text-anchor="middle" font-size="10" fill="#8a7a6a">叙事积累 · 数值沉淀</text>
+
+<text x="300" y="1330" text-anchor="middle" font-size="18" fill="#d4a0a0">→</text>
+
+<rect x="330" y="1295" width="210" height="70" rx="6" fill="rgba(180,80,80,0.04)" stroke="#c46060" stroke-width="1.5"/>
+<text x="435" y="1323" text-anchor="middle" font-size="14" font-weight="700" fill="#c46060">⚡ 回合 3 · 引爆</text>
+<text x="435" y="1345" text-anchor="middle" font-size="10" fill="#8a7a6a">全场手机震动 · 录音链接</text>
+<text x="435" y="1360" text-anchor="middle" font-size="9" fill="#b09890">数值大幅波动（韧性-15）</text>
+
+<text x="560" y="1330" text-anchor="middle" font-size="18" fill="#d4a0a0">→</text>
+
+<rect x="590" y="1295" width="180" height="70" rx="6" fill="rgba(212,160,160,0.04)" stroke="rgba(200,160,160,0.1)" stroke-width="1"/>
+<text x="680" y="1323" text-anchor="middle" font-size="14" font-weight="700" fill="#3a3530">回合 4 → 5</text>
+<text x="680" y="1345" text-anchor="middle" font-size="10" fill="#8a7a6a">分支路径 · 选择应对</text>
+
+<text x="790" y="1330" text-anchor="middle" font-size="18" fill="#d4a0a0">→</text>
+
+<rect x="820" y="1295" width="130" height="70" rx="6" fill="rgba(80,60,140,0.04)" stroke="rgba(80,60,140,0.12)" stroke-width="1"/>
+<text x="885" y="1323" text-anchor="middle" font-size="14" font-weight="700" fill="#705090">回合 6</text>
+<text x="885" y="1345" text-anchor="middle" font-size="10" fill="#8a7a6a">结局结算</text>
+
+<text x="100" y="1400" font-size="11" font-weight="600" fill="#c46060">📋 爆点池示例</text>
+<text x="100" y="1422" font-size="10" fill="#6a5a58">▶ 匿名短信发送十年高考录音链接（核心爆点）</text>
+<text x="100" y="1440" font-size="10" fill="#6a5a58">▶ 何旭文发现录音真相 · 要求对峙</text>
+<text x="100" y="1458" font-size="10" fill="#6a5a58">▶ 汪明珠的最后一顿饭（大盘鸡） · 陈曦的崩溃</text>
+<text x="100" y="1476" font-size="10" fill="#6a5a58">▶ 秦朗在档案室看到举报材料时的震惊</text>
+<text x="100" y="1494" font-size="10" fill="#6a5a58">▶ 朋友圈内容意外暴露 · 社交关系连锁反应</text>
+
+<!-- ========== SECTION 4: ENDINGS ========== -->
+<rect x="1010" y="1130" width="930" height="400" rx="10" fill="#ffffff" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow)"/>
+<rect x="1010" y="1130" width="930" height="44" rx="10" fill="rgba(212,160,160,0.06)"/>
+<rect x="1010" y="1164" width="930" height="10" fill="rgba(212,160,160,0.06)"/>
+<text x="1050" y="1159" font-size="18" font-weight="700" fill="#d48888" class="section-title">▎三结局分支系统 · Three Endings</text>
+
+<!-- Ending 1 -->
+<rect x="1050" y="1195" width="850" height="100" rx="6" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<circle cx="1080" cy="1222" r="10" fill="rgba(212,160,160,0.15)"/>
+<text x="1080" y="1227" text-anchor="middle" font-size="11" fill="#d48888">光</text>
+<text x="1100" y="1227" font-size="14" font-weight="700" fill="#3a3530">光照 · 和解 Light / Reconciliation</text>
+<text x="1100" y="1248" font-size="10" fill="#8a7a6a">触发条件：韧性 ≥ 40 且 名声 ≥ 45</text>
+<text x="1100" y="1268" font-size="10" fill="#5a4a48">赵镜殊选择面对一切——面对汪明珠的嫉妒、何旭文的审视、秦朗的愧疚。</text>
+<text x="1100" y="1286" font-size="10" fill="#5a4a48">在三人的注视下，她做出了忠于内心的选择。一种代价高昂的平和。</text>
+
+<!-- Ending 2 -->
+<rect x="1050" y="1310" width="850" height="100" rx="6" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<circle cx="1080" cy="1337" r="10" fill="rgba(212,160,160,0.15)"/>
+<text x="1080" y="1342" text-anchor="middle" font-size="11" fill="#d48888">约</text>
+<text x="1100" y="1342" font-size="14" font-weight="700" fill="#3a3530">未竟之约 · Unfulfilled Promise</text>
+<text x="1100" y="1363" font-size="10" fill="#8a7a6a">触发条件：韧性 ≥ 25 且 实利 ≥ 40</text>
+<text x="1100" y="1383" font-size="10" fill="#5a4a48">赵镜殊选择利用录音事件争取利益最大化——保护自身而非追求正义。</text>
+<text x="1100" y="1401" font-size="10" fill="#5a4a48">她带着筹码离开，但某些关系永远断裂。一个赢了世界却输了某些人的结局。</text>
+
+<!-- Ending 3 -->
+<rect x="1050" y="1425" width="850" height="80" rx="6" fill="rgba(180,80,80,0.02)" stroke="rgba(180,80,80,0.1)" stroke-width="1"/>
+<circle cx="1080" cy="1452" r="10" fill="rgba(180,80,80,0.12)"/>
+<text x="1080" y="1457" text-anchor="middle" font-size="11" fill="#c46060">好</text>
+<text x="1100" y="1457" font-size="14" font-weight="700" fill="#c46060">好女孩 · The Good Girl</text>
+<text x="1100" y="1478" font-size="10" fill="#8a7a6a">触发条件：其他情况（韧性 &lt; 25 等）</text>
+<text x="1100" y="1498" font-size="10" fill="#5a4a48">赵镜殊选择在所有场合维持"好女孩"人设，伪装到底。面具永不落下。</text>
+
+<!-- ========== SECTION 5: CHARACTER TOPOLOGY ========== -->
+<rect x="60" y="1560" width="1880" height="700" rx="10" fill="#ffffff" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow)"/>
+<rect x="60" y="1560" width="1880" height="44" rx="10" fill="rgba(212,160,160,0.06)"/>
+<rect x="60" y="1594" width="1880" height="10" fill="rgba(212,160,160,0.06)"/>
+<text x="100" y="1589" font-size="18" font-weight="700" fill="#d48888" class="section-title">▎人物关系拓扑 · Character Relationship Topology</text>
+
+<!-- Main character - center -->
+<ellipse cx="1000" cy="1720" rx="90" ry="40" fill="rgba(212,160,160,0.08)" stroke="#d48888" stroke-width="2"/>
+<text x="1000" y="1715" text-anchor="middle" font-size="13" font-weight="700" fill="#3a3530">赵镜殊</text>
+<text x="1000" y="1733" text-anchor="middle" font-size="9" fill="#8a7a6a">主控角色</text>
+
+<!-- Characters around -->
+<!-- Qin Lang -->
+<ellipse cx="560" cy="1660" rx="70" ry="30" fill="rgba(120,120,180,0.05)" stroke="rgba(120,120,180,0.2)" stroke-width="1.5"/>
+<text x="560" y="1657" text-anchor="middle" font-size="12" font-weight="600" fill="#3a3530">秦朗</text>
+<text x="560" y="1673" text-anchor="middle" font-size="9" fill="#8a7a6a">刑警 · 初恋</text>
+<path d="M 630 1660 Q 750 1680 900 1710" fill="none" stroke="rgba(120,120,180,0.2)" stroke-width="1.5" marker-end="url(#arrowA)"/>
+<text x="760" y="1670" text-anchor="middle" font-size="9" fill="#b09890">初恋 → 利用 → 愧疚</text>
+<text x="760" y="1685" text-anchor="middle" font-size="8" fill="#d4a0a0">「初恋线 · 回头」</text>
+
+<!-- He Xuwen -->
+<ellipse cx="1440" cy="1660" rx="70" ry="30" fill="rgba(120,180,120,0.05)" stroke="rgba(120,180,120,0.2)" stroke-width="1.5"/>
+<text x="1440" y="1657" text-anchor="middle" font-size="12" font-weight="600" fill="#3a3530">何旭文</text>
+<text x="1440" y="1673" text-anchor="middle" font-size="9" fill="#8a7a6a">创业者 · 精英</text>
+<path d="M 1370 1660 Q 1250 1680 1090 1710" fill="none" stroke="rgba(120,180,120,0.2)" stroke-width="1.5"/>
+<text x="1240" y="1670" text-anchor="middle" font-size="9" fill="#b09890">互相看见 → 新生可能</text>
+<text x="1240" y="1685" text-anchor="middle" font-size="8" fill="#d4a0a0">「新生线 · 远方」</text>
+
+<!-- Chen Xi -->
+<ellipse cx="560" cy="1820" rx="70" ry="30" fill="rgba(180,120,120,0.05)" stroke="rgba(180,120,120,0.2)" stroke-width="1.5"/>
+<text x="560" y="1817" text-anchor="middle" font-size="12" font-weight="600" fill="#3a3530">陈曦</text>
+<text x="560" y="1833" text-anchor="middle" font-size="9" fill="#8a7a6a">宋老师之子</text>
+<path d="M 630 1810 Q 750 1790 900 1740" fill="none" stroke="rgba(180,120,120,0.2)" stroke-width="1.5"/>
+<text x="760" y="1795" text-anchor="middle" font-size="9" fill="#b09890">同桌 → 宿敌 → 毁灭</text>
+<text x="760" y="1810" text-anchor="middle" font-size="8" fill="#d4a0a0">「真相线 · 代价」</text>
+
+<!-- Wang Mingzhu -->
+<ellipse cx="1440" cy="1820" rx="75" ry="30" fill="rgba(180,80,80,0.03)" stroke="rgba(180,80,80,0.15)" stroke-width="1.5"/>
+<text x="1440" y="1817" text-anchor="middle" font-size="12" font-weight="600" fill="#3a3530">汪明珠</text>
+<text x="1440" y="1833" text-anchor="middle" font-size="9" fill="#8a7a6a">镜像 · 对手</text>
+<path d="M 1370 1810 Q 1250 1790 1090 1740" fill="none" stroke="rgba(180,80,80,0.2)" stroke-width="1.5"/>
+<text x="1240" y="1795" text-anchor="middle" font-size="9" fill="#b09890">嫉妒 → 模仿 → 毁灭</text>
+<text x="1240" y="1810" text-anchor="middle" font-size="8" fill="#d4a0a0">「黑暗镜像」</text>
+
+<!-- Shen Muyu -->
+<ellipse cx="1000" cy="1570" rx="70" ry="30" fill="rgba(200,180,220,0.05)" stroke="rgba(200,180,220,0.2)" stroke-width="1.5"/>
+<text x="1000" y="1567" text-anchor="middle" font-size="12" font-weight="600" fill="#3a3530">沈慕予</text>
+<text x="1000" y="1583" text-anchor="middle" font-size="9" fill="#8a7a6a">挚友 · 新娘</text>
+<path d="M 1000 1600 L 1000 1670" fill="none" stroke="rgba(200,180,220,0.2)" stroke-width="1.5"/>
+<text x="1020" y="1640" font-size="9" fill="#b09890">精神支柱 · 安全空间</text>
+
+<!-- Border line -->
+<rect x="80" y="1870" width="1840" height="1" fill="rgba(200,160,160,0.06)"/>
+
+<text x="100" y="1900" font-size="11" font-weight="600" fill="#d48888">🌍 世界观意象 · 光的三种形态</text>
+<rect x="106" y="1915" width="440" height="60" rx="6" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="326" y="1940" text-anchor="middle" font-size="13" font-weight="700" fill="#c49a6c">☀ 自然的光</text>
+<text x="326" y="1960" text-anchor="middle" font-size="10" fill="#5a4a48">故乡 · 父母的爱 · 年少赤诚</text>
+
+<text x="590" y="1940" text-anchor="middle" font-size="22" fill="#d4a0a0">|</text>
+
+<rect x="630" y="1915" width="460" height="60" rx="6" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="860" y="1940" text-anchor="middle" font-size="13" font-weight="700" fill="#d48888">💡 人造的光</text>
+<text x="860" y="1960" text-anchor="middle" font-size="10" fill="#5a4a48">体面 · 成功 · 被看见的渴望</text>
+
+<text x="1135" y="1940" text-anchor="middle" font-size="22" fill="#d4a0a0">|</text>
+
+<rect x="1175" y="1915" width="440" height="60" rx="6" fill="rgba(180,80,80,0.02)" stroke="rgba(180,80,80,0.06)" stroke-width="1"/>
+<text x="1395" y="1940" text-anchor="middle" font-size="13" font-weight="700" fill="#c46060">⚡ 真相之光</text>
+<text x="1395" y="1960" text-anchor="middle" font-size="10" fill="#5a4a48">真相揭露 · 角色崩塌</text>
+
+<text x="100" y="2010" font-size="11" font-weight="600" fill="#d48888">🏙 双城设定</text>
+<rect x="106" y="2025" width="420" height="60" rx="6" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="316" y="2050" text-anchor="middle" font-size="13" font-weight="700" fill="#c49a6c">上海</text>
+<text x="316" y="2070" text-anchor="middle" font-size="10" fill="#5a4a48">人造光的竞技场 · 向上攀登</text>
+
+<text x="560" y="2060" text-anchor="middle" font-size="22" fill="#d4a0a0">↔</text>
+
+<rect x="610" y="2025" width="440" height="60" rx="6" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="830" y="2050" text-anchor="middle" font-size="13" font-weight="700" fill="#c49a6c">乌鲁木齐</text>
+<text x="830" y="2070" text-anchor="middle" font-size="10" fill="#5a4a48">故乡的光照 · 两层规则</text>
+
+<!-- ========== SECTION 6: ACT/CHAPTER STRUCTURE ========== -->
+<rect x="60" y="2290" width="1880" height="520" rx="10" fill="#ffffff" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow)"/>
+<rect x="60" y="2290" width="1880" height="44" rx="10" fill="rgba(212,160,160,0.06)"/>
+<rect x="60" y="2324" width="1880" height="10" fill="rgba(212,160,160,0.06)"/>
+<text x="100" y="2319" font-size="18" font-weight="700" fill="#d48888" class="section-title">▎分支架构 · 三幕 12 章 · Act / Chapter Structure</text>
+
+<!-- Act 1 -->
+<rect x="120" y="2360" width="586" height="200" rx="8" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<text x="413" y="2390" text-anchor="middle" font-size="16" font-weight="700" fill="#d48888">ACT I · 面具</text>
+<text x="413" y="2412" text-anchor="middle" font-size="10" fill="#8a7a6a">第 1-4 章 · 上海 · 体面与伪装</text>
+<line x1="140" y1="2425" x2="686" y2="2425" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="140" y="2450" font-size="10" fill="#5a4a48">• 赵镜殊在剧院的日常——地下二层的压抑与体面的假笑</text>
+<text x="140" y="2470" font-size="10" fill="#5a4a48">• 沈慕予婚礼邀请——旧人重逢的序曲</text>
+<text x="140" y="2490" font-size="10" fill="#5a4a48">• 何旭文在婚礼上的傲慢与意外碰撞</text>
+<text x="140" y="2510" font-size="10" fill="#5a4a48">• 汪明珠的出现——熟悉的敌意</text>
+<text x="140" y="2530" font-size="10" fill="#5a4a48">• 三条感情线的分支起点</text>
+
+<!-- Act 2 -->
+<rect x="726" y="2360" width="586" height="200" rx="8" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<text x="1019" y="2390" text-anchor="middle" font-size="16" font-weight="700" fill="#d48888">ACT II · 裂隙</text>
+<text x="1019" y="2412" text-anchor="middle" font-size="10" fill="#8a7a6a">第 5-8 章 · 双城 · 真相浮现</text>
+<line x1="746" y1="2425" x2="1292" y2="2425" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="746" y="2450" font-size="10" fill="#5a4a48">• 录音泄露——匿名短信震动全场</text>
+<text x="746" y="2470" font-size="10" fill="#5a4a48">• 汪明珠的黑暗历史与陈曦的卷宗</text>
+<text x="746" y="2490" font-size="10" fill="#5a4a48">• 赵镜殊返乡乌鲁木齐——直面过去</text>
+<text x="746" y="2510" font-size="10" fill="#5a4a48">• 秦朗的调查路线与何旭文的介入</text>
+<text x="746" y="2530" font-size="10" fill="#5a4a48">• 朋友圈/回忆碎片触发——面具开始龟裂</text>
+
+<!-- Act 3 -->
+<rect x="1332" y="2360" width="586" height="200" rx="8" fill="rgba(212,160,160,0.02)" stroke="rgba(200,160,160,0.08)" stroke-width="1"/>
+<text x="1625" y="2390" text-anchor="middle" font-size="16" font-weight="700" fill="#d48888">ACT III · 光</text>
+<text x="1625" y="2412" text-anchor="middle" font-size="10" fill="#8a7a6a">第 9-12 章 · 终局 · 抉择</text>
+<line x1="1352" y1="2425" x2="1898" y2="2425" stroke="rgba(200,160,160,0.06)" stroke-width="1"/>
+<text x="1352" y="2450" font-size="10" fill="#5a4a48">• 三条感情线的分支锁定</text>
+<text x="1352" y="2470" font-size="10" fill="#5a4a48">• 真相全面曝光后的连锁反应</text>
+<text x="1352" y="2490" font-size="10" fill="#5a4a48">• 三数值终值决定结局归属</text>
+<text x="1352" y="2510" font-size="10" fill="#5a4a48">• 结局结算：光照 / 未竟之约 / 好女孩</text>
+<text x="1352" y="2530" font-size="10" fill="#5a4a48">• 最终篇章：余波与回响</text>
+
+<!-- Additional system cards row -->
+<rect x="120" y="2580" width="586" height="100" rx="6" fill="rgba(80,60,140,0.02)" stroke="rgba(80,60,140,0.08)" stroke-width="1"/>
+<text x="140" y="2610" font-size="12" font-weight="600" fill="#705090">▸ 回忆碎片系统</text>
+<text x="140" y="2635" font-size="10" fill="#5a4a48">正确选择解锁高中回忆：巧克力 · 3000米赛道 · 体育室的吻 · 录音真相</text>
+<text x="140" y="2655" font-size="10" fill="#5a4a48">是角色情感锚点的核心来源，也是世界观的拼图式呈现</text>
+
+<rect x="726" y="2580" width="586" height="100" rx="6" fill="rgba(80,180,80,0.02)" stroke="rgba(80,180,80,0.08)" stroke-width="1"/>
+<text x="746" y="2610" font-size="12" font-weight="600" fill="#60a060">▸ 朋友圈系统</text>
+<text x="746" y="2635" font-size="10" fill="#5a4a48">措辞选择影响角色关系。配什么图、用什么文案、对谁可见——</text>
+<text x="746" y="2655" font-size="10" fill="#5a4a48">都是人设的一部分。每个发帖都是人设的展演与加固</text>
+
+<rect x="1332" y="2580" width="586" height="100" rx="6" fill="rgba(180,80,80,0.02)" stroke="rgba(180,80,80,0.08)" stroke-width="1"/>
+<text x="1352" y="2610" font-size="12" font-weight="600" fill="#c46060">▸ 动态立绘切换</text>
+<text x="1352" y="2635" font-size="10" fill="#5a4a48">精神韧性跌破阈值（≤44）自动从"体面层"→"崩坏层"</text>
+<text x="1352" y="2655" font-size="10" fill="#5a4a48">立绘 Prompt 动态切换 · 图文双驱动体验</text>
+
+<!-- Footer -->
+<rect x="60" y="2840" width="1880" height="380" rx="10" fill="url(#header-grad)" stroke="rgba(200,160,160,0.1)" stroke-width="1" filter="url(#shadow-lg)"/>
+<text x="1000" y="2885" text-anchor="middle" font-size="18" font-weight="700" fill="#3a3530" class="title-text">AI 原生 · 不可替代性论证</text>
+<text x="1000" y="2915" text-anchor="middle" font-size="11" fill="#8a7a6a">为什么这个故事只有 AI 能做？</text>
+
+<line x1="80" y1="2935" x2="1920" y2="2935" stroke="rgba(200,160,160,0.1)" stroke-width="1"/>
+
+<text x="120" y="2970" font-size="11" fill="#5a4a48">核心体验：「面具的可感知裂隙」——在传统互动叙事中无法实现。</text>
+<text x="120" y="2995" font-size="11" fill="#5a4a48">传统视觉小说依赖预设选项，角色的"伪装"被简化为剧情设定，而非可</text>
+<text x="120" y="3020" font-size="11" fill="#5a4a48">体验的交互。AI-DM 用自由文本输入实时判定玩家措辞——维持体面还是</text>
+<text x="120" y="3045" font-size="11" fill="#5a4a48">真实流露？扮演"好女孩"还是撕开面具？这些判断实时影响叙事走向。</text>
+
+<rect x="120" y="3070" width="560" height="42" rx="6" fill="rgba(180,80,80,0.03)" stroke="rgba(180,80,80,0.08)" stroke-width="1"/>
+<text x="140" y="3092" font-size="11" font-weight="700" fill="#c46060">抽掉 AI，游戏的核心体验就不成立。</text>
+<text x="140" y="3108" font-size="10" fill="#6a5a58">—— 这不是锦上添花，而是结构性的依赖</text>
+
+<rect x="750" y="3070" width="560" height="42" rx="6" fill="rgba(80,120,60,0.03)" stroke="rgba(80,120,60,0.08)" stroke-width="1"/>
+<text x="770" y="3092" font-size="11" font-weight="700" fill="#60a060">叙事节奏保护</text>
+<text x="770" y="3108" font-size="10" fill="#6a5a58">剧情炸弹 + 回合封顶 + 数值锚定 + Prompt 级约束</text>
+
+<rect x="1380" y="3070" width="530" height="42" rx="6" fill="rgba(120,80,160,0.03)" stroke="rgba(120,80,160,0.08)" stroke-width="1"/>
+<text x="1400" y="3092" font-size="11" font-weight="700" fill="#705090">Token 成本</text>
+<text x="1400" y="3108" font-size="10" fill="#6a5a58">单局 ≈ ¥0.001 · 完整游戏 ≈ ¥0.07/周目</text>
+
+<!-- Very bottom -->
+<text x="1000" y="3190" text-anchor="middle" font-size="10" fill="#b09890">好女孩 · 改编自系列小说《光照》《梦中的婚礼》《谁是好女孩》</text>
+<text x="1000" y="3215" text-anchor="middle" font-size="10" fill="#b09890">AI-DM Prompt Engineering · Narrative Dynamics · Dynamic Illustration · 2026</text>
+</svg>
